@@ -413,7 +413,7 @@ footer{padding-block:48px;font-size:15px;border-top:1px solid var(--line)}footer
   <div class="card" id="admc">A carregar marcações…</div>
  </div>
  <div class="dpane" data-p="a" hidden><h3>Por aprovar</h3><div class="card" id="admr">A carregar avaliações…</div><h3 style="margin-top:24px">Publicadas</h3><div class="card" id="admpub"></div></div>
- <div class="dpane" data-p="h" hidden><p class="note" style="margin-top:0">Toque num horário livre para o bloquear (ex.: férias, falta de pessoal). Horários com marcação aparecem a azul.</p><div class="card"><div class="days" id="hd"></div><div class="slots" id="hh" style="margin-top:14px"></div></div></div>
+ <div class="dpane" data-p="h" hidden><p class="note" style="margin-top:0">Toque num horário livre para o bloquear (ex.: férias, falta de pessoal) e toque outra vez para o libertar. Horários riscados estão bloqueados; a azul têm marcação de um cliente.</p><div class="card"><div class="days" id="hd"></div><div class="slots" id="hh" style="margin-top:14px"></div></div></div>
 </div></section>
 </div>
 
@@ -573,6 +573,7 @@ footer{border:0;background:var(--soft)}
 :root.dk .card input:not(.plate input):not(.np input),:root.dk .card select,:root.dk .card textarea,:root.dk .modal input,:root.dk .modal select,:root.dk .modal textarea{background:#0a1524}
 .cfg{background:var(--soft)}.cfg select,.cfg input{background:var(--bg)!important}:root.dk .cfg select{background:#0a1524!important}
 .wa:not(.in){color:#fff}.wa:not(.in) svg{fill:#fff}
+#hh button.blk{background:var(--soft)!important;color:var(--mut)!important;text-decoration:line-through;opacity:1;cursor:pointer}#hh button.blk:hover{text-decoration:none}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -931,10 +932,10 @@ $('#admc').addEventListener('click',e=>{if(e.target.closest('select,a'))e.stopPr
 $$('.dtabs button').forEach(b=>b.onclick=()=>{$$('.dtabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.dpane').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);if(b.dataset.t==='h')renderHours()});
 function renderHours(){if(!HDAY)HDAY=dkey(DAYS[0]);$('#hd').innerHTML=DAYS.map(d=>`<button type="button" data-d="${dkey(d)}" aria-pressed="${dkey(d)===HDAY}"><small>${WD[d.getDay()]}</small><b>${d.getDate()}</b><small>${MO[d.getMonth()]}</small></button>`).join('');
  const bookedT=new Set(ALLB.filter(b=>b.date===HDAY&&stOf(b)!=='Cancelada').map(b=>b.time));
- $('#hh').innerHTML=hoursFor(HDAY).map(h=>{const bk=bookedT.has(h),tk=TAKEN.has(HDAY+'_'+h);return `<button type="button" data-h="${h}" class="${bk?'bkd':tk?'blk':''}" ${bk||tk?'disabled':''} title="${bk?'Marcado':tk?'Bloqueado':'Livre — toque para bloquear'}">${h}</button>`}).join('')}
+ $('#hh').innerHTML=hoursFor(HDAY).map(h=>{const bk=bookedT.has(h),tk=TAKEN.has(HDAY+'_'+h);return `<button type="button" data-h="${h}" class="${bk?'bkd':tk?'blk':''}" ${bk?'disabled':''} aria-pressed="${tk&&!bk}" title="${bk?'Marcado por um cliente':tk?'Bloqueado — toque para libertar':'Livre — toque para bloquear'}">${h}</button>`}).join('')}
 $('#hd').onclick=e=>{const b=e.target.closest('button');if(!b)return;HDAY=b.dataset.d;renderHours()};
-$('#hh').onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=HDAY+'_'+b.dataset.h;
- try{if(db&&!LOCAL)await db.doc('slots/'+HDAY+'_'+b.dataset.h.replace(':','')).set({taken:true,blocked:true});TAKEN.add(k);renderHours()}catch{}};
+$('#hh').onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=HDAY+'_'+b.dataset.h,ref=db&&!LOCAL?db.doc('slots/'+HDAY+'_'+b.dataset.h.replace(':','')):null;
+ try{if(TAKEN.has(k)){if(ref)await ref.delete();TAKEN.delete(k)}else{if(ref)await ref.set({taken:true,blocked:true});TAKEN.add(k)}renderHours();if(step===2)slots()}catch{}};
 
 
 BST=LS.get('dp_bst',{});REVS=LS.get('dp_reviews',[]);PEND=LS.get('dp_rpend',[]);renderRevs();renderPend();rev();tyre();{const em=LS.get('dp_session',null);if(em)login(em)}go(0);route();
