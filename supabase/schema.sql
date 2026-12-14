@@ -17,7 +17,7 @@ grant execute on function public.is_admin() to anon, authenticated;
 --    path = '<coleção>/<id>'  ex.: 'bookings/<user id>', 'slots/2026-12-15_0930', 'reviews/r123'
 create table if not exists public.kv (
   path       text primary key,
-  coll       text not null check (coll in ('bookings','slots','reviewsPending','reviews')),
+  coll       text not null check (coll in ('bookings','slots','reviewsPending','reviews','bookingStatus')),
   data       jsonb not null,
   owner      uuid not null default auth.uid(),
   updated_at timestamptz not null default now()
@@ -28,17 +28,18 @@ alter table public.kv enable row level security;
 -- Leitura: horários ocupados e avaliações aprovadas são públicos;
 -- marcações e avaliações pendentes só pelo próprio cliente ou pela oficina.
 create policy kv_select on public.kv for select to anon, authenticated using (
-  coll in ('slots','reviews') or owner = auth.uid() or public.is_admin()
+  coll in ('slots','reviews','bookingStatus') or owner = auth.uid() or public.is_admin()
 );
 
 -- Escrita:
 --  • slots: qualquer visitante pode ocupar um horário livre (insert; nunca update → evita marcações duplas)
 --  • bookings / reviewsPending: cada cliente só escreve o seu próprio documento
---  • reviews (aprovadas): só a oficina
+--  • reviews (aprovadas) e bookingStatus (estado das marcações): só a oficina
 create policy kv_insert on public.kv for insert to anon, authenticated with check (
   (coll = 'slots' and owner = auth.uid())
   or (coll in ('bookings','reviewsPending') and path = coll || '/' || auth.uid()::text and owner = auth.uid())
-  or (coll = 'reviews' and public.is_admin())
+  or (coll in ('reviews','bookingStatus') and public.is_admin())
+  or (coll = 'slots' and public.is_admin())
 );
 create policy kv_update on public.kv for update to anon, authenticated using (
   (coll in ('bookings','reviewsPending') and owner = auth.uid()) or public.is_admin()
