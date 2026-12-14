@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Mecânica José P. Carreira</title>
+<meta name="claude:search" content="Website de uma oficina automóvel portuguesa. Na página inicial o cliente vê serviços e ofertas e escreve a matrícula; ao continuar abre um simulador em cinco passos: carro, serviços com orçamento de revisão e pneus, dia e hora, dados e confirmação. Visual limpo em branco com azul e laranja e uma matrícula portuguesa. Semelhante a um site de marcação de oficina ou centro auto.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfdff,#0a1524);--soft:light-dark(#eef4fb,#0f1d31);--line:light-dark(#d9e4f2,#24395a);--ink:light-dark(#0b2545,#eef4fc);--mut:light-dark(#5b6f88,#a3b7d0);--blue:light-dark(#1d4e89,#8ec1f0);--deep:light-dark(#0b2545,#0d2442);--acc:#2f6fb5;--ok:light-dark(#0f7a4a,#3fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;line-height:1.05;margin:0 0 .4em}h2{font-size:clamp(30px,4.5vw,46px);font-weight:800}h3{font-size:20px}
+.w{margin:auto;padding-inline:clamp(16px,5vw,40px)}@media(min-width:1200px){.w{padding-inline:150px}}
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+.btn,.thm,.opt span,.pick label>span,.days button,.slots button,.help button,.svc article,.offer,.nc button,.tabs button{transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease,box-shadow 200ms ease}
+.btn:active:not(:disabled),.thm:active,.help button:active,.days button:active,.slots button:active:not(:disabled),.offer button:active{transform:scale(.97)}
+.opt input:active+span,.pick input:active+span{transform:scale(.98)}
+@media(hover:hover) and (pointer:fine){.btn:hover:not(:disabled){filter:brightness(1.06)}.btn.g:hover{border-color:var(--ink)}.svc article:hover,.offer:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px #0005}.thm:hover{border-color:var(--ink)}}
+.amenu{transform-origin:top right;transition:opacity 160ms var(--ease-out),transform 160ms var(--ease-out)}@starting-style{.amenu{opacity:0;transform:scale(.96)}}
+.modal{transition:opacity 200ms ease}.modal .card{transition:transform 220ms var(--ease-out),opacity 220ms var(--ease-out)}@starting-style{.modal{opacity:0}.modal .card{opacity:0;transform:scale(.96) translateY(6px)}}
+.step:not([hidden]){animation:stepin 240ms var(--ease-out)}@keyframes stepin{from{opacity:0;transform:translateY(8px)}}
+
+.card{box-shadow:0 1px 2px #0000000a}h1,h2{letter-spacing:-.03em}h1,h2,h3{font-weight:800}section{padding-block:clamp(56px,8vw,96px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer;display:inline-grid;place-items:center;text-decoration:none}.btn.g{background:transparent;border:1.5px solid var(--line);color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.note{font-size:13px;color:var(--mut)}html{scroll-padding-top:120px}[hidden]{display:none!important}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.head p{margin:0;color:var(--mut);max-width:48ch}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.acc{position:relative;flex:none}.acb.on{background:var(--blue);border-color:var(--blue);color:#fff;font:800 15px 'Plus Jakarta Sans',sans-serif}
+.amenu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px #0003;min-width:240px;padding:8px}
+.amenu p{margin:0;padding:8px 10px 10px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}.amenu p b{display:block;color:var(--ink);font-size:15px}
+.amenu a,.amenu button{display:block;width:100%;text-align:left;padding:10px;border:0;background:none;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}.amenu a:hover,.amenu button:hover{background:var(--soft)}
+.amenu .out{color:#d23a1a}
+.modal{position:fixed;inset:0;z-index:50;background:#000a;display:grid;place-items:center;padding:16px}
+.modal .card{width:min(440px,100%);max-height:calc(100vh - 32px);overflow:auto;position:relative}
+.modal .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--mut)}
+.atabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:10px;padding:4px;margin:6px 0 18px}.atabs button{border:0;background:none;min-height:40px;border-radius:8px;font-weight:700;cursor:pointer;color:var(--mut)}.atabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0002}
+.modal form>div{margin-bottom:12px}
+@media(max-width:700px){.acc .amenu{position:fixed;left:12px;right:12px;top:72px}}
+.wa{position:fixed;left:20px;bottom:20px;z-index:25;display:flex;align-items:center;gap:8px;background:#25d366;color:#05301a;border-radius:99px;padding:0 18px 0 14px;min-height:54px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px #0004}
+.wa.in{position:static;box-shadow:none;justify-content:center;min-height:52px;border-radius:10px}
+@media(max-width:700px){.wa:not(.in){bottom:72px;left:14px;padding:0 14px}.wa:not(.in) span{display:none}}
+.thm{flex:none;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.thm .sun{display:none}:root.dk .thm .sun{display:block}:root.dk .thm .moon{display:none}
+.promo{background:var(--acc);color:#fff;font-size:14px;font-weight:600;text-align:center;padding:9px 16px}.promo button{color:#fff;background:none;border:0;text-decoration:underline;font-weight:700;cursor:pointer;font-size:14px;padding:0}
+nav.main{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .top{display:flex;align-items:center;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin-right:auto;line-height:1.1}
+.logo i{width:40px;height:40px;border-radius:10px;background:var(--blue);display:grid;place-items:center;flex:none}
+.logo b{font:900 19px 'Plus Jakarta Sans',sans-serif;display:block}.logo small{font-size:12px;color:var(--mut)}
+.tel{display:flex;flex-direction:column;font-size:12px;color:var(--mut);text-decoration:none;line-height:1.2}.tel b{font:800 17px 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line)}.menu a{flex:none;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent}.menu a:hover{border-color:var(--acc)}
+.np{display:flex;align-items:center;gap:8px}.np form{display:flex;align-items:stretch;border:1.5px solid #1b1f24;border-radius:8px;overflow:hidden;background:linear-gradient(#fff,#eef1f4);height:40px;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px #d3d8de}.np form:focus-within{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px #d3d8de,0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.np .eu{background:linear-gradient(160deg,#1a52d6,#0a3497);color:#fff;width:22px;display:grid;place-items:end center;padding-bottom:3px;font:800 11px 'Plus Jakarta Sans',sans-serif}
+.np input{border:0;border-radius:0;width:118px;min-height:0;padding:0 8px;font:700 17px 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#16191d;background:transparent;text-align:center}.np input:focus-visible{outline:0}.np input::placeholder{color:#c3c8cf}
+.np form button{border:0;background:linear-gradient(160deg,#ffe14a,#f2c400);width:36px;cursor:pointer;display:grid;place-items:center;color:#111}
+.nc{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:4px 6px 4px 10px;min-height:44px;max-width:300px}
+.nc span{line-height:1.15;font-size:12px;color:var(--mut);overflow:hidden}.nc b{display:block;font:800 14px 'Plus Jakarta Sans',sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nc button{border:0;background:none;color:var(--mut);cursor:pointer;min-width:32px;min-height:32px;font-size:18px}.nc .btn{min-height:36px;padding:0 12px;font-size:14px;color:#fff;background:var(--acc)}
+.nerr{position:absolute;top:100%;right:0;background:#d23a1a;color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;margin-top:4px;white-space:nowrap}
+@media(max-width:1000px){.tel{display:none}}
+@media(max-width:700px){nav .top>.btn{display:none}.menu{display:none}.logo small{display:none}.np input{width:96px;font-size:16px}.nc{max-width:200px}.nc .btn{display:none}}
+.mbar{display:none}@media(max-width:700px){.mbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0 0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.mbar a,.mbar button{display:grid;place-items:center;padding:8px 0;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;min-height:56px;border:0;background:none}.mbar .m{background:var(--acc);color:#fff}body.home{padding-bottom:60px}}
+</style>
+<div id="home">
+<div class="promo"><span class="pl">Check-up de 25 pontos gratuito na marcação de qualquer revisão em dezembro</span><span class="ps">Check-up grátis em dezembro</span> · <button data-go="revisao">Marcar já</button></div>
+<nav class="main"><div class="w top">
+ <a class="logo" href="#"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></i><span><b>José P. Carreira</b><small>Auto Mecânica</small></span></a>
+ <div class="np" style="position:relative" aria-live="polite">
+  <form id="nf" autocomplete="off" aria-label="Identificar o meu carro"><div class="eu">P</div><input id="nmat" maxlength="8" placeholder="AA-00-AA" aria-label="Matrícula"><button aria-label="Procurar carro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+  <div class="nc" id="nc" hidden></div><div class="nerr" id="nerr" hidden></div>
+ </div>
+ <button class="thm" aria-label="Mudar para modo escuro" title="Modo claro/escuro"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+ <a class="tel" href="tel:+351244872082">Ligue-nos<b>244 872 082</b></a>
+ <button class="btn" data-go="">Marcar serviço</button>
+ <div class="acc"><button class="thm acb" aria-haspopup="true" aria-label="Entrar na conta" title="A minha conta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div>
+</div><div class="w menu"><a href="#ofertas">Ofertas</a><a href="#servicos">Serviços</a><a href="#avaliacoes">Avaliações</a><a href="#porque">Porquê nós</a><a href="#contactos">Contactos</a></div></nav>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding-block:clamp(36px,6vw,72px);position:relative;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(30px,3.6vw,44px);font-weight:800;max-width:17ch;margin-bottom:.35em}
+.hero p.l{font-size:17px;color:#c3d7ee;max-width:46ch;margin:0 0 22px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:8px;color:#dbe8f7}.ticks li::before{content:"✓";color:#8cc4ef;font-weight:900;margin-right:10px}
+.box{background:var(--bg);color:var(--ink);border-radius:18px;box-shadow:0 24px 60px #0007;padding:clamp(20px,3vw,30px)}
+.plate{display:flex;max-width:380px;height:60px;border-radius:9px;overflow:hidden;background:linear-gradient(#fff,#eef1f4);border:1.5px solid #1b1f24;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #c9ced5,0 1px 0 #fff3,0 10px 24px -10px #0006;transition:box-shadow .2s}
+.plate:focus-within{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #c9ced5,0 0 0 4px color-mix(in srgb,var(--acc) 35%,transparent),0 10px 24px -10px #0006}
+.plate .eu{background:linear-gradient(160deg,#1a52d6,#0a3497);color:#fff;width:34px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 0 6px;font:700 13px 'Plus Jakarta Sans',sans-serif;letter-spacing:.05em}
+.plate input{border:0;border-radius:0;font:700 30px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:#16191d;text-transform:uppercase;padding:0 10px;min-height:0;height:100%;background:transparent;text-align:center;text-shadow:0 1px 0 #fff}
+.plate input::placeholder{color:#c6cbd2;letter-spacing:.12em}.plate input:focus-visible{outline:0}.plate .yr{background:linear-gradient(160deg,#ffe14a,#f2c400);width:16px;flex:none}
+.plate.sm{height:56px}.plate.sm input{font-size:26px}
+.go{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}.go .btn{min-height:54px;font-size:17px;flex:1 1 200px}
+.ex{color:var(--mut);font-size:14px;margin-top:10px}.ex button,.lnk{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;padding:4px;font-weight:600;font-size:14px}
+.road{position:absolute;inset:auto 0 0 0;height:8px;background:repeating-linear-gradient(90deg,#8cc4ef 0 60px,transparent 60px 100px);opacity:.6}
+.err{color:#d23a1a;margin-top:8px;min-height:1.4em;font-size:14px}
+.stepsprev{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}.stepsprev span{font-size:12px;color:var(--mut);background:var(--soft);border-radius:99px;padding:4px 10px}
+</style>
+<header class="hero"><div class="w hgrid">
+ <div>
+  <h1>A oficina perto de si, com preço fechado antes de começar.</h1>
+  <p class="l">Veja os serviços e as ofertas. Quando quiser, escreva a matrícula e simulamos tudo consigo, passo a passo.</p>
+  <ul class="ticks"><li>Orçamento antes de qualquer trabalho</li><li>Revisão segundo o plano do fabricante</li><li>Todas as marcas, ligeiros e comerciais</li></ul>
+ </div>
+ <form class="box" id="hf" autocomplete="off">
+  <h3>Simule e marque em 5 passos</h3>
+  <label for="hmat">Matrícula do seu carro</label>
+  <div class="plate"><div class="eu"><svg width="20" height="20" viewBox="0 0 30 30"><g fill="#f9d71c" id="stars"></g></svg>P</div><input id="hmat" maxlength="8" placeholder="AA-00-AA" aria-describedby="herr"><div class="yr"></div></div>
+  <div class="err" id="herr" role="alert"></div>
+  <div class="go"><button class="btn">Continuar</button></div>
+  <div class="ex"><span>Experimente <button type="button" data-p="45-ZB-12">45-ZB-12</button></span><button type="button" data-go="">Continuar sem matrícula</button><a class="lnk" data-wa href="#" target="_blank" rel="noopener" style="color:#128c4a">Marcar por WhatsApp</a></div>
+  <div class="stepsprev"><span>1<br>Carro</span><span>2<br>Serviços</span><span>3<br>Dia</span><span>4<br>Dados</span><span>5<br>Confirmar</span></div>
+ </form>
+</div><div class="road"></div></header>
+
+<style>
+.help{padding-block:28px;border-bottom:1px solid var(--line)}.help .w{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.help b{flex:none;font:800 18px 'Plus Jakarta Sans',sans-serif;margin-right:8px}@media(max-width:700px){.help b{width:100%}}
+.help button{flex:none;border:1.5px solid var(--line);border-radius:99px;padding:10px 16px;color:var(--ink);background:none;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}.help button:hover{border-color:var(--blue);color:var(--blue)}
+</style>
+<div class="help"><div class="w"><b>Em que podemos ajudar?</b><button data-go="revisao">Fazer a revisão</button><button data-go="pneus">Trocar pneus</button><button data-go="travoes">Travões a chiar</button><button data-go="diagnostico">Luz acesa no painel</button><button data-go="ac">Ar condicionado fraco</button><button data-go="inspecao">Preparar a inspeção</button><button data-go="bateria">Carro não pega</button></div></div>
+
+<style>
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.offer{border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px;min-height:220px;color:#fff}
+.offer:nth-child(1){background:#2f6fb5}.offer:nth-child(2){background:#13315c}.offer:nth-child(3){background:#1d4e89}.offer:nth-child(4){background:#4a90c8}
+.offer small{font-weight:600;opacity:.85}.offer h3{font-size:24px;margin:0}.offer p{margin:0;opacity:.9;font-size:15px}
+.offer .pr{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:10px}.offer .pr b{font:900 32px/1 'Plus Jakarta Sans',sans-serif}.offer .pr b span{font-size:14px;font-weight:600;display:block;opacity:.85}
+.offer button{color:inherit;background:#fff3;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+</style>
+<section id="ofertas" style="padding-bottom:0"><div class="w">
+ <div class="head"><h2>Ofertas do momento</h2><p>Válidas para marcações feitas até ao fim do mês.</p></div>
+ <div class="offers">
+  <article class="offer"><small>Revisão</small><h3>Revisão oficial sem perder a garantia</h3><p>Plano do fabricante com peças de qualidade equivalente.</p><div class="pr"><b><span>desde</span>89 €</b><button data-go="revisao">Simular</button></div></article>
+  <article class="offer"><small>Pneus</small><h3>4 pneus com montagem incluída</h3><p>Equilibragem, válvulas e ecovalor no preço.</p><div class="pr"><b><span>desde</span>49,99 €<span>por pneu</span></b><button data-go="pneus">Simular</button></div></article>
+  <article class="offer"><small>Bateria</small><h3>Teste de bateria grátis</h3><p>Desconto na nova com a entrega da antiga.</p><div class="pr"><b><span>desde</span>89 €</b><button data-go="bateria">Marcar</button></div></article>
+  <article class="offer"><small>Inverno</small><h3>Check-up de 25 pontos</h3><p>Luzes, travões, escovas e líquidos antes da chuva.</p><div class="pr"><b>Grátis</b><button data-go="checkup">Marcar</button></div></article>
+ </div>
+ <p class="note">Ofertas e preços de exemplo.</p>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:32px}
+.svc article{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.svc .ph{aspect-ratio:16/8;background:var(--soft);display:grid;place-items:center;color:var(--blue)}
+.svc .tx{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}.svc p{margin:0;color:var(--mut);font-size:15px}
+.svc .pr{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center}.svc .pr b{font:800 20px 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.svc .pr button{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;min-height:44px}
+</style>
+<section id="servicos"><div class="w">
+ <div class="head"><h2>Serviços da oficina</h2><p>Escolha o serviço e simule o orçamento para o seu carro em poucos passos.</p></div>
+ <div class="svc" id="svc"></div>
+</div></section>
+
+<style>
+#avaliacoes .rv{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+@media(max-width:900px){#avaliacoes .rv{grid-template-columns:1fr}}
+.rsum{background:var(--soft);border-radius:18px;padding:24px}.rsum .big{font:800 54px/1 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.stars{color:#e8a317;letter-spacing:2px;font-size:20px}.stars .off{color:var(--line)}
+.dist{display:grid;gap:6px;margin:16px 0}.dist div{display:grid;grid-template-columns:14px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.dist i{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.dist i b{display:block;height:100%;background:#e8a317}
+.rlist{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.rcard{flex:0 0 min(320px,85%);scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.rcard p{margin:0;font-size:15px}.rcard .who{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px}.rcard .av{width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:800}
+.rcard small{color:var(--mut);font-size:13px}.rempty{flex:1;min-height:200px;display:grid;place-items:center;border:1.5px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--mut)}
+.rnav{display:flex;gap:8px;margin-top:10px}.rnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:18px}
+.rate{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}.rate input{position:absolute;opacity:0;width:1px;min-height:0}.rate label{font-size:32px;color:var(--line);cursor:pointer;margin:0;line-height:1}
+.rate input:checked~label,.rate label:hover,.rate label:hover~label{color:#e8a317}.rate input:focus-visible+label{outline:2px solid var(--blue)}
+</style>
+<section id="avaliacoes"><div class="w">
+ <div class="head"><h2>O que dizem os clientes</h2><p>Avaliações reais de quem já passou pela oficina.</p></div>
+ <div class="rv">
+  <div class="rsum" id="rsum"></div>
+  <div><div class="rlist" id="rlist"></div><div class="rnav" id="rnav" hidden><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Seguinte">→</button></div></div>
+ </div>
+</div></section>
+
+<div class="modal" id="rmod" hidden role="dialog" aria-modal="true" aria-labelledby="rtl">
+ <div class="card"><button class="x" id="rx" aria-label="Fechar">×</button>
+  <h2 id="rtl" style="font-size:26px">Deixar avaliação</h2>
+  <form id="rf" novalidate>
+   <div><label>A sua nota</label><div class="rate"><input type="radio" name="rr" id="rr5" value="5"><label for="rr5" title="5 estrelas">★</label><input type="radio" name="rr" id="rr4" value="4"><label for="rr4" title="4 estrelas">★</label><input type="radio" name="rr" id="rr3" value="3"><label for="rr3" title="3 estrelas">★</label><input type="radio" name="rr" id="rr2" value="2"><label for="rr2" title="2 estrelas">★</label><input type="radio" name="rr" id="rr1" value="1"><label for="rr1" title="1 estrelas">★</label></div></div>
+   <div class="row" style="margin-top:12px"><div><label for="rn">Nome</label><input id="rn" autocomplete="name"></div><div><label for="rs">Serviço feito</label><select id="rs"></select></div></div>
+   <div><label for="rc">Comentário</label><textarea id="rc" rows="4" maxlength="500" placeholder="Como correu a sua experiência?"></textarea></div>
+   <div class="err" id="rerr" role="alert"></div>
+   <button class="btn" style="width:100%;min-height:50px;margin-top:8px">Enviar avaliação</button>
+   <p class="note" style="margin:10px 0 0">A avaliação aparece no site depois de a oficina a confirmar.</p>
+  </form>
+  <div id="rok" hidden style="text-align:center;padding:20px 0"><h3>Obrigado!</h3><p class="note">Recebemos a sua avaliação. Aparece no site assim que for confirmada.</p></div>
+ </div>
+</div>
+
+<style>
+#porque{background:var(--soft)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:32px}.why div{border-top:3px solid var(--acc);padding-top:16px}.why b{font:800 19px 'Plus Jakarta Sans',sans-serif;display:block;margin-bottom:6px}.why p{margin:0;color:var(--mut);font-size:15px}
+.perks{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:40px;padding:22px;background:var(--bg);border-radius:16px;font-weight:600;font-size:15px}.perks span::before{content:"●";color:var(--blue);margin-right:8px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:40px;background:var(--deep);color:#fff;border-radius:18px;padding:clamp(22px,4vw,36px)}.cta h3{font-size:clamp(24px,3vw,32px);margin:0}
+</style>
+<section id="porque"><div class="w">
+ <h2>Porquê a José P. Carreira?</h2>
+ <div class="why">
+  <div><b>Preço fechado</b><p>Recebe o orçamento antes de começarmos. Nada é feito sem a sua aprovação.</p></div>
+  <div><b>Mantém a garantia</b><p>Revisões segundo o plano do fabricante, registadas no livro de manutenção.</p></div>
+  <div><b>Explicamos tudo</b><p>Mostramos as peças substituídas e o porquê de cada trabalho.</p></div>
+  <div><b>Pronto no mesmo dia</b><p>Revisões e pneus marcados de manhã ficam prontos ao fim da tarde.</p></div>
+ </div>
+ <div class="perks"><span>Recolha e entrega ao domicílio</span><span>Carro de substituição</span><span>Marcação online</span><span>Higienização do interior</span><span>Pagamento MB Way e cartão</span></div>
+ <div class="cta"><h3>Pronto para simular o seu orçamento?</h3><button class="btn" data-go="" style="min-height:54px;padding:0 28px">Começar agora</button></div>
+</div></section>
+
+<style>
+footer{padding-block:48px;font-size:15px;border-top:1px solid var(--line)}footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}footer b{display:block;font-family:'Plus Jakarta Sans',sans-serif;margin-bottom:6px}footer p{margin:0;color:var(--mut)}footer a{color:var(--blue)}
+</style>
+<footer id="contactos"><div class="w">
+ <div><b>Auto Mecânica José P. Carreira</b><p>Mecânica geral, pneus, diagnóstico e revisões de todas as marcas.</p></div>
+ <div><b>Morada</b><p>Rua da Oficina, 00<br>0000-000 Localidade</p></div>
+ <div><b>Contactos</b><p>Tel. <a href="tel:+351244872082">244 872 082</a><br>Tlm. <a href="tel:+351919590749">919 590 749</a><br><a href="mailto:josepcarreira@iol.pt">josepcarreira@iol.pt</a><br><a href="https://www.facebook.com/jpcoficinaauto" target="_blank" rel="noopener">Facebook</a></p></div>
+ <div><b>Horário</b><p>Seg–Sex 8h30–18h30<br>Sáb 9h–13h<br><a href="#oficina">Área da oficina</a></p></div>
+ <p class="note" style="grid-column:1/-1">A morada e os dados das matrículas são de exemplo. A pesquisa de matrícula usa dados simulados, prontos para ligar a uma API real.</p>
+</div></footer>
+<a class="wa" data-wa href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1 .1-1.2-.2-.1-.4-.2z"/></svg><span>Marcar por WhatsApp</span></a>
+<nav class="mbar" aria-label="Atalhos"><a href="tel:+351244872082">Ligar</a><a data-wa href="#" target="_blank" rel="noopener" style="color:#128c4a">WhatsApp</a><a href="#servicos">Serviços</a><button class="m" data-go="">Simular</button></nav>
+</div>
+
+<!-- ================= SIMULADOR ================= -->
+<style>
+.wbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.wbar .w{display:flex;align-items:center;gap:16px;height:64px}
+.stepper{display:flex;gap:6px;list-style:none;margin:0;padding:18px 0 0;overflow-x:auto}
+.stepper li{flex:1 0 auto;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.stepper li::before{content:"";height:5px;border-radius:3px;background:var(--line)}
+.stepper li.ok{color:var(--ink)}.stepper li.ok::before{background:var(--blue)}.stepper li.cur{color:var(--acc)}.stepper li.cur::before{background:var(--acc)}
+.stepper button{all:unset;cursor:pointer}.stepper button:focus-visible{outline:3px solid var(--blue)}
+.wgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding-block:28px 60px;align-items:start}
+@media(max-width:900px){.wgrid{grid-template-columns:1fr}}
+.step h2{font-size:clamp(28px,4vw,38px)}.step>p.l{color:var(--mut);margin:0 0 22px}
+.nav2{display:flex;gap:10px;justify-content:space-between;margin-top:26px}.nav2 .btn{min-height:52px;padding:0 26px}
+.sum{position:sticky;top:84px}.sum h3{margin-bottom:12px}.sum ul{list-style:none;padding:0;margin:0}.sum li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}.sum li span:first-child{color:var(--mut)}
+.sum .grp{font:800 13px 'Plus Jakarta Sans',sans-serif;color:var(--mut);margin-top:14px;text-transform:none}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px}.tot b{font:900 clamp(32px,4vw,42px)/1 'Plus Jakarta Sans',sans-serif;color:var(--blue)}
+.mtot{display:none}
+@media(max-width:900px){.sum{position:static}.mtot{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;gap:12px}.mtot div{flex:1;line-height:1.2}.mtot b{font:900 22px 'Plus Jakarta Sans',sans-serif;color:var(--blue);display:block}.mtot .btn{min-height:50px}body.wiz{padding-bottom:76px}}
+.carc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;background:var(--soft);border-radius:14px;padding:18px;margin-top:16px}
+.carc h3{grid-column:1/-1;font-size:22px;margin:0}.carc small{display:block;color:var(--mut);font-size:12px}.carc b{font-size:15px}
+@media(max-width:520px){.carc{grid-template-columns:1fr 1fr}}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-block:16px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;margin:0;font-weight:400}.opt input{position:absolute;opacity:0;width:1px;min-height:0}.opt span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;height:100%;background:var(--bg)}
+.opt span b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:17px}.opt span small{color:var(--mut);font-size:13px}
+.opt input:checked+span{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}.opt input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px;font-weight:400;margin:0}.chk input{width:20px;min-height:20px;flex:none;accent-color:var(--blue)}.chk em{margin-left:auto;font-style:normal;color:var(--mut);white-space:nowrap}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.pick label{margin:0;position:relative}.pick input{position:absolute;opacity:0;width:1px;min-height:0}
+.pick label>span{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;font-weight:400;height:100%}
+.pick label>span>i{width:42px;height:42px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--blue);flex:none}
+.pick label>span b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px}.pick label>span small{color:var(--mut);font-size:13px}
+.pick input:checked+span{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}.pick input:checked+span i{background:var(--blue);color:#fff}.pick input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.cfg{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,24px)}.cfg h3{display:flex;justify-content:space-between;gap:10px}.cfg h3 b{color:var(--blue)}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.days button,.slots button{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;cursor:pointer;min-height:44px}
+.days button{width:76px;padding:10px 0;text-align:center}.days b{display:block;font:800 22px 'Plus Jakarta Sans',sans-serif}.days small{font-size:12px;color:var(--mut)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.days button[aria-pressed=true] small{color:#dce6ff}
+.slots button:disabled{text-decoration:line-through;opacity:.4;cursor:not-allowed}
+.rev dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:0}.rev dt{color:var(--mut)}.rev dd{margin:0;text-align:right;font-weight:600}
+.rev .blk{border-bottom:1px solid var(--line);padding:16px 0}.rev .blk h3{display:flex;justify-content:space-between;align-items:center;font-size:17px}
+.done{text-align:center;padding:clamp(30px,6vw,60px) 10px}.done .ck{width:72px;height:72px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 18px}
+.done .ref{font:900 30px 'Plus Jakarta Sans',sans-serif;color:var(--blue);margin:8px 0}
+</style>
+<div id="wiz" hidden>
+ <div class="wbar"><div class="w"><a class="logo" href="#"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></i><span><b>José P. Carreira</b><small>Simulador e marcação</small></span></a><button class="thm" aria-label="Mudar para modo escuro" title="Modo claro/escuro"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><div class="acc"><button class="thm acb" aria-haspopup="true" aria-label="Entrar na conta" title="A minha conta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div><a class="btn g bk" href="#" aria-label="Voltar ao site"><span>Voltar ao site</span></a></div></div>
+ <div class="w"><ol class="stepper" id="stp"></ol></div>
+ <div class="w wgrid">
+  <div>
+   <!-- 1 carro -->
+   <div class="step" data-s="0">
+    <h2>O seu carro</h2><p class="l">Confirme o carro e a quilometragem. Usamos estes dados para calcular o orçamento.</p>
+    <form id="cf" autocomplete="off" class="card">
+     <label for="mat">Matrícula</label>
+     <div style="display:flex;gap:10px;flex-wrap:wrap"><div class="plate sm" style="flex:1 1 260px"><div class="eu"><svg width="20" height="20" viewBox="0 0 30 30"><g fill="#f9d71c" class="st2"></g></svg>P</div><input id="mat" maxlength="8" placeholder="AA-00-AA" aria-describedby="cerr"><div class="yr"></div></div><button class="btn" id="cgo" style="flex:0 1 auto;min-height:66px">Procurar</button></div>
+     <div class="err" id="cerr" role="alert"></div>
+     <div id="carc"></div>
+     <p style="margin:14px 0 0"><button type="button" class="lnk" id="manual" style="padding-left:0">Não sei a matrícula — indicar o carro à mão</button></p>
+     <div id="man" hidden class="row">
+      <div><label for="mmk">Marca e modelo</label><input id="mmk" placeholder="Ex.: Renault Clio"></div>
+      <div><label for="myr">Ano</label><input id="myr" type="number" min="1980" max="2026" placeholder="2018"></div>
+      <div><label for="rfu">Combustível</label><select id="rfu"><option>Gasolina</option><option>Gasóleo</option><option>Híbrido</option><option>Elétrico</option></select></div>
+      <div><label for="rcc">Cilindrada (cc)</label><input id="rcc" type="number" min="0" step="100" value="1500"></div>
+     </div>
+     <div class="row" style="margin-bottom:0"><div><label for="rkm">Quilómetros atuais</label><input id="rkm" type="number" min="0" step="1000" placeholder="Ex.: 90000"></div></div>
+     <p class="note" id="rnext" style="margin:8px 0 0"></p>
+    </form>
+   </div>
+   <!-- 2 serviços -->
+   <div class="step" data-s="1" hidden>
+    <h2>Que serviços precisa?</h2><p class="l">Escolha um ou mais. A revisão e os pneus têm orçamento detalhado para o seu carro.</p>
+    <div class="pick" id="pick"></div>
+    <div class="cfg" id="cfgRev" hidden>
+     <h3>Revisão <b id="rsub"></b></h3>
+     <div class="opts" role="radiogroup" aria-label="Tipo de revisão" id="rtype"></div>
+     <div style="margin-top:16px" id="ritems"></div>
+    </div>
+    <div class="cfg" id="cfgTyre" hidden>
+     <h3>Pneus <b id="tsub"></b></h3>
+     <p class="note" style="margin:0 0 6px">A medida está no flanco do pneu, por exemplo 205/55 R16.</p>
+     <div class="row">
+      <div><label for="tw">Largura</label><select id="tw"></select></div><div><label for="tp">Perfil</label><select id="tp"></select></div>
+      <div><label for="tr">Jante</label><select id="tr"></select></div><div><label for="tq">Quantidade</label><select id="tq"><option value="1">1 pneu</option><option value="2">2 pneus</option><option value="4" selected>4 pneus</option></select></div>
+     </div>
+     <label>Estação</label><div class="opts" id="tseason" style="margin-bottom:16px"></div>
+     <label>Gama</label><div class="opts" id="ttier"></div>
+     <div style="margin-top:16px" id="textra"></div>
+    </div>
+    <div class="err" id="serr" role="alert"></div>
+   </div>
+   <!-- 3 dia -->
+   <div class="step" data-s="2" hidden>
+    <h2>Dia e hora</h2><p class="l">Deixe o carro à hora marcada. Avisamos por telefone quando estiver pronto.</p>
+    <div class="card">
+     <label>Dia</label><div class="days" id="bd"></div>
+     <label style="margin-top:18px">Hora de entrega</label><div class="slots" id="bh"></div>
+     <div style="margin-top:18px"><label class="chk"><input type="checkbox" id="bc"> Preciso de carro de substituição<em>sujeito a disponibilidade</em></label><label class="chk"><input type="checkbox" id="brec"> Recolha e entrega ao domicílio<em>15,00 €</em></label></div>
+     <div class="err" id="derr" role="alert"></div>
+    </div>
+   </div>
+   <!-- 4 dados -->
+   <form class="step" data-s="3" hidden id="df" novalidate>
+    <h2>Os seus dados</h2><p class="l">Só para confirmarmos a marcação. Não enviamos publicidade sem autorização.</p>
+    <div class="card">
+     <div class="row" style="margin-top:0"><div><label for="bn">Nome</label><input id="bn" autocomplete="name"></div><div><label for="bp">Telemóvel</label><input id="bp" type="tel" autocomplete="tel" placeholder="9xx xxx xxx"></div></div>
+     <div class="row"><div><label for="be">Email</label><input id="be" type="email" autocomplete="email"></div><div id="addrw" hidden><label for="ba">Morada de recolha</label><input id="ba" autocomplete="street-address"></div></div>
+     <label for="bo">Observações</label><textarea id="bo" rows="3" placeholder="Barulho ao travar, luz no painel…"></textarea>
+     <label class="chk" style="margin-top:12px"><input type="checkbox" id="bg"> Aceito que os meus dados sejam usados para gerir esta marcação.</label>
+     <div class="err" id="ferr" role="alert"></div>
+    </div>
+   </form>
+   <!-- 5 confirmar -->
+   <div class="step" data-s="4" hidden>
+    <h2>Confirme a marcação</h2><p class="l">Reveja tudo antes de confirmar. Pode alterar qualquer passo.</p>
+    <div class="card rev" id="review"></div>
+    <div class="err" id="xerr" role="alert"></div>
+   </div>
+   <!-- feito -->
+   <div class="step done" data-s="5" hidden>
+    <div class="ck"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h2>Marcação confirmada</h2><div class="ref" id="dref"></div><p id="dtxt" style="max-width:46ch;margin:0 auto 22px;color:var(--mut)"></p><div id="mailok" style="display:flex;gap:10px;align-items:center;justify-content:center;background:var(--soft);border-radius:12px;padding:12px 16px;max-width:460px;margin:0 auto 18px;font-size:15px"></div><p class="note" style="margin:0 0 8px">Também quer receber no WhatsApp?</p><a class="wa in" id="wad" href="#" target="_blank" rel="noopener" style="max-width:360px;margin:0 auto 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1 .1-1.2-.2-.1-.4-.2z"/></svg><span>Receber também no WhatsApp</span></a>
+    <a class="btn" href="#">Voltar ao site</a>
+   </div>
+   <div id="waw" hidden style="margin-top:16px"><a class="wa in" id="wab" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1 .1-1.2-.2-.1-.4-.2z"/></svg><span>Prefiro enviar este pedido por WhatsApp</span></a><p class="note" style="text-align:center;margin:8px 0 0">Abre o WhatsApp com o pedido já escrito. A marcação fica confirmada quando a oficina responder.</p></div>
+   <div class="nav2" id="nav2"><button class="btn g" id="back">Anterior</button><button class="btn" id="next">Continuar</button></div>
+  </div>
+  <aside class="card sum" id="sum"></aside>
+ </div>
+ <div class="mtot" id="mtot"><div><span class="note">Total estimado</span><b id="mtv">—</b></div><button class="btn" id="mnext">Continuar</button></div>
+</div>
+
+<div class="modal" id="auth" hidden role="dialog" aria-modal="true" aria-labelledby="atl">
+ <div class="card"><button class="x" id="ax" aria-label="Fechar">×</button>
+  <h2 id="atl" style="font-size:28px">A minha conta</h2><p id="rech" class="note" hidden style="margin:-4px 0 14px">Indique o email e o telemóvel da sua conta para definir uma nova palavra-passe. <button type="button" class="lnk" id="bkin" style="padding:0">Voltar a entrar</button></p>
+  <div class="atabs" role="tablist"><button role="tab" aria-selected="true" data-a="in">Entrar</button><button role="tab" aria-selected="false" data-a="up">Criar conta</button></div>
+  <form id="af" novalidate>
+   <div id="anw" hidden><label for="an">Nome</label><input id="an" autocomplete="name"></div>
+   <div id="apw2" hidden><label for="aph">Telemóvel</label><input id="aph" type="tel" autocomplete="tel" placeholder="9xx xxx xxx"></div>
+   <div><label for="ae">Email</label><input id="ae" type="email" autocomplete="email"></div>
+   <div id="aphr" hidden><label for="aphv">Telemóvel da conta</label><input id="aphv" type="tel" autocomplete="tel" placeholder="9xx xxx xxx"></div>
+   <div><label for="apw" id="apwl">Palavra-passe</label><input id="apw" type="password" autocomplete="current-password" minlength="6"></div>
+   <div id="apw2w" hidden><label for="apwc">Confirmar nova palavra-passe</label><input id="apwc" type="password" autocomplete="new-password"></div>
+   <p id="fgw" style="margin:-4px 0 10px;text-align:right"><button type="button" class="lnk" id="fg" style="padding:4px 0">Esqueceu a palavra-passe?</button></p>
+   <div class="err" id="aerr" role="alert" style="margin:0 0 8px"></div>
+   <button class="btn" id="ago" style="width:100%;min-height:52px">Entrar</button>
+   <p class="note" id="ademo" style="margin:12px 0 0">Modo de demonstração: a conta fica guardada apenas neste browser.</p>
+  </form>
+ </div>
+</div>
+
+<!-- ================= CONTA ================= -->
+<div id="conta" hidden>
+ <div class="wbar"><div class="w"><a class="logo" href="#"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></i><span><b>José P. Carreira</b><small>A minha conta</small></span></a><a class="btn g bk" href="#" aria-label="Voltar ao site"><span>Voltar ao site</span></a></div></div>
+ <section style="padding-top:36px"><div class="w" id="contac"></div></section>
+</div>
+
+<!-- ================= ÁREA DA OFICINA ================= -->
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:16px}.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{font-size:13px;color:var(--mut);font-weight:600}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;background:var(--soft)}.scroll{overflow-x:auto}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}}
+</style>
+<div id="adm" hidden>
+ <div class="wbar"><div class="w"><a class="logo" href="#"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></i><span><b>José P. Carreira</b><small>Área da oficina</small></span></a><button class="thm" aria-label="Mudar para modo escuro" title="Modo claro/escuro"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><div class="acc"><button class="thm acb" aria-haspopup="true" aria-label="Entrar na conta" title="A minha conta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div><a class="btn g bk" href="#" aria-label="Voltar ao site"><span>Voltar ao site</span></a></div></div>
+ <section style="padding-top:36px"><div class="w"><h2>Marcações recebidas</h2><p class="note">Só a equipa da oficina (dono e editores do site) vê esta lista.</p><div class="card" id="admc">A carregar marcações…</div><h2 style="margin-top:36px">Avaliações por aprovar</h2><div class="card" id="admr">A carregar avaliações…</div></div></section>
+</div>
+
+<style>
+/* compact */
+.box{padding:clamp(18px,2.4vw,24px)}.box h3{margin-bottom:10px}.err:empty{min-height:0;margin:0}.go{margin-top:12px}.go .btn{min-height:48px}.stepsprev{margin-top:12px}
+.hero{padding-block:clamp(28px,4.5vw,56px)}
+.stepper{padding-top:12px}.wgrid{padding-block:18px 48px;gap:22px}.step h2{font-size:clamp(24px,3vw,30px);margin-bottom:4px}.step>p.l{margin-bottom:14px;font-size:15px}
+.card{padding:clamp(16px,2.2vw,22px)}.row{margin-block:10px;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.pick{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.pick label>span{padding:9px 10px;gap:10px}.pick label>span>i{width:34px;height:34px}.pick label>span b{font-size:14px}.pick label>span small{font-size:12px}
+.cfg{margin-top:12px;padding:16px}.opt span{padding:9px 12px}.opt span b{font-size:15px}.opt span small{font-size:12px}
+#ritems,#textra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}#ritems>label:first-child,#textra>label:first-child{grid-column:1/-1}
+@media(max-width:600px){#ritems,#textra{grid-template-columns:1fr}}
+.chk{padding:7px 0;font-size:14px}#ritems{margin-top:12px!important}#textra{margin-top:12px!important}#tseason{margin-bottom:10px!important}
+.days button{width:64px;padding:6px 0}.days b{font-size:18px}.slots{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin-top:8px}.slots button{min-height:40px;font-size:15px}
+.sum li{padding:5px 0;font-size:14px}.sum .grp{margin-top:10px}.tot{margin:10px 0 2px}.tot b{font-size:clamp(28px,3vw,34px)}
+.nav2{margin-top:16px}.nav2 .btn{min-height:48px}
+.sum ul.lines{max-height:none}
+.opts{gap:8px}.opt span{text-align:center;padding:10px 8px}.opt span b{display:block}.opt span small{display:none}
+#cfgTyre .row{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:560px){#cfgTyre .row{grid-template-columns:1fr 1fr}}
+.cfg h3{margin-bottom:10px}.cfg label{font-size:13px;margin-bottom:4px}
+</style>
+<style>
+/* dark polish */
+:root.dk .card,:root.dk .box,:root.dk .svc article,:root.dk .cfg{background:#112038;border-color:#24395a;box-shadow:0 1px 0 #ffffff0a inset,0 12px 32px -16px #000a}
+:root.dk .hero{background:radial-gradient(1200px 500px at 75% 10%,#1a3d6b 0%,transparent 60%),linear-gradient(180deg,#0f2a4d,#0b1d36)}
+:root.dk .box{border:1px solid #2c4670}
+:root.dk nav.main,:root.dk .wbar{background:#0a1524f2;backdrop-filter:blur(8px)}
+:root.dk #porque{background:#0d1b2f}:root.dk .perks{background:#112038}
+:root.dk .svc .ph,:root.dk .pick label>span>i{background:#16294a;color:#8ec1f0}
+:root.dk .opt span,:root.dk .pick label>span,:root.dk .days button,:root.dk .slots button,:root.dk input:not(.plate input):not(.np input),:root.dk select,:root.dk textarea{background:#0d1a2e;border-color:#2a4268}
+:root.dk .opt input:checked+span,:root.dk .pick input:checked+span{background:#16305a;border-color:#8ec1f0;box-shadow:0 0 0 2px #8ec1f0 inset}
+:root.dk .btn{background:#3b82cf}:root.dk .btn.g{background:transparent;border-color:#35507a;color:var(--ink)}
+:root.dk .tot b,:root.dk .cfg h3 b{color:#a9d2f7}
+:root.dk .help button{border-color:#2a4268;background:#0f1d31}
+:root.dk .offer{box-shadow:0 0 0 1px #ffffff14 inset}
+:root.dk footer{background:#08111e}
+:root.dk [data-wa].lnk,:root.dk .mbar a[data-wa]{color:#4ade80!important}
+</style>
+<style>
+/* responsive */
+.ps{display:none}
+.offers{grid-template-columns:repeat(4,minmax(0,1fr))}
+.svc{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:1600px){.hero h1{font-size:48px}.w{padding-inline:max(150px,calc((100vw - 1440px)/2))}}
+@media(max-width:1199px){.svc{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:1360px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.offer{min-height:180px}}
+.why{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px) and (min-width:901px){.go span,.ex{font-size:13px}}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.hgrid{gap:22px}.hero .ticks{grid-template-columns:repeat(3,auto);gap:6px 18px;font-size:14px}#next{display:none}.nav2{justify-content:flex-start}}
+@media(max-width:700px){
+ .pl{display:none}.ps{display:inline}
+ .np{display:none}.wa:not(.in){display:none}
+ .logo b{font-size:16px}.logo i{width:36px;height:36px}
+ .hero .ticks{display:none}.hero h1{font-size:28px}.hero p.l{font-size:15px;margin-bottom:0}.stepsprev{display:none}
+ section{padding-block:44px}.offers{grid-template-columns:1fr;gap:10px}.offer{min-height:0;padding:18px}.offer h3{font-size:20px}.offer .pr b{font-size:26px}
+ .svc{gap:10px;margin-top:20px}.svc .ph{aspect-ratio:3/1}.svc .tx{padding:12px;gap:2px}.svc p{display:none}.svc h3{font-size:15px}.svc .pr .btn{min-height:40px;font-size:14px}
+ .why{gap:16px;margin-top:20px}.perks{margin-top:22px}
+ .bk span{display:none}.bk::before{content:"←";font-size:20px}.bk{padding:0 14px}
+ .wbar .logo small{display:none}
+ .opts{grid-template-columns:repeat(3,minmax(0,1fr))}.opt span{padding:10px 4px;font-size:14px}.opt span b{font-size:14px}
+ .stepper li{font-size:11px}
+ .head{gap:8px}
+}
+</style>
+<style>
+/* square hero box */
+.box{max-width:420px;width:100%;justify-self:end;padding:26px}
+.box .plate{max-width:300px;width:100%;height:50px}.box .plate input{font-size:24px}.box .plate .eu{width:28px;font-size:11px}.box .plate .yr{width:12px}
+.box h3{font-size:22px;margin-bottom:14px}
+.box .go .btn{width:100%}
+.box .ex{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:12px}.box .ex button,.box .ex a{padding:4px 0}
+.box .stepsprev{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.box .stepsprev span{text-align:center;padding:6px 2px;font-size:11px;line-height:1.2}
+@media(max-width:900px){.box{justify-self:stretch;max-width:none}}
+
+:root.dk .atabs{background:#0d1a2e}:root.dk .atabs button[aria-selected=true]{background:#3b82cf;color:#fff;box-shadow:none}
+:root.dk .tabs button[aria-selected=true]{background:#16305a;color:#fff;border-color:#8ec1f0}
+:root.dk .days button[aria-pressed=true],:root.dk .slots button[aria-pressed=true]{background:#3b82cf;border-color:#8ec1f0;color:#fff}
+:root.dk .stepper li.cur{color:#8ec1f0}:root.dk .stepper li.cur::before{background:#8ec1f0}
+:root.dk .amenu a:hover,:root.dk .amenu button:hover{background:#16305a}
+.days{scrollbar-width:none}.days::-webkit-scrollbar{display:none}
+:root.dk .days button[aria-pressed=true]{box-shadow:0 0 0 2px #8ec1f0}
+</style>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const eur=n=>n.toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+{let g='';for(let i=0;i<12;i++)g+=`<circle cx="${(15+9*Math.cos(i*.5236)).toFixed(1)}" cy="${(15+9*Math.sin(i*.5236)).toFixed(1)}" r="1.4"/>`;$('#stars').innerHTML=g;$$('.st2').forEach(e=>e.innerHTML=g)}
+
+
+
+/* ---------- Supabase ---------- */
+const CFG=window.JPC_CONFIG||{};
+const SB=(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase)?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey):null;
+let IS_ADMIN=false;
+function sbShim(sb){const subs=[];let tm=null;const refresh=()=>{clearTimeout(tm);tm=setTimeout(()=>subs.forEach(f=>f()),150)};
+ sb.channel('kv-changes').on('postgres_changes',{event:'*',schema:'public',table:'kv'},refresh).subscribe();
+ const snap=r=>({id:r.path.split('/').pop(),exists:true,data:()=>r.data,metadata:{fromCache:false}});
+ return {refresh,
+  doc:p=>({async set(d){const c=p.split('/')[0];const q=c==='slots'?sb.from('kv').insert({path:p,coll:c,data:d}):sb.from('kv').upsert({path:p,coll:c,data:d});const {error}=await q;if(error)throw error;refresh()},
+   onSnapshot(cb,err){const f=async()=>{const {data,error}=await sb.from('kv').select('path,data').eq('path',p).maybeSingle();if(error)return err&&err(error);cb(data?snap(data):{exists:false,data:()=>undefined,metadata:{fromCache:false}})};subs.push(f);f()}}),
+  collection:c=>({onSnapshot(cb,err){const f=async()=>{const {data,error}=await sb.from('kv').select('path,data').eq('coll',c);if(error)return err&&err(error);cb({docs:(data||[]).map(snap)})};subs.push(f);f()}})}}
+/* ---------- tema ---------- */
+{const r=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+ const isDark=()=>r.dataset.mode?r.dataset.mode==='dark':r.dataset.theme?r.dataset.theme==='dark':mq.matches;
+ const paint=()=>{r.classList.toggle('dk',isDark());$$('.thm:not(.acb)').forEach(b=>b.setAttribute('aria-label',isDark()?'Mudar para modo claro':'Mudar para modo escuro'))};
+ let saved=null;try{saved=localStorage.getItem('dp_theme')}catch{}if(saved)r.dataset.mode=saved;
+ paint();mq.addEventListener('change',paint);new MutationObserver(paint).observe(r,{attributes:true,attributeFilter:['data-theme']});
+ document.addEventListener('click',e=>{if(!e.target.closest('.thm:not(.acb)'))return;const t=isDark()?'light':'dark';r.dataset.mode=t;paint();try{localStorage.setItem('dp_theme',t)}catch{}})}
+/* ---------- dados ---------- */
+const ic={
+oil:'<path d="M7 4h6l2 4H5zM5 8h10v10H5zM18 10l3 3-3 3"/>',tyre:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>',
+brake:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8h-5a3 3 0 0 0-3-3z"/>',diag:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M6 13l3-3 3 2 5-5M8 21h8"/>',
+ac:'<path d="M12 2v20M4 6l16 12M20 6L4 18"/>',align:'<path d="M4 20V4M20 20V4M8 12h8M10 9l-2 3 2 3M14 9l2 3-2 3"/>',
+batt:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5M17 7V5M7 13h4M15 11v4M13 13h4"/>',insp:'<path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/>',
+chk:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>'};
+const svg=(i,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg>`;
+const SV=[
+['revisao','Revisão','Óleo, filtros e verificação de 30 pontos, segundo o plano do fabricante.',89,'oil'],
+['pneus','Pneus','Venda e montagem de todas as medidas, com equilibragem incluída.',55,'tyre'],
+['travoes','Travões','Pastilhas, discos e líquido de travões, com teste no fim.',75,'brake'],
+['diagnostico','Diagnóstico eletrónico','Leitura de avarias com máquina multimarca e relatório.',35,'diag'],
+['ac','Ar condicionado','Carga de gás, desinfeção e teste de estanquidade.',59,'ac'],
+['alinhamento','Alinhamento de direção','Alinhamento 3D para um desgaste uniforme dos pneus.',35,'align'],
+['bateria','Bateria','Teste gratuito e substituição com reciclagem da antiga.',89,'batt'],
+['inspecao','Pré-inspeção','Verificamos tudo antes da IPO e levamos o carro ao centro.',45,'insp'],
+['checkup','Check-up de 25 pontos','Luzes, travões, escovas, pneus e líquidos. Grátis este mês.',0,'chk']];
+$('#svc').innerHTML=SV.filter(s=>s[0]!=='checkup').map(([id,t,d,p,i])=>`<article><div class="ph">${svg(i,54)}</div><div class="tx"><h3>${t}</h3><p>${d}</p><div class="pr"><button class="btn g" data-go="${id}" style="width:100%">Simular</button></div></div></article>`).join('');
+
+/* ---------- matrícula (API simulada) ---------- */
+const CARS=[['Renault','Clio 1.5 dCi','Gasóleo',1461,'195/55 R16'],['Peugeot','208 1.2 PureTech','Gasolina',1199,'195/55 R16'],['Volkswagen','Golf 1.6 TDI','Gasóleo',1598,'205/55 R16'],['Seat','Ibiza 1.0 TSI','Gasolina',999,'185/65 R15'],['Mercedes-Benz','Classe C 220d','Gasóleo',2143,'225/45 R17'],['BMW','Série 1 116d','Gasóleo',1496,'205/55 R16'],['Toyota','Yaris 1.5 Hybrid','Híbrido',1490,'185/60 R15'],['Fiat','500 1.2','Gasolina',1242,'175/65 R14'],['Citroën','C3 1.2','Gasolina',1199,'185/65 R15'],['Tesla','Model 3','Elétrico',0,'235/45 R18'],['Opel','Corsa 1.3 CDTI','Gasóleo',1248,'185/65 R15'],['Audi','A3 Sportback 30 TDI','Gasóleo',1968,'225/45 R17']];
+const valid=p=>/^([A-Z]{2}-\d{2}-[A-Z]{2}|\d{2}-[A-Z]{2}-\d{2}|\d{2}-\d{2}-[A-Z]{2}|[A-Z]{2}-\d{2}-\d{2})$/.test(p);
+const fmt=v=>{const c=v.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);return c.match(/.{1,2}/g)?.join('-')||''};
+const yearOf=p=>{if(/^[A-Z]{2}-\d{2}-[A-Z]{2}$/.test(p))return 2020+Math.min(6,p.charCodeAt(0)-65);if(/^\d{2}-[A-Z]{2}-\d{2}$/.test(p))return 2005+(p.charCodeAt(3)-65)%10;if(/^\d{2}-\d{2}-[A-Z]{2}$/.test(p))return 1996+(p.charCodeAt(6)-65)%9;return 1992+(+p[3])%4};
+/* API de matrículas: RegCheck (CheckPortugal). A chave fica no servidor:
+   aponte PLATE_API para o seu proxy (ver plate-proxy.js), que devolve o JSON do RegCheck.
+   Vazio = dados simulados. */
+const PLATE_API=(window.JPC_CONFIG&&window.JPC_CONFIG.plateApi)||'';
+const tv=v=>v&&typeof v==='object'?v.CurrentTextValue:v;
+async function lookupPlate(p){
+ if(PLATE_API){const r=await fetch(PLATE_API+'?plate='+encodeURIComponent(p),SB?{headers:{Authorization:'Bearer '+CFG.supabaseAnonKey,apikey:CFG.supabaseAnonKey}}:undefined);if(!r.ok)throw new Error('api');const j=await r.json();if(!tv(j.CarMake))throw new Error('notfound');
+  const fuel=String(tv(j.FuelType)||'').toLowerCase(),f=fuel.includes('diesel')||fuel.includes('gasóleo')?'Gasóleo':fuel.includes('el')?'Elétrico':fuel.includes('híbr')||fuel.includes('hybr')?'Híbrido':'Gasolina';
+  const year=+j.RegistrationYear||+String(j.RegistrationDate||'').slice(0,4)||2015;
+  return {plate:p,make:tv(j.CarMake),model:tv(j.CarModel)||j.ModelDescription||'',fuel:f,cc:parseInt(tv(j.EngineSize))||0,tyre:'205/55 R16',year,km:Math.max(8000,(2026-year)*14500),color:tv(j.Colour)||'—',version:j.Version||'',vin:tv(j.VechileIdentificationNumber)||''}}
+ return mockPlate(p)}
+async function mockPlate(p){await new Promise(r=>setTimeout(r,600));let h=0;for(const c of p)h=(h*31+c.charCodeAt(0))>>>0;
+ const [make,model,fuel,cc,tyre]=CARS[h%CARS.length],year=yearOf(p);return {plate:p,make,model,fuel,cc,tyre,year,km:Math.max(8000,(2026-year)*14500+(h%9000)),color:['Cinzento','Branco','Preto','Azul','Vermelho'][h%5]}}
+
+/* ---------- estado ---------- */
+const S={car:null,manual:false,svc:new Set(),day:null,hour:null};
+let REV={total:0,lines:[],t:''},TY={total:0,lines:[],d:''},step=0;
+const STEPS=['Carro','Serviços','Dia e hora','Dados','Confirmar'];
+
+/* ---------- navegação ---------- */
+function route(){const h=location.hash.slice(1);let v=h==='simulador'?'wiz':h==='oficina'?'adm':h==='conta'?'conta':'home';if(v==='conta'&&!ME){v='home';setTimeout(()=>openAuth('in'),0)}if(v==='conta')renderConta();
+ ['home','wiz','adm','conta'].forEach(x=>$('#'+x).hidden=x!==v);document.body.className=v;$('.wa:not(.in)').hidden=v!=='home';if(v!=='home'||!h)scrollTo(0,0)}
+addEventListener('hashchange',route);
+function openWiz(svc){if(svc)S.svc.add(svc);syncPick();location.hash='simulador';go(S.car||S.manual?(svc?1:0):0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();openWiz(b.dataset.go)});
+$('#hmat').addEventListener('input',e=>e.target.value=fmt(e.target.value));
+$$('.ex [data-p]').forEach(b=>b.onclick=()=>{$('#hmat').value=b.dataset.p;$('#hf').requestSubmit()});
+$('#hf').addEventListener('submit',async e=>{e.preventDefault();const p=$('#hmat').value;$('#herr').textContent='';
+ if(p&&!valid(p)){$('#herr').textContent='Formato inválido. Use, por exemplo, AA-00-AA ou 00-AA-00.';return}
+ if(p){$('#mat').value=p;await doLookup()}location.hash='simulador';go(0)});
+
+function go(n){step=n;$$('.step').forEach(s=>s.hidden=+s.dataset.s!==n);
+ $('#stp').innerHTML=STEPS.map((t,i)=>`<li class="${i<n||n===5?'ok':i===n?'cur':''}">${i<n&&n<5?`<button data-st="${i}">${i+1} ${t}</button>`:`${i+1} ${t}`}</li>`).join('');
+ $('#nav2').hidden=n===5;$('#sum').hidden=n===5;$('.wgrid').style.gridTemplateColumns=n===5?'1fr':'';$('#back').style.visibility=n===0?'hidden':'visible';
+ const lbl=n===4?'Confirmar marcação':'Continuar';$('#next').textContent=lbl;$('#mnext').textContent=n===4?'Confirmar':'Continuar';$('#mtot').hidden=n===5;
+ if(n===2)renderDays();if(n===4){renderReview();$('#wab').href=waLink(waBooking())}$('#waw').hidden=true;summary();if(!$("#wiz").hidden)scrollTo(0,0)}
+$('#stp').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)go(+b.dataset.st)});
+$('#back').onclick=()=>go(Math.max(0,step-1));
+const nextFn=async()=>{if(!check(step))return;if(step===4)return confirm_();go(step+1)};
+$('#next').onclick=nextFn;$('#mnext').onclick=nextFn;
+$('#df').addEventListener('submit',e=>{e.preventDefault();nextFn()});
+
+function check(n){
+ if(n===0){const e=$('#cerr');e.textContent='';
+  if(!S.car&&!S.manual){e.textContent='Procure a matrícula ou indique o carro à mão.';return false}
+  if(S.manual&&$('#mmk').value.trim().length<2){e.textContent='Indique a marca e o modelo.';$('#mmk').focus();return false}
+  if(!(+$('#rkm').value>0)){e.textContent='Indique os quilómetros atuais.';$('#rkm').focus();return false}return true}
+ if(n===1){$('#serr').textContent=S.svc.size?'':'Escolha pelo menos um serviço.';return S.svc.size>0}
+ if(n===2){$('#derr').textContent=S.hour?'':'Escolha uma hora.';return !!S.hour}
+ if(n===3){const e=$('#ferr');e.textContent='';const ph=$('#bp').value.replace(/\s/g,'');
+  if($('#bn').value.trim().length<2){e.textContent='Indique o seu nome.';$('#bn').focus();return false}
+  if(!/^(\+351)?[29]\d{8}$/.test(ph)){e.textContent='Indique um número de telefone português válido.';$('#bp').focus();return false}
+  if(!/^\S+@\S+\.\S+$/.test($('#be').value.trim())){e.textContent='Indique um email válido para receber a confirmação.';$('#be').focus();return false}
+  if($('#brec').checked&&$('#ba').value.trim().length<5){e.textContent='Indique a morada de recolha.';$('#ba').focus();return false}
+  if(!$('#bg').checked){e.textContent='Precisamos da sua autorização para gerir a marcação.';return false}return true}
+ return true}
+
+/* ---------- passo 1: carro ---------- */
+$('#mat').addEventListener('input',e=>e.target.value=fmt(e.target.value));
+function setCar(c){S.car=c;rememberCar(c);S.manual=false;$('#man').hidden=true;$('#mat').value=c.plate;$('#hmat').value=c.plate;$('#rfu').value=c.fuel;$('#rcc').value=c.cc;$('#rkm').value=c.km;
+ const m=c.tyre.match(/(\d+)\/(\d+) R(\d+)/);if(m){$('#tw').value=m[1];$('#tp').value=m[2];$('#tr').value=m[3]}showCar();navCar();rev();tyre()}
+function navCar(){const c=S.car,n=$('#nc');$('#nf').hidden=!!c;n.hidden=!c;if(!c)return;
+ n.innerHTML=`<span>${esc(c.plate)} · ${c.year}<b>${esc(c.make)} ${esc(c.model)}</b></span><button class="btn" data-go="">Simular</button><button id="nx" aria-label="Trocar de carro">×</button>`;
+ $('#nx').onclick=()=>{S.car=null;showCar();navCar();summary();$('#nmat').value='';$('#nmat').focus()}}
+$('#nmat').addEventListener('input',e=>{e.target.value=fmt(e.target.value);$('#nerr').hidden=true});
+$('#nf').addEventListener('submit',async e=>{e.preventDefault();const p=$('#nmat').value,er=$('#nerr');er.hidden=true;
+ if(!valid(p)){er.textContent='Matrícula inválida (ex.: AA-00-AA)';er.hidden=false;return}
+ const b=$('#nf button');b.disabled=true;try{setCar(await lookupPlate(p));summary()}catch{er.textContent='Não encontrámos esta matrícula.';er.hidden=false}b.disabled=false});
+async function doLookup(){const p=$('#mat').value,e=$('#cerr');e.textContent='';
+ if(!valid(p)){e.textContent='Formato inválido. Use, por exemplo, AA-00-AA.';return}
+ const b=$('#cgo');b.disabled=true;b.textContent='A procurar…';
+ try{setCar(await lookupPlate(p))}
+ catch{e.textContent='Não conseguimos obter os dados. Tente de novo.'}b.disabled=false;b.textContent='Procurar'}
+$('#cf').addEventListener('submit',e=>{e.preventDefault();doLookup()});
+function showCar(){const c=S.car;$('#carc').innerHTML=c?`<div class="carc"><h3>${esc(c.make)} ${esc(c.model)}</h3><div><small>Ano</small><b>${c.year}</b></div><div><small>Combustível</small><b>${esc(c.fuel)}</b></div><div><small>Motor</small><b>${c.cc?c.cc+' cc':'Elétrico'}</b></div><div><small>Pneus de origem</small><b>${esc(c.tyre)}</b></div><div><small>Cor</small><b>${esc(c.color)}</b></div><div><small>Matrícula</small><b>${esc(c.plate)}</b></div>${c.version?`<div style="grid-column:1/-1"><small>Versão</small><b>${esc(c.version)}</b></div>`:''}<p class="note" style="grid-column:1/-1;margin:0">${PLATE_API?'Dados da matrícula via RegCheck.':'Dados simulados para demonstração.'} Confirme os quilómetros abaixo.</p></div>`:''}
+$('#manual').onclick=()=>{S.manual=true;S.car=null;showCar();navCar();$('#man').hidden=false;$('#mmk').focus();summary()};
+['#rkm','#rfu','#rcc','#mmk','#myr'].forEach(s=>$(s).addEventListener('input',()=>{rev();summary()}));
+function carLabel(){if(S.car)return `${S.car.make} ${S.car.model} · ${S.car.plate}`;if(S.manual)return ($('#mmk').value||'Carro')+($('#myr').value?' · '+$('#myr').value:'');return null}
+
+/* ---------- passo 2: serviços ---------- */
+$('#pick').innerHTML=SV.map(([id,t,,p,i])=>`<label><input type="checkbox" value="${id}"><span><i>${svg(i)}</i><div><b>${t}</b><small>${id==='revisao'||id==='pneus'?'orçamento detalhado':p?'desde '+eur(p):'grátis este mês'}</small></div></span></label>`).join('');
+function syncPick(){$$('#pick input').forEach(i=>i.checked=S.svc.has(i.value));$('#cfgRev').hidden=!S.svc.has('revisao');$('#cfgTyre').hidden=!S.svc.has('pneus');summary()}
+$('#pick').addEventListener('change',e=>{e.target.checked?S.svc.add(e.target.value):S.svc.delete(e.target.value);$('#serr').textContent='';syncPick()});
+
+const RT=[['oficial','Oficial','Plano do fabricante'],['intermedia','Intermédia','Óleo + filtros'],['completa','Completa','Tudo + 30 pontos']];
+$('#rtype').innerHTML=RT.map(([v,t,s],i)=>`<label class="opt"><input type="radio" name="rt" value="${v}" ${i==0?'checked':''}><span><b>${t}</b><small>${s}</small></span></label>`).join('');
+const RI=[['oleo','Óleo de motor sintético',0,'oic'],['foleo','Filtro de óleo',14,'oic'],['far','Filtro de ar',19,'oc'],['fhab','Filtro de habitáculo',17,'oc'],['fcomb','Filtro de combustível',32,'c'],['velas','Velas de ignição',48,'c'],['liq','Líquido de travões',29,'c'],['check','Verificação de 30 pontos',0,'oic'],['escovas','Escovas limpa-vidros',24,''],['aditivo','Limpeza de injetores',39,''],['acx','Higienização do A/C',29,'']];
+function rev(){
+ const t=$('input[name=rt]:checked').value[0],fu=$('#rfu').value,cc=+$('#rcc').value||1400,km=+$('#rkm').value||0,ev=fu==='Elétrico';
+ const litres=ev?0:cc<1200?3.5:cc<1700?4.5:cc<2200?5.5:6.5;
+ const prev=$$('#ritems input').reduce((o,i)=>(o[i.value]=i.checked,o),{});
+ const items=RI.filter(r=>!(ev&&['oleo','foleo','fcomb','velas','aditivo'].includes(r[0]))&&!(fu==='Gasóleo'&&r[0]==='velas')).map(r=>{let p=r[2];if(r[0]==='oleo')p=+(litres*(fu==='Gasóleo'?12.5:11)).toFixed(2);if(r[0]==='fcomb'&&fu==='Gasóleo')p=42;const inc=r[3].includes(t);return {id:r[0],n:r[0]==='oleo'?`Óleo de motor sintético (${litres} L)`:r[1],p,inc,on:inc||!!prev[r[0]]}});
+ $('#ritems').innerHTML='<label>Inclui e extras</label>'+items.map(i=>`<label class="chk"><input type="checkbox" value="${i.id}" ${i.on?'checked':''} ${i.inc?'disabled':''}>${i.n}<em>${i.p?eur(i.p):'incluído'}</em></label>`).join('');
+ const sel=items.filter(i=>i.on),labour={o:55,i:35,c:75}[t]+(cc>2000?15:0)+(ev?-15:0);
+ REV={t:RT.find(r=>r[0][0]===t)[1],lines:[...sel.filter(i=>i.p).map(i=>[i.n,i.p]),['Mão de obra',labour]]};REV.total=REV.lines.reduce((a,l)=>a+l[1],0);
+ $('#rsub').textContent=eur(REV.total);
+ const iv=ev?30000:fu==='Gasóleo'?20000:15000;$('#rnext').textContent=km?`Intervalo típico para ${fu.toLowerCase()}: a cada ${iv.toLocaleString('pt-PT')} km. Próxima revisão aos ${(Math.ceil((km+1)/iv)*iv).toLocaleString('pt-PT')} km.`:'';
+ summary()}
+$('#rtype').addEventListener('change',rev);$('#ritems').addEventListener('change',rev);
+
+const opt=(a,v)=>a.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('');
+$('#tw').innerHTML=opt([155,165,175,185,195,205,215,225,235,245,255],205);$('#tp').innerHTML=opt([35,40,45,50,55,60,65,70],55);$('#tr').innerHTML=opt([13,14,15,16,17,18,19,20],16);
+const SEA=[['verao','Verão','Melhor em seco e chuva'],['todo','Todo o ano','Para invernos suaves'],['inverno','Inverno','Serra e neve']];
+const TIER=[['eco','Económica','Marcas de entrada',.78],['media','Média','Bom equilíbrio',1],['premium','Premium','Topo de gama',1.45]];
+$('#tseason').innerHTML=SEA.map(([v,t,s],i)=>`<label class="opt"><input type="radio" name="ts" value="${v}" ${i==0?'checked':''}><span><b>${t}</b><small>${s}</small></span></label>`).join('');
+$('#ttier').innerHTML=TIER.map(([v,t,s],i)=>`<label class="opt"><input type="radio" name="tt" value="${v}" ${i==1?'checked':''}><span><b>${t}</b><small>${s}</small></span></label>`).join('');
+const TX=[['al','Alinhamento de direção 3D',35,false],['az','Enchimento com azoto',2.5,false]];
+$('#textra').innerHTML='<label>Extras</label>'+TX.map(([id,n,p,on])=>`<label class="chk"><input type="checkbox" value="${id}" ${on?'checked':''}>${n}<em>${eur(p)}${id==='az'?' / pneu':''}</em></label>`).join('');
+function tyre(){
+ const w=+$('#tw').value,p=+$('#tp').value,r=+$('#tr').value,q=+$('#tq').value,s=$('input[name=ts]:checked').value,tr=TIER.find(t=>t[0]===$('input[name=tt]:checked').value);
+ const unit=Math.round((30+(w-150)*.55+(r-13)*11+(60-p)*.4)*tr[3]*(s==='verao'?1:s==='todo'?1.15:1.2));
+ const ex=$$('#textra input').filter(i=>i.checked).map(i=>{const x=TX.find(t=>t[0]===i.value);return [x[1],x[0]==='az'?x[2]*q:x[2]]});
+ TY={d:`${q} × ${w}/${p} R${r} · ${tr[1]} · ${SEA.find(x=>x[0]===s)[1]}`,lines:[[`${q} pneu(s) ${tr[1].toLowerCase()} (${eur(unit)}/un.)`,unit*q],['Montagem e equilibragem',14*q],['Válvulas',3*q],['Ecovalor',1.9*q],...ex]};
+ TY.total=TY.lines.reduce((a,l)=>a+l[1],0);$('#tsub').textContent=eur(TY.total);summary()}
+$('#cfgTyre').addEventListener('change',tyre);
+
+/* ---------- passo 3: dia ---------- */
+const pad=n=>String(n).padStart(2,'0'),dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const DAYS=[];{const d=new Date();d.setHours(12);while(DAYS.length<14){d.setDate(d.getDate()+1);if(d.getDay()!==0)DAYS.push(new Date(d))}}
+const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],WDL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],MO=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+S.day=dkey(DAYS[0]);let TAKEN=new Set();
+const dayTxt=k=>{const d=new Date(k+'T12:00');return `${WDL[d.getDay()]}, ${d.getDate()} ${MO[d.getMonth()]}`};
+function renderDays(){$('#bd').innerHTML=DAYS.map(d=>`<button type="button" data-d="${dkey(d)}" aria-pressed="${dkey(d)===S.day}"><small>${WD[d.getDay()]}</small><b>${d.getDate()}</b><small>${MO[d.getMonth()]}</small></button>`).join('');slots()}
+function hoursFor(k){const sat=new Date(k+'T12:00').getDay()===6,h=[];for(let m=sat?540:510;m<=(sat?720:1050);m+=30){if(!sat&&m>=750&&m<840)continue;h.push(`${pad(m/60|0)}:${pad(m%60)}`)}return h}
+function slots(){$('#bh').innerHTML=hoursFor(S.day).map(h=>{const t=TAKEN.has(S.day+'_'+h);return `<button type="button" data-h="${h}" ${t?`disabled aria-label="${h} ocupado"`:''} aria-pressed="${h===S.hour}">${h}</button>`}).join('')}
+$('#bd').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.day=b.dataset.d;S.hour=null;$$('#bd button').forEach(x=>x.setAttribute('aria-pressed',x===b));slots();summary()};
+$('#bh').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.hour=b.dataset.h;$('#derr').textContent='';$$('#bh button').forEach(x=>x.setAttribute('aria-pressed',x===b));summary()};
+$('#brec').onchange=()=>{$('#addrw').hidden=!$('#brec').checked;summary()};
+
+/* ---------- resumo ---------- */
+function groups(){const g=[];for(const id of S.svc){const s=SV.find(x=>x[0]===id);
+ if(id==='revisao')g.push({id,t:`Revisão ${REV.t.toLowerCase()}`,lines:REV.lines,total:REV.total});
+ else if(id==='pneus')g.push({id,t:'Pneus',sub:TY.d,lines:TY.lines,total:TY.total});
+ else g.push({id,t:s[1],lines:[],total:s[3],from:s[3]>0})}
+ if($('#brec').checked)g.push({id:'rec',t:'Recolha e entrega',lines:[],total:15});return g}
+function totals(){const g=groups();return {g,total:g.reduce((a,x)=>a+x.total,0),from:g.some(x=>x.from)}}
+function summary(){const {g,total,from}=totals(),c=carLabel();
+ $('#sum').innerHTML=`<h3>O seu orçamento</h3><ul>
+ <li><span>Carro</span><b>${esc(c||'—')}</b></li>
+ ${S.hour?`<li><span>Marcação</span><b>${esc(dayTxt(S.day))}, ${S.hour}</b></li>`:''}</ul>
+ ${g.length?`<ul>${g.map(x=>`<li>${x.lines.length?`<details style="width:100%"><summary style="display:flex;justify-content:space-between;cursor:pointer;list-style:none"><span>${esc(x.t)} <span class="note">▾</span></span><b>${eur(x.total)}</b></summary><ul style="margin:6px 0 0 10px">${x.lines.map(l=>`<li style="border:0;padding:2px 0;font-size:13px"><span>${esc(l[0])}</span><span>${eur(l[1])}</span></li>`).join('')}</ul></details>`:`<span>${esc(x.t)}</span><b>${x.from?'desde ':''}${x.total?eur(x.total):'Grátis'}</b>`}</li>`).join('')}</ul>`:'<p class="note">Ainda sem serviços escolhidos.</p>'}
+ <div class="tot"><span>Total ${from?'estimado':'c/ IVA'}</span><b>${eur(total)}</b></div><p class="note" style="margin:0">IVA incluído. ${from?'Alguns serviços têm preço “desde”; confirmamos o valor final na receção.':'Estimativa sem compromisso.'}</p>`;
+ $('#mtv').textContent=eur(total)}
+
+/* ---------- passo 5: revisão ---------- */
+function renderReview(){const {g,total}=totals(),ed=n=>`<button class="lnk" data-st="${n}">Alterar</button>`;
+ $('#review').innerHTML=`
+ <div class="blk"><h3>Carro ${ed(0)}</h3><dl><dt>Veículo</dt><dd>${esc(carLabel())}</dd><dt>Quilómetros</dt><dd>${(+$('#rkm').value).toLocaleString('pt-PT')}</dd></dl></div>
+ <div class="blk"><h3>Serviços ${ed(1)}</h3><dl>${g.map(x=>`<dt>${esc(x.t)}${x.sub?`<br><span class="note">${esc(x.sub)}</span>`:''}</dt><dd>${x.from?'desde ':''}${x.total?eur(x.total):'Grátis'}</dd>`).join('')}<dt style="font-weight:700;color:var(--ink)">Total</dt><dd style="font:900 22px 'Plus Jakarta Sans',sans-serif;color:var(--blue)">${eur(total)}</dd></dl></div>
+ <div class="blk"><h3>Dia e hora ${ed(2)}</h3><dl><dt>Entrega do carro</dt><dd>${esc(dayTxt(S.day))}, ${S.hour}</dd>${$('#bc').checked?'<dt>Carro de substituição</dt><dd>Sim</dd>':''}${$('#brec').checked?`<dt>Recolha em</dt><dd>${esc($('#ba').value)}</dd>`:''}</dl></div>
+ <div class="blk" style="border:0"><h3>Contacto ${ed(3)}</h3><dl><dt>Nome</dt><dd>${esc($('#bn').value)}</dd><dt>Telemóvel</dt><dd>${esc($('#bp').value)}</dd>${$('#be').value?`<dt>Email</dt><dd>${esc($('#be').value)}</dd>`:''}${$('#bo').value?`<dt>Observações</dt><dd>${esc($('#bo').value)}</dd>`:''}</dl></div>`}
+$('#review').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)go(+b.dataset.st)});
+
+
+
+/* ---------- conta (demo, guardada neste browser) ---------- */
+let ME=null;
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+async function hash(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dp:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{return btoa(unescape(encodeURIComponent(t)))}}
+const users=()=>LS.get('dp_users',{});
+let AMODE='in';
+function openAuth(m){AMODE=m;const rec=m==='rec';$('#auth').hidden=false;$$('.atabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.a===m));$('.atabs').hidden=rec;$('#rech').hidden=!rec;$('#atl').textContent=rec?'Recuperar palavra-passe':'A minha conta';
+ const nw=m==='new';$('#anw').hidden=$('#apw2').hidden=m!=='up';$('#aphr').hidden=!rec||!!SB;$('#apw2w').hidden=!(rec&&!SB)&&!nw;$('#apw').parentNode.hidden=rec&&!!SB;$('#ae').parentNode.hidden=nw;if(nw){$('.atabs').hidden=true;$('#atl').textContent='Nova palavra-passe';$('#rech').hidden=true}$('#fgw').hidden=m!=='in';$('#apwl').textContent=rec?'Nova palavra-passe':'Palavra-passe';
+ $('#ago').textContent=m==='up'?'Criar conta':rec?(SB?'Enviar link por email':'Guardar nova palavra-passe'):m==='new'?'Guardar nova palavra-passe':'Entrar';$('#apwl').textContent=(rec||m==='new')?'Nova palavra-passe':'Palavra-passe';$('#apw').autocomplete=m==='in'?'current-password':'new-password';$('#aerr').textContent='';$('#aerr').style.color='';$(m==='up'?'#an':'#ae').focus()}
+$('#fg').onclick=()=>openAuth('rec');if(SB){$('#ademo').hidden=true;$('#rech').firstChild.textContent='Indique o email da sua conta. Enviamos um link para definir uma nova palavra-passe. '}$('#bkin').onclick=()=>openAuth('in');
+function closeAuth(){$('#auth').hidden=true}
+$('#ax').onclick=closeAuth;$('#auth').addEventListener('click',e=>{if(e.target.id==='auth')closeAuth()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeAuth();$('#rmod').hidden=true;$$('.amenu').forEach(m=>m.remove())}});
+$$('.atabs button').forEach(b=>b.onclick=()=>openAuth(b.dataset.a));
+$('#af').addEventListener('submit',async e=>{e.preventDefault();const er=$('#aerr');er.textContent='';
+ if(SB)return sbAuthSubmit(er);
+ const em=$('#ae').value.trim().toLowerCase(),pw=$('#apw').value,U=users();
+ if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Indique um email válido.';return}
+ if(pw.length<6){er.textContent='A palavra-passe tem de ter pelo menos 6 caracteres.';return}
+ const h=await hash(pw);
+ if(AMODE==='rec'){const u=U[em],ph=$('#aphv').value.replace(/\s/g,'');
+  if(pw!==$('#apwc').value){er.textContent='As palavras-passe não coincidem.';return}
+  if(!u||!u.phone||u.phone.replace(/^\+351/,'')!==ph.replace(/^\+351/,'')){er.textContent='Não encontrámos uma conta com este email e telemóvel neste dispositivo.';return}
+  u.h=h;LS.set('dp_users',U);openAuth('in');$('#ae').value=em;er.textContent='Palavra-passe alterada. Já pode entrar.';er.style.color='var(--ok)';return}
+ if(AMODE==='up'){const n=$('#an').value.trim(),ph=$('#aph').value.replace(/\s/g,'');
+  if(n.length<2){er.textContent='Indique o seu nome.';return}
+  if(ph&&!/^(\+351)?[29]\d{8}$/.test(ph)){er.textContent='Telemóvel inválido.';return}
+  if(U[em]){er.textContent='Já existe uma conta com este email. Entre em vez disso.';return}
+  U[em]={name:n,phone:ph,email:em,h,cars:[],created:new Date().toISOString()};LS.set('dp_users',U)}
+ else if(!U[em]||U[em].h!==h){er.textContent='Email ou palavra-passe incorretos.';return}
+ LS.set('dp_session',em);login(em);closeAuth();$('#af').reset()});
+async function sbAuthSubmit(er){const em=$('#ae').value.trim().toLowerCase(),pw=$('#apw').value,ok=t=>{er.textContent=t;er.style.color='var(--ok)'};er.style.color='';
+ if(AMODE!=='new'&&!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Indique um email válido.';return}
+ if(AMODE==='rec'){const {error}=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});if(error){er.textContent='Não foi possível enviar o email. Tente de novo.';return}return ok('Enviámos um email com o link para definir uma nova palavra-passe.')}
+ if(pw.length<6){er.textContent='A palavra-passe tem de ter pelo menos 6 caracteres.';return}
+ if(AMODE==='new'){if(pw!==$('#apwc').value){er.textContent='As palavras-passe não coincidem.';return}const {error}=await SB.auth.updateUser({password:pw});if(error){er.textContent='Não foi possível alterar a palavra-passe.';return}closeAuth();return}
+ if(AMODE==='up'){const n=$('#an').value.trim(),ph=$('#aph').value.replace(/\s/g,'');if(n.length<2){er.textContent='Indique o seu nome.';return}
+  const {data,error}=await SB.auth.signUp({email:em,password:pw,options:{data:{name:n,phone:ph,cars:S.car?[S.car]:[]},emailRedirectTo:location.origin+location.pathname}});
+  if(error){er.textContent=error.message.includes('registered')?'Já existe uma conta com este email. Entre em vez disso.':'Não foi possível criar a conta.';return}
+  if(!data.session)return ok('Conta criada. Confirme o email que lhe enviámos para entrar.');closeAuth();$('#af').reset();return}
+ const {error}=await SB.auth.signInWithPassword({email:em,password:pw});if(error){er.textContent='Email ou palavra-passe incorretos.';return}closeAuth();$('#af').reset()}
+function login(em){const u=users()[em];if(!u){LS.del('dp_session');ME=null;paintAcc();return}ME=u;paintAcc();
+ if(!$('#bn').value)$('#bn').value=u.name;if(!$('#bp').value)$('#bp').value=u.phone||'';if(!$('#be').value)$('#be').value=u.email;
+ if(!S.car&&u.cars?.[0])setCar(u.cars[0]);summary()}
+async function logout(){if(SB){await SB.auth.signOut();await SB.auth.signInAnonymously();}LS.del('dp_session');ME=null;['#bn','#bp','#be'].forEach(s=>$(s).value='');paintAcc();$$('.amenu').forEach(m=>m.remove());if(location.hash==='#conta')location.hash=''}
+function saveMe(){if(SB){SB.auth.updateUser({data:{name:ME.name,phone:ME.phone,cars:ME.cars}});return}const U=users();U[ME.email]=ME;LS.set('dp_users',U)}
+function paintAcc(){$$('.acb').forEach(b=>{b.classList.toggle('on',!!ME);b.innerHTML=ME?esc(ME.name.trim()[0].toUpperCase()):b.dataset.ic||b.innerHTML;b.setAttribute('aria-label',ME?'A minha conta: '+ME.name:'Entrar na conta')})}
+$$('.acb').forEach(b=>b.dataset.ic=b.innerHTML);
+document.addEventListener('click',e=>{const b=e.target.closest('.acb');
+ if(!b){if(!e.target.closest('.amenu'))$$('.amenu').forEach(m=>m.remove());return}
+ if(!ME)return openAuth('in');
+ const open=b.parentNode.querySelector('.amenu');$$('.amenu').forEach(m=>m.remove());if(open)return;
+ const m=document.createElement('div');m.className='amenu';m.innerHTML=`<p><b>${esc(ME.name)}</b>${esc(ME.email)}</p><a href="#conta">A minha conta</a><a href="#conta">As minhas marcações</a><button type="button" data-go="">Nova marcação</button><button type="button" class="out">Terminar sessão</button>`;
+ b.parentNode.append(m);m.querySelector('.out').onclick=logout;m.addEventListener('click',ev=>{if(ev.target.closest('a,[data-go]'))m.remove()})});
+function renderConta(){if(!ME)return;const mine=(SB?MINE:store.get()).filter(b=>b.account===ME.email).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+ $('#contac').innerHTML=`<div class="head"><h2>Olá, ${esc(ME.name.split(' ')[0])}</h2><button class="btn g" id="lo2">Terminar sessão</button></div>
+ <div class="wgrid" style="padding:24px 0 0"><div>
+  <div class="card"><h3>As minhas marcações</h3>${mine.length?`<div class="scroll"><table class="tbl stack"><thead><tr><th>Data</th><th>Carro</th><th>Serviços</th><th>Estado</th></tr></thead><tbody>${mine.map(b=>`<tr><td data-l="Data">${esc(String(b.date).split('-').reverse().join('/'))} ${esc(b.time)}<br><span class="note">${esc(b.ref)}</span></td><td data-l="Carro">${esc(b.car)}</td><td data-l="Serviços">${esc(b.serviceLabel)}<br><span class="note">${b.from?'desde ':''}${eur(+b.estimate||0)}</span></td><td data-l="Estado"><span class="tag">${esc(b.status)}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Ainda não fez marcações com esta conta.</p>'}
+  <button class="btn" data-go="" style="margin-top:16px">Nova marcação</button></div>
+  <div class="card" style="margin-top:20px"><h3>Os meus carros</h3>${ME.cars?.length?ME.cars.map((c,i)=>`<div class="chk" style="justify-content:space-between"><span><b>${esc(c.make)} ${esc(c.model)}</b><br><span class="note">${esc(c.plate)} · ${c.year} · ${esc(c.fuel)}</span></span><span><button class="lnk" data-usecar="${i}">Usar</button><button class="lnk" data-delcar="${i}" style="color:#d23a1a">Remover</button></span></div>`).join(''):'<p class="note">Os carros que identificar pela matrícula ficam guardados aqui.</p>'}</div>
+ </div>
+ <aside class="card"><h3>Os meus dados</h3><form id="pf2"><div style="margin-bottom:12px"><label for="pn">Nome</label><input id="pn" value="${esc(ME.name)}"></div><div style="margin-bottom:12px"><label for="pp">Telemóvel</label><input id="pp" type="tel" value="${esc(ME.phone||'')}"></div><div style="margin-bottom:12px"><label>Email</label><input value="${esc(ME.email)}" disabled></div><button class="btn" style="width:100%">Guardar</button><p class="note" id="pok" role="status"></p></form></aside></div>`;
+ $('#lo2').onclick=logout;
+ $('#pf2').onsubmit=e=>{e.preventDefault();ME.name=$('#pn').value.trim()||ME.name;ME.phone=$('#pp').value.replace(/\s/g,'');saveMe();paintAcc();$('#pok').textContent='Dados guardados.'};
+ $('#contac').onclick=e=>{const u=e.target.closest('[data-usecar]'),d=e.target.closest('[data-delcar]');
+  if(u){setCar(ME.cars[+u.dataset.usecar]);openWiz('')}if(d){ME.cars.splice(+d.dataset.delcar,1);saveMe();renderConta()}}}
+function rememberCar(c){if(!ME||!c)return;ME.cars=ME.cars||[];if(!ME.cars.some(x=>x.plate===c.plate)){ME.cars.unshift(c);ME.cars=ME.cars.slice(0,5);saveMe()}}
+
+/* ---------- avaliações ---------- */
+let REVS=[],PEND=[],MYREV=[],REVHID=new Set();
+const stars=n=>'<span class="stars" aria-label="'+n+' de 5 estrelas">'+[1,2,3,4,5].map(i=>i<=n?'★':'<span class="off">★</span>').join('')+'</span>';
+function renderRevs(){const list=REVS.filter(r=>!r.hidden&&r.text),n=list.length,avg=n?list.reduce((a,r)=>a+r.rating,0)/n:0;
+ $('#rsum').innerHTML=n?`<div class="big">${avg.toFixed(1).replace('.',',')}</div>${stars(Math.round(avg))}<p class="note" style="margin:6px 0 0">${n} avaliação${n>1?'ões':''} no site</p><div class="dist">${[5,4,3,2,1].map(k=>{const c=list.filter(r=>r.rating===k).length;return `<div><span>${k}</span><i><b style="width:${n?c/n*100:0}%"></b></i><span>${c}</span></div>`}).join('')}</div><button class="btn" id="rgo" style="width:100%">Deixar avaliação</button><a class="btn g" href="https://www.facebook.com/jpcoficinaauto/reviews" target="_blank" rel="noopener" style="width:100%;margin-top:8px">Ver no Facebook</a>`
+ :`<h3>Ainda sem avaliações no site</h3><p class="note">Já fez um serviço connosco? Partilhe a sua experiência.</p><button class="btn" id="rgo" style="width:100%;margin-top:8px">Deixar avaliação</button><a class="btn g" href="https://www.facebook.com/jpcoficinaauto/reviews" target="_blank" rel="noopener" style="width:100%;margin-top:8px">Ver no Facebook</a>`;
+ $('#rlist').innerHTML=n?list.sort((a,b)=>b.created.localeCompare(a.created)).map(r=>`<article class="rcard">${stars(r.rating)}<p>${esc(r.text)}</p><div class="who"><span class="av">${esc((r.name||'?').trim()[0]||'?').toUpperCase()}</span><span><b>${esc(r.name)}</b><br><small>${esc(r.service||'')}${r.service?' · ':''}${new Date(r.created).toLocaleDateString('pt-PT',{month:'long',year:'numeric'})}</small></span></div></article>`).join(''):'<div class="rempty">As avaliações dos clientes vão aparecer aqui.</div>';
+ $('#rnav').hidden=n<3;$('#rgo').onclick=openRev}
+$('#rnav').onclick=e=>{const b=e.target.closest('[data-d]');if(b)$('#rlist').scrollBy({left:+b.dataset.d*340,behavior:'smooth'})};
+$('#rs').innerHTML='<option value="">Escolher…</option>'+SV.map(s=>`<option>${s[1]}</option>`).join('');
+function openRev(){$('#rmod').hidden=false;$('#rf').hidden=false;$('#rok').hidden=true;$('#rerr').textContent='';if(ME&&!$('#rn').value)$('#rn').value=ME.name;$('#rr5').focus()}
+$('#rx').onclick=()=>$('#rmod').hidden=true;$('#rmod').addEventListener('click',e=>{if(e.target.id==='rmod')$('#rmod').hidden=true});
+$('#rf').addEventListener('submit',async e=>{e.preventDefault();const er=$('#rerr');er.textContent='';
+ const r=$('input[name=rr]:checked'),n=$('#rn').value.trim(),t=$('#rc').value.trim();
+ if(!r){er.textContent='Escolha uma nota de 1 a 5 estrelas.';return}if(n.length<2){er.textContent='Indique o seu nome.';$('#rn').focus();return}if(t.length<10){er.textContent='Escreva um comentário com pelo menos 10 caracteres.';$('#rc').focus();return}
+ const rv={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),rating:+r.value,name:n,service:$('#rs').value,text:t,created:new Date().toISOString()};
+ try{if(db&&UID){MYREV=[...MYREV,rv];await db.doc('reviewsPending/'+UID).set({list:MYREV})}else{const a=LS.get('dp_rpend',[]);a.push(rv);LS.set('dp_rpend',a);PEND=a;renderPend()}
+  $('#rf').reset();$('#rf').hidden=true;$('#rok').hidden=false}catch{er.textContent='Não foi possível enviar. Tente de novo.'}});
+function renderPend(){const el=$('#admr'),list=PEND.filter(p=>!REVS.some(r=>r.id===p.id));if(!list.length){el.textContent='Não há avaliações por aprovar.';return}
+ el.innerHTML=list.map(p=>`<div class="chk" style="align-items:flex-start;gap:14px"><div style="flex:1">${stars(p.rating)}<p style="margin:4px 0">${esc(p.text)}</p><small class="note">${esc(p.name)}${p.service?' · '+esc(p.service):''}</small></div><button class="btn" data-ok="${esc(p.id)}" style="min-height:40px">Aprovar</button><button class="btn g" data-no="${esc(p.id)}" style="min-height:40px">Rejeitar</button></div>`).join('')}
+$('#admr').addEventListener('click',async e=>{const ok=e.target.closest('[data-ok]'),no=e.target.closest('[data-no]');if(!ok&&!no)return;
+ const id=(ok||no).dataset.ok||(ok||no).dataset.no,p=PEND.find(x=>x.id===id);if(!p)return;
+ const doc=ok?{...p,hidden:false}:{id,hidden:true,created:p.created};
+ try{if(db)await db.doc('reviews/'+id).set(doc);else{const a=LS.get('dp_reviews',[]);a.push(doc);LS.set('dp_reviews',a);REVS=a;renderRevs()}renderPend()}catch{alert0()}});
+function alert0(){$('#admr').insertAdjacentHTML('afterbegin','<p class="err">Só a equipa da oficina pode aprovar avaliações.</p>')}
+function wireMine(){if(!UID)return;db.doc('reviewsPending/'+UID).onSnapshot(q=>{if(q.exists)MYREV=[...(q.data().list||[])];else if(!q.metadata?.fromCache)MYREV=[]},()=>{});
+ db.doc('bookings/'+UID).onSnapshot(s=>{if(s.exists)MINE=[...(s.data().list||[])];else if(!s.metadata?.fromCache)MINE=[];if(location.hash==='#conta')renderConta()},()=>{})}
+/* ---------- conta via Supabase ---------- */
+function sbUser(u){if(!SB)return;if(!u||u.is_anonymous){ME=null;paintAcc();return}const m=u.user_metadata||{};ME={email:u.email,name:m.name||u.email.split('@')[0],phone:m.phone||'',cars:m.cars||[]};paintAcc();
+ if(!$('#bn').value)$('#bn').value=ME.name;if(!$('#bp').value)$('#bp').value=ME.phone;if(!$('#be').value)$('#be').value=ME.email;if(!S.car&&ME.cars[0])setCar(ME.cars[0])}
+/* ---------- WhatsApp ---------- */
+const WA_NUMBER=(window.JPC_CONFIG&&window.JPC_CONFIG.whatsapp)||'351919590749';
+const waLink=t=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
+function waGeneric(){const c=carLabel();return `Olá José P. Carreira! Gostava de marcar um serviço.${c?`\nCarro: ${c}`:''}${S.svc.size?`\nServiços: ${[...S.svc].map(id=>SV.find(x=>x[0]===id)[1]).join(', ')}`:''}`}
+function waBooking(ref){const {g,total,from}=totals();return [`Olá José P. Carreira! ${ref?`Marcação ${ref}`:'Pedido de marcação'}:`,`Carro: ${carLabel()||'—'}${$('#rkm').value?` (${(+$('#rkm').value).toLocaleString('pt-PT')} km)`:''}`,`Serviços: ${g.map(x=>x.t+(x.sub?` (${x.sub})`:'')).join(', ')}`,`Dia: ${dayTxt(S.day)}, ${S.hour}`,`Estimativa: ${from?'desde ':''}${eur(total)}`,$('#bn').value?`Nome: ${$('#bn').value}`:'',$('#bo').value?`Notas: ${$('#bo').value}`:''].filter(Boolean).join('\n')}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-wa]');if(a)a.href=waLink(waGeneric())},true);
+/* ---------- gravar ---------- */
+let db=null,UID=null,MINE=[],LOCAL=false;
+const store={get(){try{return JSON.parse(localStorage.getItem('dp_bookings')||'[]')}catch{return[]}},add(b){try{const a=store.get();a.push(b);localStorage.setItem('dp_bookings',JSON.stringify(a))}catch{}}};
+async function confirm_(){const {g,total,from}=totals(),x=$('#xerr');x.textContent='';
+ if(TAKEN.has(S.day+'_'+S.hour)){x.textContent='Esta hora acabou de ficar ocupada. Escolha outra.';return go(2)}
+ const ref='JC-'+Math.random().toString(36).slice(2,7).toUpperCase();
+ const b={ref,services:g.map(x=>({id:x.id,name:x.t,detail:x.sub||'',price:x.total,from:!!x.from})),serviceLabel:g.map(x=>x.t).join(', '),estimate:total,from,date:S.day,time:S.hour,
+  name:$('#bn').value.trim(),phone:$('#bp').value.replace(/\s/g,''),email:$('#be').value.trim(),plate:S.car?.plate||'',car:carLabel(),km:+$('#rkm').value,notes:$('#bo').value.trim(),
+  courtesyCar:$('#bc').checked,account:ME?.email||'',pickup:$('#brec').checked?$('#ba').value.trim():'',status:'Pendente',created:new Date().toISOString()};
+ const n=$('#next');n.disabled=true;n.textContent='A guardar…';
+ try{if(db&&UID){await db.doc('slots/'+S.day+'_'+S.hour.replace(':','')).set({taken:true});MINE=[...MINE,b];await db.doc('bookings/'+UID).set({list:MINE});if(ME)store.add(b)}else{store.add(b);LOCAL=true;renderAdm(store.get())}
+  TAKEN.add(S.day+'_'+S.hour);$('#dref').textContent=ref;$('#wad').href=waLink(waBooking(ref));$('#mailok').innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;color:var(--blue)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>A confirmação vai para <b>${esc(b.email)}</b></span>`;
+  $('#dtxt').textContent=`Esperamos o seu ${carLabel()} na ${dayTxt(S.day)}, às ${S.hour}. Ligamos para ${b.phone} se for preciso ajustar alguma coisa.`;go(5)}
+ catch{x.textContent='Não foi possível guardar a marcação. Tente de novo ou ligue para a oficina.'}
+ n.disabled=false;n.textContent='Confirmar marcação'}
+
+/* ---------- área da oficina ---------- */
+function renderAdm(list){const el=$('#admc');if(!list.length){el.textContent='Ainda não há marcações.';return}
+ list.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ el.innerHTML=`<p class="note" style="margin:0">${list.length} marcação(ões)${LOCAL?' guardadas neste browser':''}</p><div class="scroll"><table class="tbl stack"><thead><tr><th>Data</th><th>Cliente</th><th>Carro</th><th>Serviços</th><th>Estado</th></tr></thead><tbody>${list.map(b=>`<tr><td data-l="Data">${esc(String(b.date).split('-').reverse().join('/'))} ${esc(b.time)}<br><span class="note">${esc(b.ref)}</span></td><td data-l="Cliente">${esc(b.name)}<br><span class="note">${esc(b.phone)}</span></td><td data-l="Carro">${esc(b.car||b.plate||'—')}<br><span class="note">${b.km?(+b.km).toLocaleString('pt-PT')+' km':''}</span></td><td data-l="Serviços">${esc(b.serviceLabel)}<br><span class="note">${b.from?'desde ':''}${eur(+b.estimate||0)}${b.courtesyCar?' · carro substituição':''}${b.pickup?' · recolha':''}</span></td><td data-l="Estado"><span class="tag">${esc(b.status)}</span></td></tr>`).join('')}</tbody></table></div>`}
+
+REVS=LS.get('dp_reviews',[]);PEND=LS.get('dp_rpend',[]);renderRevs();renderPend();rev();tyre();{const em=LS.get('dp_session',null);if(em)login(em)}go(0);route();
+
+(async()=>{
+ if(SB){let {data:{session}}=await SB.auth.getSession();
+  if(!session){const r=await SB.auth.signInAnonymously();session=r.data?.session}
+  UID=session?.user?.id||null;sbUser(session?.user);db=sbShim(SB);
+  try{const {data}=await SB.rpc('is_admin');IS_ADMIN=!!data}catch{}
+  SB.auth.onAuthStateChange(async(ev,ss)=>{if(ev==='PASSWORD_RECOVERY'){openAuth('new')}
+   if(ss?.user&&ss.user.id!==UID){UID=ss.user.id;try{const {data}=await SB.rpc('is_admin');IS_ADMIN=!!data}catch{}wireMine();db.refresh()}sbUser(ss?.user)});
+ }else{const t=setTimeout(()=>{if(!db){LOCAL=true;renderAdm(store.get())}},10000);
+  try{db=window.claude?await window.claude.use('db'):null}catch{db=null}clearTimeout(t);
+  if(!db){LOCAL=true;renderAdm(store.get());return}
+  try{const u=await window.claude.use('user');UID=u?await u.id():null}catch{UID=null}IS_ADMIN=true}
+ db.collection('reviews').onSnapshot(q=>{REVS=q.docs.map(d=>d.data());renderRevs();renderPend()},()=>{});
+ db.collection('reviewsPending').onSnapshot(q=>{if(SB&&!IS_ADMIN){$('#admr').textContent='Só a equipa da oficina pode ver as avaliações por aprovar.';return}PEND=q.docs.flatMap(d=>d.data().list||[]);renderPend()},()=>{$('#admr').textContent='Só a equipa da oficina pode ver as avaliações por aprovar.'});
+ db.collection('slots').onSnapshot(s=>{TAKEN=new Set(s.docs.map(d=>d.id.replace(/(\d{2})(\d{2})$/,'$1:$2')));if(step===2)slots()},()=>{});
+ wireMine();
+ db.collection('bookings').onSnapshot(s=>{if(SB&&!IS_ADMIN){$('#admc').textContent='Só a equipa da oficina pode ver as marcações.';return}renderAdm(s.docs.flatMap(d=>d.data().list||[]))},()=>{$('#admc').textContent='Só a equipa da oficina pode ver as marcações.'});
+})();
+}
+</script>
+</body>
+</html>
