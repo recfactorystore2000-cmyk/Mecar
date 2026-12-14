@@ -208,15 +208,29 @@ nav .top{display:flex;align-items:center;gap:18px;height:68px}
 .cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:40px;background:var(--deep);color:#fff;border-radius:18px;padding:clamp(22px,4vw,36px)}.cta h3{font-size:clamp(24px,3vw,32px);margin:0}
 </style>
 <section id="porque"><div class="w">
- <h2>Porquê a José P. Carreira?</h2>
- <div class="why">
-  <div><b>Preço fechado</b><p>Recebe o orçamento antes de começarmos. Nada é feito sem a sua aprovação.</p></div>
-  <div><b>Mantém a garantia</b><p>Revisões segundo o plano do fabricante, registadas no livro de manutenção.</p></div>
-  <div><b>Explicamos tudo</b><p>Mostramos as peças substituídas e o porquê de cada trabalho.</p></div>
-  <div><b>Pronto no mesmo dia</b><p>Revisões e pneus marcados de manhã ficam prontos ao fim da tarde.</p></div>
+ <div class="whyp">
+  <div class="whyi"><svg viewBox="20 40 620 250" aria-hidden="true">
+<rect x="20" y="268" width="600" height="10" rx="5" fill="#0b254514"/>
+<rect x="110" y="60" width="16" height="210" rx="4" fill="#0b254530"/><rect x="514" y="60" width="16" height="210" rx="4" fill="#0b254530"/>
+<rect x="96" y="156" width="448" height="12" rx="6" fill="#4a90c8"/><rect x="118" y="168" width="10" height="100" fill="#0b254524"/><rect x="512" y="168" width="10" height="100" fill="#0b254524"/>
+<g transform="translate(170 52) scale(1.25)"><path d="M10 60 Q12 40 40 36 L70 14 Q80 8 96 8 L150 8 Q166 8 178 20 L200 38 Q232 42 236 58 L236 72 Q236 78 230 78 L16 78 Q10 78 10 72Z" fill="#1d4e89"/><path d="M78 18 Q84 14 96 14 L120 14 L120 38 L58 38Z" fill="#e6edfb" opacity=".9"/><path d="M128 14 L150 14 Q160 14 168 22 L184 38 L128 38Z" fill="#e6edfb" opacity=".9"/><rect x="216" y="50" width="16" height="7" rx="3" fill="#f9d71c"/><rect x="12" y="52" width="10" height="6" rx="3" fill="#4a90c8"/><circle cx="62" cy="78" r="22" fill="#1f2633"/><circle cx="62" cy="78" r="12.100000000000001" fill="#c7d2e4"/><circle cx="62" cy="78" r="3.96" fill="#1f2633"/><circle cx="186" cy="78" r="22" fill="#1f2633"/><circle cx="186" cy="78" r="12.100000000000001" fill="#c7d2e4"/><circle cx="186" cy="78" r="3.96" fill="#1f2633"/></g>
+<g transform="translate(170 52) scale(1.25)"><path d="M78 18 Q84 14 96 14 L120 14 L120 38 L58 38Z M128 14 L150 14 Q160 14 168 22 L184 38 L128 38Z" fill="#0d2c80" opacity=".35"/></g>
+<g transform="translate(560 190)"><rect x="-6" y="0" width="12" height="70" rx="4" fill="#0b254530"/><circle cx="0" cy="-4" r="16" fill="none" stroke="#f9d71c" stroke-width="6"/></g>
+<g transform="translate(40 210) rotate(-30)"><rect x="0" y="0" width="70" height="12" rx="6" fill="#f9d71c"/><circle cx="76" cy="6" r="12" fill="none" stroke="#f9d71c" stroke-width="6"/></g>
+</svg></div>
+  <div class="whyt">
+   <h2>Porquê a José P. Carreira?</h2>
+   <p class="l">Uma oficina de confiança, com preço fechado e trabalho explicado do início ao fim.</p>
+   <ul class="ck">
+    <li>Orçamento fechado antes de começar</li>
+    <li>Mantemos a garantia de origem do seu carro</li>
+    <li>Explicamos cada trabalho e mostramos as peças substituídas</li>
+    <li>Revisões e pneus prontos no mesmo dia</li>
+    <li>Marcação online em menos de 1 minuto</li>
+   </ul>
+   <button class="btn" data-go="" style="min-height:50px;padding:0 26px">Marcar serviço</button>
+  </div>
  </div>
- <div class="perks"><span>Recolha e entrega ao domicílio</span><span>Carro de substituição</span><span>Marcação online</span><span>Higienização do interior</span><span>Pagamento MB Way e cartão</span></div>
- <div class="cta"><h3>Pronto para simular o seu orçamento?</h3><button class="btn" data-go="" style="min-height:54px;padding:0 28px">Começar agora</button></div>
 </div></section>
 
 <style>
@@ -480,6 +494,15 @@ footer{padding-block:48px;font-size:15px;border-top:1px solid var(--line)}footer
 :root.dk .amenu a:hover,:root.dk .amenu button:hover{background:#16305a}
 .days{scrollbar-width:none}.days::-webkit-scrollbar{display:none}
 :root.dk .days button[aria-pressed=true]{box-shadow:0 0 0 2px #8ec1f0}
+
+.whyp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--soft);border-radius:24px;overflow:hidden;align-items:center}
+.whyi{align-self:stretch;display:grid;place-items:center;padding:32px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--blue) 8%,transparent))}.whyi svg{width:100%;max-width:560px;height:auto}
+.whyt{padding:clamp(24px,4vw,48px)}.whyt .l{color:var(--mut);margin:0 0 18px}
+.ck{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px}.ck li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.ck li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--acc);background:no-repeat center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6fb5' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+#porque{background:transparent}
+@media(max-width:900px){.whyp{grid-template-columns:1fr}.whyi{padding:20px 20px 0}.whyi svg{max-width:420px}}
+:root.dk .whyp{background:#112038}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
