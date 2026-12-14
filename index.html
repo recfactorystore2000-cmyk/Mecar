@@ -637,6 +637,8 @@ span.st{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12.5p
 @media(max-width:900px){.alay{grid-template-columns:1fr;gap:12px}.anav{position:sticky;top:64px;z-index:5;background:var(--bg);display:flex;overflow-x:auto;scrollbar-width:none;padding:8px 0}.anav button{flex:none}.agrid{grid-template-columns:1fr}}
 @media(max-width:600px){.anav button span{font-size:14px}}
 :root.dk .anav button[aria-current=true]{background:#eef4fc;color:#0a1524}:root.dk .chip{filter:saturate(.9)}:root.dk .drawer{background:#0d1a2e}
+.svc .ph{margin:10px 10px 0;border-radius:20px;background:#fff;aspect-ratio:16/10;overflow:hidden}.svc .ph:has(img){display:block;position:relative}.svc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;display:block}
+:root.dk .svc .ph{background:#fff}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -685,7 +687,8 @@ const SV=[
 ['bateria','Bateria','Teste gratuito e substituição com reciclagem da antiga.',89,'batt'],
 ['inspecao','Pré-inspeção','Verificamos tudo antes da IPO e levamos o carro ao centro.',45,'insp'],
 ['checkup','Check-up de 25 pontos','Luzes, travões, escovas, pneus e líquidos. Grátis este mês.',0,'chk']];
-$('#svc').innerHTML=SV.filter(s=>s[0]!=='checkup').map(([id,t,d,p,i])=>`<article><div class="ph">${svg(i,54)}</div><div class="tx"><h3>${t}</h3><p>${d}</p><div class="pr"><button class="btn g" data-go="${id}" style="width:100%">Simular</button></div></div></article>`).join('');
+const SVCIMG=['travoes','pneus','diagnostico','ac','bateria','inspecao'];
+$('#svc').innerHTML=SV.filter(s=>s[0]!=='checkup').map(([id,t,d,p,i])=>`<article><div class="ph">${SVCIMG.includes(id)?`<img src="img/svc/${id}.webp" alt="" loading="lazy">`:svg(i,54)}</div><div class="tx"><h3>${t}</h3><p>${d}</p><div class="pr"><button class="btn g" data-go="${id}" style="width:100%">Simular</button></div></div></article>`).join('');
 
 /* ---------- matrícula (API simulada) ---------- */
 const CARS=[['Renault','Clio 1.5 dCi','Gasóleo',1461,'195/55 R16'],['Peugeot','208 1.2 PureTech','Gasolina',1199,'195/55 R16'],['Volkswagen','Golf 1.6 TDI','Gasóleo',1598,'205/55 R16'],['Seat','Ibiza 1.0 TSI','Gasolina',999,'185/65 R15'],['Mercedes-Benz','Classe C 220d','Gasóleo',2143,'225/45 R17'],['BMW','Série 1 116d','Gasóleo',1496,'205/55 R16'],['Toyota','Yaris 1.5 Hybrid','Híbrido',1490,'185/60 R15'],['Fiat','500 1.2','Gasolina',1242,'175/65 R14'],['Citroën','C3 1.2','Gasolina',1199,'185/65 R15'],['Tesla','Model 3','Elétrico',0,'235/45 R18'],['Opel','Corsa 1.3 CDTI','Gasóleo',1248,'185/65 R15'],['Audi','A3 Sportback 30 TDI','Gasóleo',1968,'225/45 R17']];
