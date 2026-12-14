@@ -139,7 +139,7 @@ nav .top{display:flex;align-items:center;gap:18px;height:68px}
 .offer .pr{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:10px}.offer .pr b{font:800 32px/1 'Saira',system-ui,sans-serif}.offer .pr b span{font-size:14px;font-weight:600;display:block;opacity:.85}
 .offer button{color:inherit;background:#fff3;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
 </style>
-<section id="ofertas" style="padding-bottom:0"><div class="w">
+<section id="ofertas"><div class="w">
  <div class="head"><h2>Ofertas do momento</h2><p>Válidas para marcações feitas até ao fim do mês.</p></div>
  <div class="offers">
   <article class="offer"><div class="oimg"><img src="img/motor.webp" alt="Correias e polias do motor" loading="lazy"></div><small>Revisão</small><h3>Revisão oficial sem perder a garantia</h3><p>Plano do fabricante com peças de qualidade equivalente.</p><div class="pr"><b><span>desde</span>89 €</b><button data-go="revisao">Simular</button></div></article>
@@ -576,6 +576,18 @@ footer{border:0;background:var(--soft)}
 #hh button.blk{background:var(--soft)!important;color:var(--mut)!important;text-decoration:line-through;opacity:1;cursor:pointer}#hh button.blk:hover{text-decoration:none}
 .offer:nth-child(n){background:#13315c}:root.dk .offer:nth-child(n){background:#112038}
 .offer button{background:#ffffff26}
+
+/* glass offers */
+#ofertas{position:relative;overflow:hidden;background:radial-gradient(600px 400px at 12% 20%,#2f6fb566,transparent 70%),radial-gradient(700px 500px at 88% 80%,#4a90c855,transparent 70%),radial-gradient(500px 400px at 60% 0%,#8cc4ef33,transparent 70%),linear-gradient(160deg,#0b2545,#0d2c55 60%,#0b2545);color:#fff;padding-bottom:clamp(64px,9vw,120px)!important;margin-top:clamp(48px,7vw,96px)}
+#ofertas h2{color:#fff}#ofertas .head p,#ofertas>.w>.note{color:#b9cde6}
+.offer:nth-child(n),:root.dk .offer:nth-child(n){background:linear-gradient(160deg,#ffffff1f,#ffffff0a);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid #ffffff2e;box-shadow:inset 0 1px 0 #ffffff40,0 24px 60px -24px #0009;padding:12px 12px 22px}
+.offer .oimg{margin:0 0 14px;border-radius:24px;aspect-ratio:16/10}
+.offer small,.offer h3,.offer p,.offer .pr{padding-inline:10px}
+.offer small{display:inline-flex;align-self:flex-start;margin-left:10px;padding:4px 10px;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff26;font-size:12px;letter-spacing:.02em}
+.offer p{color:#d5e3f3}
+.offer button{background:#fff;color:#0b2545;border-radius:99px;padding:10px 18px;font-weight:700}
+@media(hover:hover) and (pointer:fine){.offer:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 #ffffff55,0 30px 70px -24px #000b}.offer button:hover{background:#e6f1fb}}
+:root.dk #ofertas{background:radial-gradient(600px 400px at 12% 20%,#2f6fb544,transparent 70%),radial-gradient(700px 500px at 88% 80%,#4a90c833,transparent 70%),linear-gradient(160deg,#071222,#0a1a33)}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
