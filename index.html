@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfdff,#0a1524);--soft:light-dark(#eef4fb,#0f1d31);--line:light-dark(#d9e4f2,#24395a);--ink:light-dark(#0b2545,#eef4fc);--mut:light-dark(#5b6f88,#a3b7d0);--blue:light-dark(#1d4e89,#8ec1f0);--deep:light-dark(#0b2545,#0d2442);--acc:#2f6fb5;--ok:light-dark(#0f7a4a,#3fd08a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1524);--soft:light-dark(#f4f6f9,#0f1d31);--line:light-dark(#e6e9ee,#24395a);--ink:light-dark(#191c1f,#eef4fc);--mut:light-dark(#6b7480,#a3b7d0);--blue:light-dark(#1d4e89,#8ec1f0);--deep:light-dark(#0b2545,#0d2442);--acc:#2f6fb5;--ok:light-dark(#0f7a4a,#3fd08a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -520,6 +520,45 @@ footer{padding-block:48px;font-size:15px;border-top:1px solid var(--line)}footer
 .st{min-height:36px;padding:4px 8px;font-size:14px;border-radius:8px;font-weight:600}
 .st[data-v=Pendente]{background:#fff6e0;color:#8a5a00}.st[data-v=Confirmada]{background:#e6f1fb;color:#0c447c}.st[data-v=Concluída]{background:#e6f5ec;color:#0f6e3a}.st[data-v=Cancelada]{background:#fcebeb;color:#a32d2d}
 #hh button.blk{background:var(--soft);color:var(--mut);text-decoration:line-through}#hh button.bkd,#hh button.bkd:disabled{background:var(--blue);color:#fff;border-color:var(--blue);opacity:1;text-decoration:none}
+
+/* ===== Design system: clean fintech ===== */
+:root{--r-sm:14px;--r-md:20px;--r-lg:28px;--r-xl:36px}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:1}h2{font-size:clamp(34px,4.6vw,58px)}h3{letter-spacing:-.02em}
+.head{margin-bottom:8px}.head p{font-size:17px}
+section{padding-block:clamp(64px,9vw,120px)}
+.btn{border-radius:999px;min-height:48px;padding:0 24px;font-weight:600;letter-spacing:-.01em}
+.btn.g{background:var(--soft);border:0;color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.btn.g:hover{background:color-mix(in srgb,var(--ink) 8%,var(--soft))}}
+input:not(.plate input):not(.np input),select,textarea{border-radius:var(--r-sm);background:var(--soft);border:1.5px solid transparent;transition:border-color .16s,background-color .16s}
+input:not(.plate input):not(.np input):focus,select:focus,textarea:focus{background:var(--bg);border-color:var(--blue);outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 15%,transparent)}
+.card{border:0;border-radius:var(--r-lg);background:var(--soft);box-shadow:none}
+.box{border-radius:var(--r-xl);box-shadow:0 30px 80px -30px #0008;background:var(--bg)}
+.offer{border-radius:var(--r-xl)}.oimg{border-radius:var(--r-xl) var(--r-xl) 0 0}
+.svc article{border:0;border-radius:var(--r-lg);background:var(--soft)}.svc .ph{background:transparent}.svc .tx{padding:22px}
+.svc .ph svg{width:44px;height:44px;padding:10px;box-sizing:content-box;border-radius:18px;background:var(--bg);box-shadow:0 6px 20px -10px #0003}
+.help{border:0}.help button{border:0;background:var(--soft);font-weight:600}
+.whyp{border-radius:var(--r-xl)}
+.rsum{border-radius:var(--r-lg)}.rcard{border:0;background:var(--soft);border-radius:var(--r-lg)}
+.opt span,.pick label>span{border-radius:var(--r-md);border:1.5px solid transparent;background:var(--soft)}
+.opt input:checked+span,.pick input:checked+span{background:var(--bg);border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.days button,.slots button{border-radius:var(--r-sm);border:0;background:var(--soft);font-weight:600}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.days button[aria-pressed=true] small{color:inherit;opacity:.7}
+.cfg{border:0;background:var(--bg);border-radius:var(--r-lg)}.step .card{background:var(--soft)}
+.stepper li::before{height:4px}.stepper li.ok::before{background:var(--ink)}
+.sum{background:var(--bg);box-shadow:0 20px 60px -30px #0004}
+.kpi{border-radius:var(--r-lg)}.dtabs{border:0;gap:6px}.dtabs button{border:0;border-radius:999px;padding:10px 18px;background:var(--soft)}.dtabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.atabs{border-radius:999px;padding:4px}.atabs button{border-radius:999px}
+.modal .card{border-radius:var(--r-xl);background:var(--bg);padding:32px}
+.amenu{border:0;border-radius:var(--r-md);box-shadow:0 20px 50px -12px #0004}
+.thm{border:0;background:var(--soft);border-radius:999px}
+.promo{font-size:13px}
+nav.main{border-bottom:0;box-shadow:0 1px 0 var(--line)}.menu{border-top:0}.menu a{border-radius:999px;border-bottom:0;padding:8px 14px}.menu a:hover{background:var(--soft)}
+footer{border:0;background:var(--soft)}
+.chk{border-color:var(--line)}
+:root.dk .card,:root.dk .svc article,:root.dk .rcard,:root.dk .help button,:root.dk .btn.g,:root.dk .thm,:root.dk .opt span,:root.dk .pick label>span,:root.dk .days button,:root.dk .slots button,:root.dk .dtabs button{border:0}
+:root.dk .days button[aria-pressed=true],:root.dk .slots button[aria-pressed=true],:root.dk .dtabs button[aria-selected=true]{background:#eef4fc;color:#0a1524;box-shadow:none}
+:root.dk .opt input:checked+span,:root.dk .pick input:checked+span{background:#16305a;border-color:#eef4fc;box-shadow:0 0 0 1px #eef4fc inset}
+:root.dk .btn.g{background:#16294a}:root.dk .sum,:root.dk .cfg{background:#112038}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
