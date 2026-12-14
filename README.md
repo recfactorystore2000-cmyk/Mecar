@@ -46,6 +46,17 @@ Sem `config.js` preenchido, o site funciona em modo demonstração (dados guarda
 ### 5. Domínio próprio (opcional)
 Em **Settings → Pages → Custom domain** (ex.: `oficinajpc.pt`) e criar o registo DNS indicado pelo GitHub. Atualizar depois os URLs no Supabase (passo 1.4).
 
+### 6. Email de confirmação (Resend)
+1. Criar conta em [resend.com](https://resend.com), verificar o domínio da oficina e criar uma API key.
+2. Segredos e deploy:
+   ```bash
+   supabase secrets set RESEND_API_KEY=<chave> MAIL_FROM="Oficina José P. Carreira <marcacoes@seudominio.pt>"
+   supabase functions deploy send-email --no-verify-jwt
+   ```
+3. O site chama a função automaticamente:
+   - **Marcação recebida** — logo após o cliente confirmar no simulador.
+   - **Marcação confirmada** — quando a oficina muda o estado para "Confirmada" no painel.
+   Cada email é enviado uma só vez por marcação. Pré-visualização: `email-preview.png`.
+
 ## Ainda por fazer
-- Email de confirmação de marcação (ex.: Resend + Edge Function).
 - Morada e horário reais da oficina (rodapé de `index.html`).
