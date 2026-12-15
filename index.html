@@ -33,6 +33,11 @@ label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}input,selec
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.head p{margin:0;color:var(--mut);max-width:48ch}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero.himg{background-size:cover!important;background-position:center!important}
+.dzl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:1100px){.dzl{grid-template-columns:1fr}}
+.hprev{aspect-ratio:16/7;border-radius:18px;background:var(--deep) center/cover;color:#fff;display:flex;align-items:center;padding:24px;overflow:hidden}.hprev div{max-width:70%;display:grid;gap:8px}.hprev b{font-family:Saira,sans-serif;font-size:clamp(18px,2vw,26px);line-height:1.15}.hprev span{font-size:13px;color:#c3d7ee}
+.drop{display:flex;align-items:center;justify-content:center;min-height:96px;border:2px dashed var(--line,#d5dce6);border-radius:16px;cursor:pointer;text-align:center;padding:16px;color:var(--mut);transition:border-color .15s,background .15s}.drop:hover,.drop.on{border-color:var(--acc);background:var(--soft)}.drop u{color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc);padding:0;min-height:auto;background:none}
 </style>
 </head>
 <body>
@@ -999,7 +1004,7 @@ function applyDesign(){const D=SET.design||{},on=k=>D[k]!==false,r=document.docu
  $$('#svc [data-go]').forEach(b=>b.closest('article').hidden=!svcOn(b.dataset.go));$$('.help [data-go]').forEach(b=>b.hidden=!!b.dataset.go&&!svcOn(b.dataset.go));
  $('#hf').hidden=!on('hero');$('.hgrid').classList.toggle('solo',!on('hero'));
  $$('.wa:not(.in)').forEach(e=>e.style.display=on('wa')?'':'none');
- if(D.title)$('#htitle').textContent=D.title;if(D.text)$('#htext').textContent=D.text;
+ if(D.title)$('#htitle').textContent=D.title;{const h=$('.hero'),d=(D.heroDim??55)/100;h.classList.toggle('himg',!!D.heroImg);h.style.backgroundImage=D.heroImg?`linear-gradient(90deg,rgba(11,37,69,${Math.min(.95,d+.2)}),rgba(11,37,69,${d})),url(${D.heroImg})`:'';}if(Array.isArray(D.ticks)&&D.ticks.some(Boolean))$('.hero .ticks').innerHTML=D.ticks.filter(Boolean).map(t=>`<li>${esc(t)}</li>`).join('');if(D.text)$('#htext').textContent=D.text;
  if(D.accent&&/^#[0-9a-f]{6}$/i.test(D.accent))r.style.setProperty('--acc',D.accent);
  {const n=(SET.shop.msg||{}).notice,e=$('#snote');if(e){e.hidden=!n;e.textContent=n||''}}
  $$('.menu a').forEach(a=>{const k={'#ofertas':'offers','#servicos':'services','#avaliacoes':'reviews','#porque':'about'}[a.getAttribute('href')];if(k)a.hidden=!on(k)})}
@@ -1179,20 +1184,40 @@ function aEquipa(E){const T=SET.team||[];
 
 
 /* ---- Design ---- */
-function aDesign(){const D=SET.design||{},A=SET.roles.admins||DEFADM;
- $('#a-design').innerHTML=`<form class="agrid" id="dsf"><div class="card"><h3>Secções da página inicial</h3><p class="note" style="margin-top:0">Escolha o que os clientes veem. Pode voltar a ligar a qualquer momento.</p>
- ${DESIGN.map(([k,t,d])=>`<label class="tgl"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" data-k="${k}" ${D[k]!==false?'checked':''}><i></i></label>`).join('')}</div>
- <div><div class="card"><h3>Texto do topo</h3><div style="margin-bottom:10px"><label for="ds_t">Título</label><textarea id="ds_t" rows="2" maxlength="90">${esc(D.title||$('#htitle').textContent)}</textarea></div><div><label for="ds_x">Texto</label><textarea id="ds_x" rows="3" maxlength="220">${esc(D.text||$('#htext').textContent)}</textarea></div>
- <h3 style="margin-top:18px">Cor dos botões</h3><div class="sw">${ACCENTS.map(c=>`<label><input type="radio" name="dsac" value="${c}" ${(D.accent||'#2f6fb5')===c?'checked':''}><span style="background:${c}" title="${c}"></span></label>`).join('')}</div></div>
- <div class="card" style="margin-top:16px"><h3>Administradores</h3><p class="note" style="margin-top:0">Quem entra com um destes emails vai direto para o painel.</p>
- <div class="row2" style="align-items:end"><div><label for="ds_ae">Email</label><input id="ds_ae" type="email" placeholder="nome@exemplo.pt"></div><button type="button" class="btn g" id="ds_aa">Adicionar</button></div><div class="tags" id="ds_al"></div></div>
- <button class="btn" style="width:100%;min-height:52px;margin-top:16px">Guardar design</button></div></form>`;
- let adm=[...A];const drawA=()=>$('#ds_al').innerHTML=adm.map(e=>`<span class="tg">${esc(e)}<button type="button" data-ae="${esc(e)}" aria-label="Remover ${esc(e)}">×</button></span>`).join('')||'<span class="note">Sem administradores.</span>';drawA();
+let DZ='topo';const DZS=[['topo','Topo da página'],['seccoes','Secções'],['cores','Cores'],['admins','Administradores']];
+function aDesign(){$('#a-design').innerHTML=`<div class="dsub" role="tablist">${DZS.map(([k,t])=>`<button type="button" role="tab" aria-selected="${k===DZ}" data-dz="${k}">${t}</button>`).join('')}</div><div id="dzp"></div>`;
+ $('#a-design .dsub').onclick=e=>{const b=e.target.closest('[data-dz]');if(b){DZ=b.dataset.dz;aDesign()}};
+ ({topo:aDzTopo,seccoes:aDzSec,cores:aDzCor,admins:aDzAdm}[DZ])()}
+const dsave=async(d,msg)=>{try{await saveSet('design',d);toast(msg)}catch{toast('Sem permissão para guardar')}};
+function shrinkImg(file,max=1600){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(file)})}
+function aDzTopo(){const D=SET.design||{};let img=D.heroImg||'',dim=D.heroDim??55;
+ $('#dzp').innerHTML=`<form class="dzl" id="dzt"><div class="card"><h3>Pré-visualização</h3><div class="hprev" id="hpv"><div><b id="hpt"></b><span id="hpx"></span></div></div>
+ <h3 style="margin-top:20px">Imagem de fundo</h3><p class="note" style="margin-top:0">JPG ou PNG. Use uma foto da sua oficina, de preferência na horizontal.</p>
+ <label class="drop" id="hdrop"><input type="file" id="hfile" accept="image/jpeg,image/png,image/webp" hidden><span id="hdl">Arraste uma imagem ou <u>escolha do computador</u></span></label>
+ <div class="row2" style="margin-top:12px"><div><label for="hdim">Escurecer a imagem: <b id="hdv">${dim}%</b></label><input type="range" id="hdim" min="20" max="85" value="${dim}"></div><div style="align-self:end"><button type="button" class="btn g" id="hrm" style="width:100%">Remover imagem</button></div></div>
+ <p class="note">Escurecer ajuda o texto a ler-se bem por cima da foto.</p></div>
+ <div class="card"><h3>Textos</h3><div style="margin-bottom:12px"><label for="ds_t">Título</label><textarea id="ds_t" rows="2" maxlength="90">${esc(D.title||$('#htitle').textContent)}</textarea></div>
+ <div style="margin-bottom:12px"><label for="ds_x">Texto</label><textarea id="ds_x" rows="3" maxlength="220">${esc(D.text||$('#htext').textContent)}</textarea></div>
+ <label>Pontos de confiança</label>${[0,1,2].map(i=>`<input class="dtk" data-i="${i}" maxlength="50" style="margin-bottom:8px" value="${esc((D.ticks||$$('.hero .ticks li').map(l=>l.textContent))[i]||'')}">`).join('')}
+ <button class="btn" style="width:100%;min-height:52px;margin-top:10px">Guardar topo</button></div></form>`;
+ const pv=()=>{const h=$('#hpv');h.style.backgroundImage=img?`linear-gradient(rgba(11,37,69,${dim/100}),rgba(11,37,69,${dim/100})),url(${img})`:'';$('#hpt').textContent=$('#ds_t').value;$('#hpx').textContent=$('#ds_x').value;$('#hdl').innerHTML=img?'Imagem escolhida. <u>Trocar</u>':'Arraste uma imagem ou <u>escolha do computador</u>';$('#hrm').disabled=!img};pv();
+ const take=async f=>{if(!f||!/^image\//.test(f.type)){toast('Escolha um ficheiro de imagem');return}try{img=await shrinkImg(f);pv()}catch{toast('Não foi possível ler a imagem')}};
+ $('#hfile').onchange=e=>take(e.target.files[0]);const dr=$('#hdrop');dr.ondragover=e=>{e.preventDefault();dr.classList.add('on')};dr.ondragleave=()=>dr.classList.remove('on');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('on');take(e.dataTransfer.files[0])};
+ $('#hdim').oninput=e=>{dim=+e.target.value;$('#hdv').textContent=dim+'%';pv()};$('#hrm').onclick=()=>{img='';pv()};$('#ds_t').oninput=$('#ds_x').oninput=pv;
+ $('#dzt').onsubmit=e=>{e.preventDefault();dsave({...SET.design,heroImg:img,heroDim:dim,title:$('#ds_t').value.trim(),text:$('#ds_x').value.trim(),ticks:$$('.dtk').map(i=>i.value.trim())},'Topo guardado')}}
+function aDzSec(){const D=SET.design||{};$('#dzp').innerHTML=`<form class="card" id="dzs" style="max-width:720px"><h3>Secções da página inicial</h3><p class="note" style="margin-top:0">Escolha o que os clientes veem. Pode voltar a ligar a qualquer momento.</p>
+ ${DESIGN.map(([k,t,d])=>`<label class="tgl"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" data-k="${k}" ${D[k]!==false?'checked':''}><i></i></label>`).join('')}<button class="btn" style="min-height:50px;margin-top:14px">Guardar secções</button></form>`;
+ $('#dzs').onsubmit=e=>{e.preventDefault();const d={...SET.design};$$('#dzs [data-k]').forEach(i=>d[i.dataset.k]=i.checked);dsave(d,'Secções guardadas')}}
+function aDzCor(){const D=SET.design||{};$('#dzp').innerHTML=`<form class="card" id="dzc" style="max-width:720px"><h3>Cor dos botões</h3><p class="note" style="margin-top:0">Aplica-se aos botões e destaques do site.</p><div class="sw">${ACCENTS.map(c=>`<label><input type="radio" name="dsac" value="${c}" ${(D.accent||'#2f6fb5')===c?'checked':''}><span style="background:${c}" title="${c}"></span></label>`).join('')}</div>
+ <button class="btn" style="min-height:50px;margin-top:18px">Guardar cor</button></form>`;
+ $('#dzc').onchange=e=>{if(e.target.name==='dsac')document.documentElement.style.setProperty('--acc',e.target.value)};
+ $('#dzc').onsubmit=e=>{e.preventDefault();dsave({...SET.design,accent:$('input[name=dsac]:checked')?.value||'#2f6fb5'},'Cor guardada')}}
+function aDzAdm(){let adm=[...(SET.roles.admins||DEFADM)];$('#dzp').innerHTML=`<form class="card" id="dza" style="max-width:720px"><h3>Administradores</h3><p class="note" style="margin-top:0">Quem entra com um destes emails vai direto para o painel.</p>
+ <div class="row2" style="align-items:end"><div><label for="ds_ae">Email</label><input id="ds_ae" type="email" placeholder="nome@exemplo.pt"></div><button type="button" class="btn g" id="ds_aa">Adicionar</button></div><div class="tags" id="ds_al"></div><button class="btn" style="min-height:50px;margin-top:14px">Guardar administradores</button></form>`;
+ const drawA=()=>$('#ds_al').innerHTML=adm.map(e=>`<span class="tg">${esc(e)}<button type="button" data-ae="${esc(e)}" aria-label="Remover ${esc(e)}">×</button></span>`).join('');drawA();
  $('#ds_aa').onclick=()=>{const v=$('#ds_ae').value.trim().toLowerCase();if(/^\S+@\S+\.\S+$/.test(v)&&!adm.includes(v)){adm.push(v);$('#ds_ae').value='';drawA()}};
  $('#ds_al').onclick=e=>{const b=e.target.closest('[data-ae]');if(b&&adm.length>1){adm=adm.filter(x=>x!==b.dataset.ae);drawA()}else if(b)toast('Tem de ficar pelo menos um administrador')};
- $('#a-design').onchange=e=>{const c=e.target.closest('[data-k]');if(c){SET.design={...SET.design,[c.dataset.k]:c.checked};applyDesign()}if(e.target.name==='dsac'){SET.design={...SET.design,accent:e.target.value};applyDesign()}};
- $('#dsf').onsubmit=async e=>{e.preventDefault();const d={...SET.design};$$('#dsf [data-k]').forEach(i=>d[i.dataset.k]=i.checked);d.title=$('#ds_t').value.trim();d.text=$('#ds_x').value.trim();d.accent=$('input[name=dsac]:checked')?.value||'#2f6fb5';
-  try{await saveSet('design',d);await saveSet('roles',{admins:adm});toast('Design guardado')}catch{toast('Sem permissão para guardar')}}}
+ $('#dza').onsubmit=async e=>{e.preventDefault();try{await saveSet('roles',{admins:adm});toast('Administradores guardados')}catch{toast('Sem permissão para guardar')}}}
 
 /* ---- Definições: separadores ---- */
 let DSUB='horario';const DSUBS=[['horario','Horário e contactos'],['marcacoes','Marcações'],['servicos','Serviços'],['ofertas','Ofertas'],['mensagens','Mensagens'],['dados','Dados']];
