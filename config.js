@@ -1,8 +1,8 @@
-// Configuração do site. Preencher com os dados do projeto Supabase (Settings → API).
-// A "anon public key" é pública por natureza: a segurança vem das políticas RLS (supabase/schema.sql).
+// Configuração pública do site (não contém segredos).
 window.JPC_CONFIG = {
-  supabaseUrl: '',          // ex.: 'https://abcdefgh.supabase.co'
-  supabaseAnonKey: '',      // ex.: 'eyJhbGciOiJIUzI1NiIs...'
-  plateApi: '',             // ex.: 'https://abcdefgh.supabase.co/functions/v1/plate'  (vazio = matrículas simuladas)
+  oficina: 'jpc',
+  supabaseUrl: 'https://wmpajcgjfxbyfxwwcstr.supabase.co',
+  supabaseAnonKey: 'sb_publishable_kEGCo2Z1BCmrUFPTJv3tOw_GG_iNuzy',
+  plateApi: '',            // URL da função 'plate' quando estiver instalada
   whatsapp: '351919590749'
 };
