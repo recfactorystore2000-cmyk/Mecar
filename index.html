@@ -687,7 +687,7 @@ const SV=[
 ['bateria','Bateria','Teste gratuito e substituição com reciclagem da antiga.',89,'batt'],
 ['inspecao','Pré-inspeção','Verificamos tudo antes da IPO e levamos o carro ao centro.',45,'insp'],
 ['checkup','Check-up de 25 pontos','Luzes, travões, escovas, pneus e líquidos. Grátis este mês.',0,'chk']];
-const SVCIMG=['travoes','pneus','diagnostico','ac','bateria','inspecao'];
+const SVCIMG=['revisao','travoes','pneus','diagnostico','ac','bateria','inspecao'];
 $('#svc').innerHTML=SV.filter(s=>s[0]!=='checkup').map(([id,t,d,p,i])=>`<article><div class="ph">${SVCIMG.includes(id)?`<img src="img/svc/${id}.webp" alt="" loading="lazy">`:svg(i,54)}</div><div class="tx"><h3>${t}</h3><p>${d}</p><div class="pr"><button class="btn g" data-go="${id}" style="width:100%">Simular</button></div></div></article>`).join('');
 
 /* ---------- matrícula (API simulada) ---------- */
