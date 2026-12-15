@@ -1,6 +1,6 @@
 -- Oficina Digital — esquema multi-oficina (já aplicado no projeto oficina-digital, eu-west-3)
 -- Migrações aplicadas: multi_oficina_base, convites_automaticos.
--- PENDENTE: gerir_acessos (ver supabase/pendente_gerir_acessos.sql).
+-- Migrações aplicadas também: gerir_acessos (03_gerir_acessos.sql), restringir_funcoes.
 -- Tabelas: oficinas, admins_plataforma, membros, convites, kv (dados por oficina), auditoria.
 -- Funções: sou_plataforma(), sou_membro(oficina, papeis), meu_papel(oficina), oficina_ativa(oficina).
 -- Convites iniciais: ruipirez2014@gmail.com e recfactorystore2000@gmail.com (fornecedor), josepcarreira@iol.pt (admin da 'jpc').
