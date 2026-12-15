@@ -110,8 +110,8 @@ nav .top{display:flex;align-items:center;gap:18px;height:68px}
 </style>
 <header class="hero"><div class="w hgrid">
  <div>
-  <h1>A oficina perto de si, com preço fechado antes de começar.</h1>
-  <p class="l">Veja os serviços e as ofertas. Quando quiser, escreva a matrícula e simulamos tudo consigo, passo a passo.</p>
+  <h1 id="htitle">A oficina perto de si, com preço fechado antes de começar.</h1>
+  <p class="l" id="htext">Veja os serviços e as ofertas. Quando quiser, escreva a matrícula e simulamos tudo consigo, passo a passo.</p>
   <ul class="ticks"><li>Orçamento antes de qualquer trabalho</li><li>Revisão segundo o plano do fabricante</li><li>Todas as marcas, ligeiros e comerciais</li></ul>
  </div>
  <form class="box" id="hf" autocomplete="off">
@@ -416,6 +416,7 @@ footer{padding-block:48px;font-size:15px;border-top:1px solid var(--line)}footer
   <section class="asec" data-s="relatorios" id="a-relatorios" hidden></section>
   <section class="asec" data-s="precos" id="a-precos" hidden></section>
   <section class="asec" data-s="equipa" id="a-equipa" hidden></section>
+  <section class="asec" data-s="design" id="a-design" hidden></section>
   <section class="asec" data-s="definicoes" id="a-definicoes" hidden></section>
  </main>
 </div>
@@ -649,6 +650,12 @@ span.st{display:inline-flex;align-items:center;justify-content:center;line-heigh
 .prow>span{flex-wrap:wrap;row-gap:0}.prow>span small{flex-basis:100%;font-size:12.5px}
 .cal{min-width:640px}
 @media(max-width:800px){.brow{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.brow>:nth-child(1){grid-column:1;grid-row:1}.brow>:nth-child(2){grid-column:1;grid-row:2}.brow>:nth-child(5){grid-column:2;grid-row:1/3;align-self:center}.brow>:nth-child(1) b,.brow>:nth-child(1) small{display:inline;margin-right:6px}}
+
+.hgrid.solo{grid-template-columns:1fr}.hgrid.solo h1{max-width:20ch}
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;margin:0}.tgl b{display:block;font-size:15px}.tgl small{color:var(--mut);font-size:13px;font-weight:400}
+.tgl input{position:absolute;opacity:0;width:1px;min-height:0}.tgl i{flex:none;width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;transition:background .16s}.tgl i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .18s var(--ease-out)}
+.tgl input:checked+i{background:var(--ok)}.tgl input:checked+i::after{transform:translateX(18px)}.tgl input:focus-visible+i{outline:3px solid var(--blue);outline-offset:2px}
+.sw{display:flex;gap:10px}.sw input{position:absolute;opacity:0;width:1px;min-height:0}.sw span{display:block;width:40px;height:40px;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 2px #fff3}.sw input:checked+span{outline:3px solid var(--ink);outline-offset:3px}.sw input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -824,7 +831,10 @@ $('#cfgTyre').addEventListener('change',tyre);
 /* ---------- passo 3: dia ---------- */
 const pad=n=>String(n).padStart(2,'0'),dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 /* ---------- definições da oficina ---------- */
-const SET={shop:LS0('dp_set_shop',{}),prices:LS0('dp_set_prices',{}),team:LS0('dp_set_team',[])};
+const SET={shop:LS0('dp_set_shop',{}),prices:LS0('dp_set_prices',{}),team:LS0('dp_set_team',[]),design:LS0('dp_set_design',{}),roles:LS0('dp_set_roles',{})};
+const DEFADM=['josepcarreira@iol.pt','ruipirez2014@gmail.com'];
+const admins=()=>(SET.roles.admins||DEFADM).map(x=>x.toLowerCase());
+const isAdminEmail=e=>!!e&&admins().includes(String(e).toLowerCase());
 function LS0(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 const DEFH={open:'08:30',close:'18:30',lunchFrom:'12:30',lunchTo:'14:00',sat:true,satOpen:'09:00',satClose:'12:30'};
 const tm=t=>{const [h,m]=String(t).split(':');return (+h)*60+(+m||0)};
@@ -897,7 +907,7 @@ $('#af').addEventListener('submit',async e=>{e.preventDefault();const er=$('#aer
   if(U[em]){er.textContent='Já existe uma conta com este email. Entre em vez disso.';return}
   U[em]={name:n,phone:ph,email:em,h,cars:[],created:new Date().toISOString()};LS.set('dp_users',U)}
  else if(!U[em]||U[em].h!==h){er.textContent='Email ou palavra-passe incorretos.';return}
- LS.set('dp_session',em);login(em);closeAuth();$('#af').reset()});
+ LS.set('dp_session',em);login(em);closeAuth();$('#af').reset();afterLogin()});
 async function sbAuthSubmit(er){const em=$('#ae').value.trim().toLowerCase(),pw=$('#apw').value,ok=t=>{er.textContent=t;er.style.color='var(--ok)'};er.style.color='';
  if(AMODE!=='new'&&!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Indique um email válido.';return}
  if(AMODE==='rec'){const {error}=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});if(error){er.textContent='Não foi possível enviar o email. Tente de novo.';return}return ok('Enviámos um email com o link para definir uma nova palavra-passe.')}
@@ -907,7 +917,8 @@ async function sbAuthSubmit(er){const em=$('#ae').value.trim().toLowerCase(),pw=
   const {data,error}=await SB.auth.signUp({email:em,password:pw,options:{data:{name:n,phone:ph,cars:S.car?[S.car]:[]},emailRedirectTo:location.origin+location.pathname}});
   if(error){er.textContent=error.message.includes('registered')?'Já existe uma conta com este email. Entre em vez disso.':'Não foi possível criar a conta.';return}
   if(!data.session)return ok('Conta criada. Confirme o email que lhe enviámos para entrar.');closeAuth();$('#af').reset();return}
- const {error}=await SB.auth.signInWithPassword({email:em,password:pw});if(error){er.textContent='Email ou palavra-passe incorretos.';return}closeAuth();$('#af').reset()}
+ const {error}=await SB.auth.signInWithPassword({email:em,password:pw});if(error){er.textContent='Email ou palavra-passe incorretos.';return}try{const {data}=await SB.rpc('is_admin');IS_ADMIN=!!data}catch{}closeAuth();$('#af').reset();afterLogin()}
+function afterLogin(){if(SB?IS_ADMIN:isAdminEmail(ME?.email)){location.hash='oficina'}else if(['#oficina','#conta'].includes(location.hash)&&!isAdminEmail(ME?.email)){location.hash=''}}
 function login(em){const u=users()[em];if(!u){LS.del('dp_session');ME=null;paintAcc();return}ME=u;paintAcc();
  if(!$('#bn').value)$('#bn').value=u.name;if(!$('#bp').value)$('#bp').value=u.phone||'';if(!$('#be').value)$('#be').value=u.email;
  if(!S.car&&u.cars?.[0])setCar(u.cars[0]);summary()}
@@ -919,7 +930,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.acb');
  if(!b){if(!e.target.closest('.amenu'))$$('.amenu').forEach(m=>m.remove());return}
  if(!ME)return openAuth('in');
  const open=b.parentNode.querySelector('.amenu');$$('.amenu').forEach(m=>m.remove());if(open)return;
- const m=document.createElement('div');m.className='amenu';m.innerHTML=`<p><b>${esc(ME.name)}</b>${esc(ME.email)}</p><a href="#conta">A minha conta</a><a href="#conta">As minhas marcações</a><button type="button" data-go="">Nova marcação</button><button type="button" class="out">Terminar sessão</button>`;
+ const m=document.createElement('div');m.className='amenu';m.innerHTML=`<p><b>${esc(ME.name)}</b>${esc(ME.email)}${(SB?IS_ADMIN:isAdminEmail(ME.email))?'<br><span class="st" data-v="Confirmada" style="margin-top:6px">Administrador</span>':''}</p>${(SB?IS_ADMIN:isAdminEmail(ME.email))?'<a href="#oficina">Painel da oficina</a>':''}<a href="#conta">A minha conta</a><a href="#conta">As minhas marcações</a><button type="button" data-go="">Nova marcação</button><button type="button" class="out">Terminar sessão</button>`;
  b.parentNode.append(m);m.querySelector('.out').onclick=logout;m.addEventListener('click',ev=>{if(ev.target.closest('a,[data-go]'))m.remove()})});
 function renderConta(){if(!ME)return;const mine=(SB?MINE:store.get()).filter(b=>b.account===ME.email).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
  $('#contac').innerHTML=`<div class="head"><h2>Olá, ${esc(ME.name.split(' ')[0])}</h2><button class="btn g" id="lo2">Terminar sessão</button></div>
@@ -968,7 +979,18 @@ function wireMine(){if(!UID)return;db.doc('reviewsPending/'+UID).onSnapshot(q=>{
 function sbUser(u){if(!SB)return;if(!u||u.is_anonymous){ME=null;paintAcc();return}const m=u.user_metadata||{};ME={email:u.email,name:m.name||u.email.split('@')[0],phone:m.phone||'',cars:m.cars||[]};paintAcc();
  if(!$('#bn').value)$('#bn').value=ME.name;if(!$('#bp').value)$('#bp').value=ME.phone;if(!$('#be').value)$('#be').value=ME.email;if(!S.car&&ME.cars[0])setCar(ME.cars[0])}
 
-function applySettings(){const S0=SET.shop||{},P=SET.prices||{};
+
+const DESIGN=[['hero','Caixa de simulação no topo','A caixa com a matrícula ao lado do título'],['promo','Barra de promoção','Faixa no topo da página'],['help','Em que podemos ajudar?','Atalhos por problema'],['offers','Ofertas do momento','Cartões de ofertas'],['services','Serviços da oficina','Grelha de serviços'],['reviews','Avaliações','O que dizem os clientes'],['about','Sobre nós','Painel com foto e vantagens'],['wa','Botão do WhatsApp','Botão flutuante']];
+const ACCENTS=['#2f6fb5','#1d4e89','#0f7a8a','#3b5bdb','#191c1f'];
+function applyDesign(){const D=SET.design||{},on=k=>D[k]!==false,r=document.documentElement;
+ const map={promo:'.promo',help:'.help',offers:'#ofertas',services:'#servicos',reviews:'#avaliacoes',about:'#porque'};
+ for(const k in map)$$(map[k]).forEach(e=>e.hidden=!on(k));
+ $('#hf').hidden=!on('hero');$('.hgrid').classList.toggle('solo',!on('hero'));
+ $$('.wa:not(.in)').forEach(e=>e.style.display=on('wa')?'':'none');
+ if(D.title)$('#htitle').textContent=D.title;if(D.text)$('#htext').textContent=D.text;
+ if(D.accent&&/^#[0-9a-f]{6}$/i.test(D.accent))r.style.setProperty('--acc',D.accent);
+ $$('.menu a').forEach(a=>{const k={'#ofertas':'offers','#servicos':'services','#avaliacoes':'reviews','#porque':'about'}[a.getAttribute('href')];if(k)a.hidden=!on(k)})}
+function applySettings(){const S0=SET.shop||{},P=SET.prices||{};applyDesign();
  SV.forEach(s=>{if(P[s[0]]!=null)s[3]=P[s[0]]});renderPick();
  if(S0.promo){const e=$('.promo .pl');if(e)e.textContent=S0.promo}
  const tel=S0.tel||'244 872 082',tlm=S0.tlm||'919 590 749',mail=S0.email||'josepcarreira@iol.pt',fb=S0.fb||'https://www.facebook.com/jpcoficinaauto',tl=n=>'tel:+351'+String(n).replace(/\D/g,'');
@@ -1009,8 +1031,8 @@ const stObj=b=>{const v=BST[b.ref];return typeof v==='string'?{status:v}:(v||{})
 const eff=b=>{const o=stObj(b);return {...b,car:(b.car||'').replace(' · '+b.plate,''),status:o.status||b.status||'Pendente',date:o.date||b.date,time:o.time||b.time,final:o.final,parts:o.parts||'',paid:!!o.paid,mech:o.mech||'',inotes:o.inotes||''}};
 const stOf=b=>eff(b).status;
 const valOf=e=>e.final!=null&&e.final!==''?+e.final:(+e.estimate||0);
-const ADMSECS=[['resumo','Resumo','home'],['agenda','Agenda','cal'],['marcacoes','Marcações','list'],['clientes','Clientes','users'],['avaliacoes','Avaliações','star'],['relatorios','Relatórios','chart'],['precos','Serviços e preços','tag'],['equipa','Equipa','team'],['definicoes','Definições','cog']];
-const AIC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/>',star:'<path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',tag:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',team:'<circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',cog:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+const ADMSECS=[['resumo','Resumo','home'],['agenda','Agenda','cal'],['marcacoes','Marcações','list'],['clientes','Clientes','users'],['avaliacoes','Avaliações','star'],['relatorios','Relatórios','chart'],['precos','Serviços e preços','tag'],['equipa','Equipa','team'],['design','Design','brush'],['definicoes','Definições','cog']];
+const AIC={brush:'<path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/>',star:'<path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',tag:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',team:'<circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',cog:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
 const aic=k=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AIC[k]}</svg>`;
 $('#anav').innerHTML=ADMSECS.map(([k,t,i])=>`<button type="button" data-s="${k}" aria-current="${k===ASEC}">${aic(i)}<span>${t}</span><em class="pill" data-n="${k}"></em></button>`).join('');
 $('#anav').onclick=e=>{const b=e.target.closest('[data-s]');if(b)aGo(b.dataset.s)};
@@ -1028,7 +1050,7 @@ function renderAdmin(){if(!$('#anav'))return;const today=dkey(new Date());$('#dn
  const seen=LS.get('dp_seen','');const fresh=E.filter(b=>(b.created||'')>seen);
  $('#abell').textContent=fresh.length+pr||'';
  $$('#anav .pill').forEach(p=>p.textContent=({marcacoes:E.filter(b=>b.status==='Pendente'&&b.date>=today).length,avaliacoes:pr}[p.dataset.n])||'');
- ({resumo:aResumo,agenda:aAgenda,marcacoes:aMarc,clientes:aCli,avaliacoes:()=>{renderPub();renderPendList()},relatorios:aRel,precos:aPrecos,equipa:aEquipa,definicoes:aDef}[ASEC]||(()=>{}))(E,today,fresh,pr)}
+ ({resumo:aResumo,agenda:aAgenda,marcacoes:aMarc,clientes:aCli,avaliacoes:()=>{renderPub();renderPendList()},relatorios:aRel,precos:aPrecos,equipa:aEquipa,design:aDesign,definicoes:aDef}[ASEC]||(()=>{}))(E,today,fresh,pr)}
 
 /* ---- Resumo ---- */
 function aResumo(E,today,fresh,pr){const wk=new Date();wk.setDate(wk.getDate()+7);const wkk=dkey(wk),act=E.filter(b=>b.status!=='Cancelada');
@@ -1142,6 +1164,22 @@ function aEquipa(E){const T=SET.team||[];
  $('#tmf').onsubmit=async e=>{e.preventDefault();const n=$('#tmn').value.trim();if(n.length<2)return;try{await saveSet('team',[...T,{id:'m'+Date.now().toString(36),name:n}]);aEquipa(ALLB.map(eff))}catch{toast('Sem permissão')}};
  $$('#a-equipa [data-rm]').forEach(b=>b.onclick=async()=>{try{await saveSet('team',T.filter(m=>m.id!==b.dataset.rm));aEquipa(ALLB.map(eff))}catch{}})}
 
+
+/* ---- Design ---- */
+function aDesign(){const D=SET.design||{},A=SET.roles.admins||DEFADM;
+ $('#a-design').innerHTML=`<form class="agrid" id="dsf"><div class="card"><h3>Secções da página inicial</h3><p class="note" style="margin-top:0">Escolha o que os clientes veem. Pode voltar a ligar a qualquer momento.</p>
+ ${DESIGN.map(([k,t,d])=>`<label class="tgl"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" data-k="${k}" ${D[k]!==false?'checked':''}><i></i></label>`).join('')}</div>
+ <div><div class="card"><h3>Texto do topo</h3><div style="margin-bottom:10px"><label for="ds_t">Título</label><textarea id="ds_t" rows="2" maxlength="90">${esc(D.title||$('#htitle').textContent)}</textarea></div><div><label for="ds_x">Texto</label><textarea id="ds_x" rows="3" maxlength="220">${esc(D.text||$('#htext').textContent)}</textarea></div>
+ <h3 style="margin-top:18px">Cor dos botões</h3><div class="sw">${ACCENTS.map(c=>`<label><input type="radio" name="dsac" value="${c}" ${(D.accent||'#2f6fb5')===c?'checked':''}><span style="background:${c}" title="${c}"></span></label>`).join('')}</div></div>
+ <div class="card" style="margin-top:16px"><h3>Administradores</h3><p class="note" style="margin-top:0">Quem entra com um destes emails vai direto para o painel.</p>
+ <div class="row2" style="align-items:end"><div><label for="ds_ae">Email</label><input id="ds_ae" type="email" placeholder="nome@exemplo.pt"></div><button type="button" class="btn g" id="ds_aa">Adicionar</button></div><div class="tags" id="ds_al"></div></div>
+ <button class="btn" style="width:100%;min-height:52px;margin-top:16px">Guardar design</button></div></form>`;
+ let adm=[...A];const drawA=()=>$('#ds_al').innerHTML=adm.map(e=>`<span class="tg">${esc(e)}<button type="button" data-ae="${esc(e)}" aria-label="Remover ${esc(e)}">×</button></span>`).join('')||'<span class="note">Sem administradores.</span>';drawA();
+ $('#ds_aa').onclick=()=>{const v=$('#ds_ae').value.trim().toLowerCase();if(/^\S+@\S+\.\S+$/.test(v)&&!adm.includes(v)){adm.push(v);$('#ds_ae').value='';drawA()}};
+ $('#ds_al').onclick=e=>{const b=e.target.closest('[data-ae]');if(b&&adm.length>1){adm=adm.filter(x=>x!==b.dataset.ae);drawA()}else if(b)toast('Tem de ficar pelo menos um administrador')};
+ $('#a-design').onchange=e=>{const c=e.target.closest('[data-k]');if(c){SET.design={...SET.design,[c.dataset.k]:c.checked};applyDesign()}if(e.target.name==='dsac'){SET.design={...SET.design,accent:e.target.value};applyDesign()}};
+ $('#dsf').onsubmit=async e=>{e.preventDefault();const d={...SET.design};$$('#dsf [data-k]').forEach(i=>d[i.dataset.k]=i.checked);d.title=$('#ds_t').value.trim();d.text=$('#ds_x').value.trim();d.accent=$('input[name=dsac]:checked')?.value||'#2f6fb5';
+  try{await saveSet('design',d);await saveSet('roles',{admins:adm});toast('Design guardado')}catch{toast('Sem permissão para guardar')}}}
 /* ---- Definições ---- */
 function aDef(){const S0=SET.shop||{},H={...DEFH,...(S0.hours||{})};
  $('#a-definicoes').innerHTML=`<form class="agrid" id="dff"><div class="card"><h3>Horário</h3>
