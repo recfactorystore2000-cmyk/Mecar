@@ -606,7 +606,7 @@ footer{border:0;background:var(--soft)}
 .asec{padding:0!important}.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .ah{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.ah h3{margin:0}
 .mini,.note-row,.brow{all:unset;box-sizing:border-box;display:grid;width:100%;cursor:pointer;border-radius:14px;padding:10px 12px;gap:12px;align-items:center}
-.mini{grid-template-columns:60px minmax(0,1fr) auto}.mini .t{font-weight:800;font-family:'Saira',system-ui,sans-serif}.mini small,.brow small{display:block;color:var(--mut);font-size:13px}
+.mini{grid-template-columns:minmax(64px,max-content) minmax(0,1fr) auto}.mini .t{font-weight:800;font-family:'Saira',system-ui,sans-serif}.mini small,.brow small{display:block;color:var(--mut);font-size:13px}
 .mini:hover,.note-row:hover,.brow:hover{background:var(--bg)}.mini:focus-visible,.note-row:focus-visible,.brow:focus-visible{outline:3px solid var(--blue)}
 .note-row{display:block;font-size:15px;border-bottom:1px solid var(--line);border-radius:0;padding:12px 4px}
 .brow{grid-template-columns:100px minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1.2fr) 110px;border-bottom:1px solid var(--line);border-radius:0;padding:12px 6px;font-size:15px}
@@ -639,6 +639,16 @@ span.st{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12.5p
 :root.dk .anav button[aria-current=true]{background:#eef4fc;color:#0a1524}:root.dk .chip{filter:saturate(.9)}:root.dk .drawer{background:#0d1a2e}
 .svc .ph{margin:10px 10px 0;border-radius:20px;background:#fff;aspect-ratio:16/10;overflow:hidden}.svc .ph:has(img){display:block;position:relative}.svc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;display:block}
 :root.dk .svc .ph{background:#fff}
+.mini .t{white-space:nowrap;font-size:14px}.mini>span:nth-child(2){min-width:0}.mini b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.mini{grid-template-columns:1fr auto}.mini .t{grid-column:1/-1;font-size:12px;color:var(--mut)}}
+
+/* admin QA */
+.card .btn.g{background:var(--bg)}:root.dk .card .btn.g{background:#16294a}
+span.st{display:inline-flex;align-items:center;justify-content:center;line-height:1.2;min-height:26px}
+.drawer .x{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.prow>span{flex-wrap:wrap;row-gap:0}.prow>span small{flex-basis:100%;font-size:12.5px}
+.cal{min-width:640px}
+@media(max-width:800px){.brow{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.brow>:nth-child(1){grid-column:1;grid-row:1}.brow>:nth-child(2){grid-column:1;grid-row:2}.brow>:nth-child(5){grid-column:2;grid-row:1/3;align-self:center}.brow>:nth-child(1) b,.brow>:nth-child(1) small{display:inline;margin-right:6px}}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -1004,7 +1014,7 @@ const AIC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-
 const aic=k=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AIC[k]}</svg>`;
 $('#anav').innerHTML=ADMSECS.map(([k,t,i])=>`<button type="button" data-s="${k}" aria-current="${k===ASEC}">${aic(i)}<span>${t}</span><em class="pill" data-n="${k}"></em></button>`).join('');
 $('#anav').onclick=e=>{const b=e.target.closest('[data-s]');if(b)aGo(b.dataset.s)};
-function aGo(k){ASEC=k;$$('#anav button').forEach(b=>b.setAttribute('aria-current',b.dataset.s===k));$$('.asec').forEach(s=>s.hidden=s.dataset.s!==k);renderAdmin();scrollTo(0,0)}
+function aGo(k){ASEC=k;$$('#anav button').forEach(b=>b.setAttribute('aria-current',b.dataset.s===k));$('#anav [aria-current=true]')?.scrollIntoView({block:'nearest',inline:'center'});$$('.asec').forEach(s=>s.hidden=s.dataset.s!==k);renderAdmin();scrollTo(0,0)}
 function renderAdm(list){ALLB=list||[];renderAdmin()}
 function renderDash(){renderAdmin()}
 const saveBst=async(ref,patch)=>{const cur=stObj({ref});const v={...cur,...patch,at:new Date().toISOString()};BST[ref]=v;
@@ -1089,7 +1099,7 @@ function waLinkTo(ph,t){const n=String(ph||'').replace(/\D/g,'');return `https:/
 
 /* ---- Clientes ---- */
 function aCli(E){const q=($('#cq')?.value||'').trim().toLowerCase();const M={};
- E.forEach(b=>{const k=(b.phone||b.email||b.name).replace(/\s/g,'');(M[k]=M[k]||{name:b.name,phone:b.phone,email:b.email,cars:new Set(),list:[]});M[k].list.push(b);if(b.plate)M[k].cars.add(b.plate+(b.car?' · '+b.car.replace(' · '+b.plate,''):''));if(b.email)M[k].email=b.email});
+ E.forEach(b=>{const k=(b.phone||b.email||b.name).replace(/\s/g,'');(M[k]=M[k]||{name:b.name,phone:b.phone,email:b.email,cars:new Set(),list:[]});M[k].list.push(b);if(b.plate){const prev=M[k].carMap||(M[k].carMap={});if(!prev[b.plate]||(!prev[b.plate].includes('·')&&b.car))prev[b.plate]=b.plate+(b.car?' · '+b.car:'');M[k].cars=new Set(Object.values(prev))}if(b.email)M[k].email=b.email});
  let C=Object.values(M).map(c=>({...c,visits:c.list.filter(b=>b.status!=='Cancelada').length,spent:c.list.filter(b=>b.status==='Concluída').reduce((a,b)=>a+valOf(b),0),last:c.list.map(b=>b.date).sort().pop()}));
  C=C.filter(c=>!q||[c.name,c.phone,c.email,...c.cars].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.last.localeCompare(a.last));
  if(!$('#cq'))$('#a-clientes').innerHTML=`<input id="cq" type="search" placeholder="Pesquisar cliente, telefone ou matrícula" aria-label="Pesquisar clientes" style="margin-bottom:12px"><div id="clist"></div>`,$('#cq').addEventListener('input',()=>aCli(ALLB.map(eff)));
