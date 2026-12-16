@@ -5,3 +5,4 @@
 -- Funções: sou_plataforma(), sou_membro(oficina, papeis), meu_papel(oficina), oficina_ativa(oficina).
 -- Convites iniciais: ruipirez2014@gmail.com e recfactorystore2000@gmail.com (fornecedor), josepcarreira@iol.pt (admin da 'jpc').
 -- armazenamento_media: bucket público 'media' (imagens e vídeos até 25 MB), escrita só por admins da oficina (pasta = oficina_id) e pelo fornecedor.
+-- criar_oficina: RPC só para o fornecedor; cria a oficina, settings/shop com o nome e o convite de admin do dono.

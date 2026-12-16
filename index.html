@@ -211,11 +211,11 @@ nav .top{display:flex;align-items:center;gap:18px;height:68px}
 </style>
 <section id="porque"><div class="w">
  <div class="whyp">
-  <div class="whyi"><img src="img/oficina.webp" alt="Mecânico a verificar o motor de um carro na oficina" width="1100" height="733" loading="lazy"></div>
+  <div class="whyi"><img id="ab_i" src="img/oficina.webp" alt="Mecânico a verificar o motor de um carro na oficina" width="1100" height="733" loading="lazy"></div>
   <div class="whyt">
-   <h2>Sobre nós</h2>
-   <p class="l">Uma oficina de confiança, com preço fechado e trabalho explicado do início ao fim.</p>
-   <ul class="ck">
+   <h2 id="ab_t">Sobre nós</h2>
+   <p class="l" id="ab_x">Uma oficina de confiança, com preço fechado e trabalho explicado do início ao fim.</p>
+   <ul class="ck" id="ab_l">
     <li>Orçamento fechado antes de começar</li>
     <li>Mantemos a garantia de origem do seu carro</li>
     <li>Explicamos cada trabalho e mostramos as peças substituídas</li>
@@ -231,7 +231,7 @@ nav .top{display:flex;align-items:center;gap:18px;height:68px}
 footer{padding-block:48px;font-size:15px;border-top:1px solid var(--line)}footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}footer b{display:block;font-family:'Manrope','Saira',system-ui,sans-serif;margin-bottom:6px}footer p{margin:0;color:var(--mut)}footer a{color:var(--blue)}
 </style>
 <footer id="contactos"><div class="w">
- <div><b>Auto Mecânica José P. Carreira</b><p>Mecânica geral, pneus, diagnóstico e revisões de todas as marcas.</p></div>
+ <div><b id="f_nm">Auto Mecânica José P. Carreira</b><p id="f_ds">Mecânica geral, pneus, diagnóstico e revisões de todas as marcas.</p></div>
  <div><b>Morada</b><p id="f_addr">Rua da Oficina, 00<br>0000-000 Localidade</p></div>
  <div><b>Contactos</b><p id="f_cont">Tel. <a href="tel:+351244872082">244 872 082</a><br>Tlm. <a href="tel:+351919590749">919 590 749</a><br><a href="mailto:josepcarreira@iol.pt">josepcarreira@iol.pt</a><br><a href="https://www.facebook.com/jpcoficinaauto" target="_blank" rel="noopener">Facebook</a></p></div>
  <div><b>Horário</b><p><span id="f_hrs">Seg–Sex 8h30–18h30<br>Sáb 9h–13h</span><br><a href="#oficina">Área da oficina</a></p></div>
@@ -851,6 +851,25 @@ input,select,textarea{border-radius:8px}
 #pl_tg.g{background:#d23a1a!important}
 .plan2 input:not(:checked)+span{box-shadow:none;border-color:var(--line)}
 .hvid{position:absolute;inset:0;z-index:0;pointer-events:none}.hvid video{width:100%;height:100%;object-fit:cover;display:block}.hvid i{position:absolute;inset:0}.hero>.w{position:relative;z-index:1}.hprev{position:relative}.hprev .hpvv,.hprev .hpvo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}.hprev>div:not(.hpvo){position:relative;z-index:1}@media (prefers-reduced-motion:reduce){.hvid{display:none}}
+.phd{opacity:.5;font-style:italic}.nowa [data-wa]{display:none!important}
+.ovl{position:fixed;inset:0;z-index:300;background:rgba(6,14,28,.55);display:grid;place-items:center;padding:16px;overflow:auto}.ovl[hidden]{display:none}
+.obc{background:var(--bg);color:var(--ink);width:min(560px,100%);border-radius:16px;padding:28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);max-height:calc(100svh - 32px);overflow:auto}
+.obh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;min-height:28px}.obh small{color:var(--mut);font-weight:600;font-size:13px}
+.obbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:24px}.obbar i{height:4px;border-radius:2px;background:var(--line);transition:background .2s}.obbar i.on{background:var(--acc)}
+.obc h2{font-size:clamp(24px,3vw,30px);margin-bottom:6px}.obs{margin:0 0 22px}.of{margin-bottom:12px}
+.obft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}.obft .btn{min-height:48px;padding:0 22px}.obend{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
+.obprev{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px}.obnav{display:flex;align-items:center;justify-content:space-between;gap:12px}.obnav .logo{margin:0}.obb{color:#fff;border-radius:8px;padding:9px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.obck,.stl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.obck button,.stl button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;cursor:pointer;font:inherit;min-height:56px}
+.obck button:hover,.stl button:hover{border-color:var(--acc)}
+.obck i,.stl i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:#fff}
+.obck .ok i,.stl .ok i{background:var(--ok);border-color:var(--ok)}
+.obck span,.stl span{flex:1;display:grid;gap:2px}.obck small,.stl small{color:var(--mut);font-size:13px;line-height:1.35}.obck em{font-style:normal;color:var(--blue);font-weight:600;font-size:14px}
+.stc{margin-bottom:16px}.stc .ah{align-items:flex-start;gap:12px;flex-wrap:wrap}.sth{display:flex;gap:14px;align-items:center}.stbar{height:6px;border-radius:3px;background:var(--line);margin:14px 0 16px;overflow:hidden}.stbar i{display:block;height:100%;background:var(--ok)}
+.stl{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.onurl{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}.onurl span{padding:0 10px;color:var(--mut);font-size:13px;white-space:nowrap;background:var(--soft);display:flex;align-items:center;max-width:55%;overflow:hidden;text-overflow:ellipsis}.onurl input{border:0!important;border-radius:0!important;flex:1;box-shadow:none!important}
+.onmsg{width:100%;font-size:14px;line-height:1.5}
+@media(max-width:560px){.obc{padding:22px 18px}.obend{width:100%}.obend .btn{flex:1}}
 /* botões com cantos de 8px */
 :root{--btn-r:8px}
 .btn,.btn.g,.thm:not(.acb),.lngb,.offer button,.offer .btn,.svc .pr .btn.g,#anav button,.dsub button,.slots button,.days button,.box .btn,.wbar .btn,.rnav button,.nc button,.tabs button,.mbar a,.mbar button,.x{border-radius:var(--btn-r)!important}
@@ -877,7 +896,7 @@ const SUSP=()=>(SET.platform||{}).status==='suspensa';
 {let g='';for(let i=0;i<12;i++)g+=`<circle cx="${(15+9*Math.cos(i*.5236)).toFixed(1)}" cy="${(15+9*Math.sin(i*.5236)).toFixed(1)}" r="1.4"/>`;$('#stars').innerHTML=g;$$('.st2').forEach(e=>e.innerHTML=g)}
 
 
-const CFG=window.JPC_CONFIG||{};const TENANT=CFG.oficina||'jpc';
+const CFG=window.JPC_CONFIG||{};const TENANT=(()=>{let q='';try{q=new URLSearchParams(location.search).get('o')||''}catch{}return /^[a-z0-9-]{3,30}$/.test(q)?q:(CFG.oficina||'jpc')})();
 const SB=(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase)?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey):null;
 let IS_ADMIN=false,SBROLE=null;
 function sbShim(sb){const subs=[];let tm=null;const refresh=()=>{clearTimeout(tm);tm=setTimeout(()=>subs.forEach(f=>f()),150)};
@@ -1105,11 +1124,11 @@ $$('.atabs button').forEach(b=>b.onclick=()=>openAuth(b.dataset.a));
 $('#af').addEventListener('submit',async e=>{e.preventDefault();const er=$('#aerr');er.textContent='';er.style.color='';
  if(SB){const em=$('#ae').value.trim().toLowerCase(),pw=$('#apw').value;
   if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Indique um email válido.';return}
-  if(AMODE==='rec'){const {error}=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});er.style.color=error?'':'var(--ok)';er.textContent=error?'Não foi possível enviar o email. Tente de novo.':'Enviámos um email com o link para definir uma nova palavra-passe.';return}
+  if(AMODE==='rec'){const {error}=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname+location.search});er.style.color=error?'':'var(--ok)';er.textContent=error?'Não foi possível enviar o email. Tente de novo.':'Enviámos um email com o link para definir uma nova palavra-passe.';return}
   if(pw.length<6){er.textContent='A palavra-passe tem de ter pelo menos 6 caracteres.';return}
   if(AMODE==='new'){if(pw!==$('#apwc').value){er.textContent='As palavras-passe não coincidem.';return}const {error}=await SB.auth.updateUser({password:pw});if(error){er.textContent='Não foi possível alterar a palavra-passe.';return}closeAuth();return}
   if(AMODE==='up'){const n=$('#an').value.trim(),ph=$('#aph').value.replace(/\s/g,'');if(n.length<2){er.textContent='Indique o seu nome.';return}
-   const {data,error}=await SB.auth.signUp({email:em,password:pw,options:{data:{name:n,phone:ph,cars:S.car?[S.car]:[]},emailRedirectTo:location.origin+location.pathname}});
+   const {data,error}=await SB.auth.signUp({email:em,password:pw,options:{data:{name:n,phone:ph,cars:S.car?[S.car]:[]},emailRedirectTo:location.origin+location.pathname+location.search}});
    if(error){er.textContent=/registered/i.test(error.message)?'Já existe uma conta com este email. Entre em vez disso.':'Não foi possível criar a conta: '+error.message;return}
    if(!data.session){er.style.color='var(--ok)';er.textContent='Conta criada. Confirme o email que lhe enviámos e depois entre.';return}
    await sbRole();sbUser(data.user);closeAuth();$('#af').reset();afterLogin();return}
@@ -1243,9 +1262,116 @@ function renderOffers(){const el=$('#offers');if(!el)return;const L=offersData()
  el.innerHTML=L.map(o=>`<article class="offer"><div class="oimg"><img src="${o.img}" alt="" loading="lazy"></div><small>${esc(o.tag)}</small><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p><div class="pr"><b>${o.from?`<span>${esc(o.from)}</span>`:''}${esc(o.price)}${o.unit?`<span>${esc(o.unit)}</span>`:''}</b><button data-go="${esc(o.svc)}">${o.btn}</button></div></article>`).join('');
  const sec=$('#ofertas');if(sec&&!L.length)sec.hidden=true}
 const WRENCH='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';
-function logoHTML(D,sub){const nm='José P. Carreira';if(!D.logo)return `<i>${WRENCH}</i><span><b>${nm}</b><small>${esc(sub)}</small></span>`;
+/* ---- Identidade da oficina ---- */
+const ISJPC=typeof TENANT==='undefined'||TENANT==='jpc';let SETOK=false;
+const JPCID={name:'Auto Mecânica José P. Carreira',short:'José P. Carreira',tag:'Auto Mecânica',desc:'Mecânica geral, pneus, diagnóstico e revisões de todas as marcas.',tel:'244 872 082',tlm:'919 590 749',email:'josepcarreira@iol.pt',fb:'https://www.facebook.com/jpcoficinaauto',aboutT:'Sobre nós',aboutX:'Uma oficina de confiança, com preço fechado e trabalho explicado do início ao fim.',aboutL:['Orçamento fechado antes de começar','Mantemos a garantia de origem do seu carro','Explicamos cada trabalho e mostramos as peças substituídas','Revisões e pneus prontos no mesmo dia','Marcação online em menos de 1 minuto']};
+const PH={name:'Nome da sua oficina',short:'Nome da oficina',tag:'Oficina automóvel',desc:'Uma frase sobre a sua oficina.',tel:'Telefone da oficina',tlm:'Telemóvel',email:'email@oficina.pt',addr1:'Rua e número',addr2:'Código postal e localidade',aboutX:'Conte aos clientes quem são, há quanto tempo trabalham e o que vos distingue.',aboutL:['O primeiro ponto forte da oficina','O segundo ponto forte','O terceiro ponto forte']};
+const IDK=['name','short','tag','desc','tel','tlm','email','fb','ig','addr1','addr2','maps','aboutT','aboutX','aboutL','aboutImg'];
+function ID(){const S0=SET.shop||{},B=ISJPC?JPCID:{name:(SET.platform||{}).nome||''};const has=v=>Array.isArray(v)?v.some(x=>String(x).trim()):v!=null&&String(v).trim()!=='';const o={};IDK.forEach(k=>o[k]=has(S0[k])?S0[k]:(B[k]??''));if(!has(o.short))o.short=o.name;o.aboutL=Array.isArray(o.aboutL)?o.aboutL.filter(x=>String(x).trim()):[];return o}
+const phd=(v,k)=>v?esc(v):`<span class="phd">${esc(PH[k]||'')}</span>`;
+const waHi=()=>{const n=ID().short;return n?'Olá '+n+'!':'Olá!'};
+function applyId(){const I=ID(),S0=SET.shop||{};document.title=I.name||PH.name;
+ const fn=$('#f_nm');if(fn)fn.innerHTML=phd(I.name,'name');const fd=$('#f_ds');if(fd)fd.innerHTML=phd(I.desc,'desc');
+ const at=$('#ab_t');if(at)at.textContent=I.aboutT||'Sobre nós';const ax=$('#ab_x');if(ax)ax.innerHTML=phd(I.aboutX,'aboutX');
+ const al=$('#ab_l');if(al)al.innerHTML=(I.aboutL.length?I.aboutL.map(esc):PH.aboutL.map(t=>`<span class="phd">${esc(t)}</span>`)).map(t=>`<li>${t}</li>`).join('');
+ const ai=$('#ab_i');if(ai){if(!ai.dataset.src0)ai.dataset.src0=ai.getAttribute('src');const want=I.aboutImg||ai.dataset.src0;if(ai.getAttribute('src')!==want)ai.src=want}
+ if(!ISJPC&&!S0.promo){const p=$('.promo');if(p)p.style.display='none'}}
+async function ssave(d,msg){toast('A guardar…');try{d={...d};d.aboutImg=await toAsset(d.aboutImg);await saveSet('shop',d);toast(msg);return true}catch(e){console.error(e);toast(/perm|denied|forbidden|policy/i.test(String(e?.message||e))?'Sem permissão para guardar':'Não foi possível guardar: '+String(e?.message||e).slice(0,80));return false}}
+function aDzId(){const S0=SET.shop||{};const v=k=>S0[k]!=null?S0[k]:(ISJPC?(JPCID[k]??''):(k==='name'?((SET.platform||{}).nome||''):''));let aimg=S0.aboutImg||'';
+ $('#dzp').innerHTML=`<form class="dzl" id="dzi"><div class="card"><h3>Nome e apresentação</h3><p class="note" style="margin-top:0">Aparecem no logótipo (quando não há imagem), no título da página, no rodapé e nas mensagens de WhatsApp.</p>
+ ${[['name','Nome da oficina',90],['short','Nome curto, no logótipo',40],['tag','Subtítulo, debaixo do nome',40]].map(([k,l,mx])=>`<div style="margin-bottom:10px"><label for="id_${k}">${l}</label><input id="id_${k}" maxlength="${mx}" value="${esc(v(k))}" placeholder="${esc(PH[k])}"></div>`).join('')}
+ <div><label for="id_desc">Frase no rodapé</label><textarea id="id_desc" rows="2" maxlength="160" placeholder="${esc(PH.desc)}">${esc(v('desc'))}</textarea></div>
+ <div class="ctprev" style="margin-top:16px"><div><b id="idp_n"></b><p id="idp_d"></p></div></div></div>
+ <div class="card"><h3>Sobre nós</h3><div style="margin-bottom:10px"><label for="id_at">Título</label><input id="id_at" maxlength="40" value="${esc(v('aboutT'))}" placeholder="Sobre nós"></div>
+ <div style="margin-bottom:10px"><label for="id_ax">Texto</label><textarea id="id_ax" rows="3" maxlength="300" placeholder="${esc(PH.aboutX)}">${esc(v('aboutX'))}</textarea></div>
+ <div style="margin-bottom:10px"><label for="id_al">Pontos fortes <span class="note" style="font-weight:400">(um por linha, até 6)</span></label><textarea id="id_al" rows="5" placeholder="${esc(PH.aboutL.join('\n'))}">${esc((Array.isArray(v('aboutL'))?v('aboutL'):[]).join('\n'))}</textarea></div>
+ <label>Foto da secção</label><label class="drop" id="adrop"><input type="file" id="afile" accept="image/jpeg,image/png,image/webp" hidden><span id="adl"></span></label>
+ <button type="button" class="btn g" id="arm" style="width:100%;margin-top:10px">Usar a foto padrão</button>
+ <button class="btn" style="width:100%;min-height:52px;margin-top:14px">Guardar</button></div></form>`;
+ const pv=()=>{const n=$('#id_name').value.trim(),d=$('#id_desc').value.trim();$('#idp_n').innerHTML=phd(n,'name');$('#idp_d').innerHTML=phd(d,'desc');$('#adl').innerHTML=aimg?'Foto escolhida. <u>Trocar</u>':'Arraste uma foto ou <u>escolha do computador</u>';$('#arm').disabled=!aimg};pv();
+ $('#id_name').oninput=$('#id_desc').oninput=pv;
+ const take=async f=>{if(!f||!/^image\//.test(f.type)){toast('Escolha um ficheiro de imagem');return}try{aimg=await shrinkImg(f,1400);pv()}catch{toast('Não foi possível ler a imagem')}};
+ $('#afile').onchange=e=>take(e.target.files[0]);const dr=$('#adrop');dr.ondragover=e=>{e.preventDefault();dr.classList.add('on')};dr.ondragleave=()=>dr.classList.remove('on');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('on');take(e.dataTransfer.files[0])};
+ $('#arm').onclick=()=>{aimg='';pv()};
+ $('#dzi').onsubmit=e=>{e.preventDefault();const g=k=>$('#id_'+k).value.trim();if(g('name').length<2){toast('Indique o nome da oficina');$('#id_name').focus();return}
+  ssave({...SET.shop,name:g('name'),short:g('short'),tag:g('tag'),desc:g('desc'),aboutT:g('at'),aboutX:g('ax'),aboutL:g('al').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6),aboutImg:aimg},'Dados da oficina guardados')}}
+
+/* ---- Guia de início ---- */
+let OBS=0,OBD={};
+const OBT=[['Bem-vindo à sua plataforma','Vamos pôr o site com o nome da sua oficina. Demora cerca de 2 minutos e pode mudar tudo depois, no separador Design.'],['Como vos contactam?','Aparecem no rodapé, no botão de ligar e no WhatsApp. Basta um telefone para começar.'],['O aspeto do site','O logótipo e a cor dos botões. Se ainda não tem logótipo, mostramos o nome da oficina.'],['O seu site está no ar','Já mostra o nome e os contactos da oficina. Faltam alguns passos para ficar completo: pode fazê-los agora ou mais tarde, a partir do Resumo.']];
+function obSteps(){const S0=SET.shop||{},D=SET.design||{},I=ID();return [
+ {t:'Nome e contactos',d:'Nome da oficina, telefone e morada.',ok:!!(I.name&&(I.tel||I.tlm)&&(I.addr1||ISJPC)),go:'onb'},
+ {t:'Serviços e preços',d:'Confirme os preços que aparecem no simulador.',ok:!!(SET.prices&&Object.keys(SET.prices).length),go:'precos'},
+ {t:'Horário',d:'Os dias e as horas em que aceita marcações.',ok:!!S0.hours,go:'definicoes'},
+ {t:'Sobre nós',d:'Quem são e o que vos distingue.',ok:!!(S0.aboutX||ISJPC),go:'design:oficina'},
+ {t:'Imagem ou vídeo do topo',d:'Uma foto da oficina transmite confiança.',ok:!!(D.heroImg||D.heroVid),go:'design:topo'},
+ {t:'Equipa',d:'Mecânicos e receção, com os seus acessos.',ok:(SET.team||[]).length>0,go:'equipa'}]}
+function openOnb(){const I=ID(),D=SET.design||{},S0=SET.shop||{};OBS=0;OBD={};['name','tag','desc','tel','tlm','email','addr1','addr2'].forEach(k=>OBD[k]=I[k]||'');OBD.short=S0.short||(ISJPC?JPCID.short:'');OBD.logo=D.logo||'';OBD.accent=D.accent||'#2f6fb5';
+ let m=$('#onb');if(!m){m=document.createElement('div');m.id='onb';m.className='ovl';document.body.append(m);m.addEventListener('keydown',e=>{if(e.key==='Escape'&&OBS<3)closeOnb(true)})}m.hidden=false;document.body.style.overflow='hidden';drawOnb()}
+function closeOnb(later){const m=$('#onb');if(m)m.hidden=true;document.body.style.overflow='';if(later){try{sessionStorage.setItem('onb_later','1')}catch{}}}
+function obCollect(){$$('#obf [id^=ob_]').forEach(i=>OBD[i.id.slice(3)]=i.value.trim())}
+function obPv(){const p=$('#obpv');if(!p)return;p.innerHTML=`<span class="logo">${logoHTML({logo:OBD.logo},OBD.tag||PH.tag,OBD.short||OBD.name)}</span><span class="obb" style="background:${OBD.accent}">Marcar serviço</span>`;$('#obdl').innerHTML=OBD.logo?'Logótipo carregado. <u>Trocar</u>':'Arraste o logótipo ou <u>escolha do computador</u>'}
+function drawOnb(){const m=$('#onb'),i=OBS,f=(k,l,ph,t='text',ex='')=>`<div class="of"><label for="ob_${k}">${l}</label><input id="ob_${k}" type="${t}" value="${esc(OBD[k]||'')}" placeholder="${esc(ph)}" ${ex}></div>`;let body='';
+ if(i===0)body=f('name','Nome da oficina','Ex.: Auto Mecânica Silva','text','maxlength="90" autocomplete="organization"')+`<div class="row2">${f('short','Nome curto, no logótipo','Ex.: Mecânica Silva','text','maxlength="40"')}${f('tag','Subtítulo','Ex.: Oficina automóvel','text','maxlength="40"')}</div><div class="of"><label for="ob_desc">Uma frase sobre a oficina</label><textarea id="ob_desc" rows="2" maxlength="160" placeholder="Ex.: Mecânica geral, pneus e revisões de todas as marcas.">${esc(OBD.desc||'')}</textarea></div>`;
+ if(i===1)body=`<div class="row2">${f('tel','Telefone','244 000 000','tel','inputmode="tel" autocomplete="tel"')}${f('tlm','Telemóvel / WhatsApp','912 345 678','tel','inputmode="tel"')}</div>`+f('email','Email','geral@oficina.pt','email','autocomplete="email"')+f('addr1','Rua e número','Rua da Oficina, 12','text','autocomplete="address-line1"')+f('addr2','Código postal e localidade','2400-000 Leiria','text','autocomplete="address-line2"');
+ if(i===2)body=`<div class="obprev"><div class="obnav" id="obpv"></div></div><label class="drop" id="obdrop"><input type="file" id="obfile" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden><span id="obdl"></span></label><p class="note" style="margin:6px 0 16px">Opcional. Ideal: 480 × 120 px, PNG com fundo transparente ou SVG.</p><label>Cor dos botões</label><div class="sw" id="obsw">${ACCENTS.map(c=>`<label><input type="radio" name="obac" value="${c}" ${OBD.accent===c?'checked':''}><span style="background:${c}" title="${c}"></span></label>`).join('')}</div>`;
+ if(i===3)body=`<ul class="obck">${obSteps().map(s=>`<li class="${s.ok?'ok':''}"><button type="button" data-obgo="${s.go}"><i aria-hidden="true">${s.ok?'✓':''}</i><span><b>${s.t}</b><small>${s.d}</small></span><em>${s.ok?'Feito':'Abrir'}</em></button></li>`).join('')}</ul>`;
+ m.innerHTML=`<div class="obc" role="dialog" aria-modal="true" aria-labelledby="obt"><div class="obh"><small>${i<3?`Passo ${i+1} de 3`:'Configuração inicial concluída'}</small>${i<3?'<button type="button" class="lnk" id="oblater">Fazer mais tarde</button>':''}</div>${i<3?`<div class="obbar" aria-hidden="true">${[0,1,2].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`:''}<h2 id="obt" tabindex="-1">${OBT[i][0]}</h2><p class="note obs">${OBT[i][1]}</p>
+ <form id="obf" novalidate>${body}<p class="err" id="oberr" role="alert"></p><div class="obft">${i>0&&i<3?'<button type="button" class="btn g" id="obback">Voltar</button>':'<span></span>'}${i<3?`<button class="btn" id="obnext">${i===2?'Concluir':'Continuar'}</button>`:'<div class="obend"><button type="button" class="btn g" id="obsite">Ver o meu site</button><button type="button" class="btn" id="obdone">Ir para o painel</button></div>'}</div></form></div>`;
+ const er=t=>{$('#oberr').textContent=t};
+ $('#oblater')&&($('#oblater').onclick=()=>closeOnb(true));$('#obback')&&($('#obback').onclick=()=>{obCollect();OBS--;drawOnb()});
+ $('#obsite')&&($('#obsite').onclick=()=>{closeOnb();location.hash=''});$('#obdone')&&($('#obdone').onclick=()=>{closeOnb();location.hash='oficina';aGo('resumo')});
+ if(i===2){obPv();const take=async fl=>{if(!fl)return;try{OBD.logo=await readLogo(fl);obPv()}catch{er('Não foi possível ler a imagem. Use PNG, JPG ou SVG até 200 KB.')}};$('#obfile').onchange=e=>take(e.target.files[0]);const dr=$('#obdrop');dr.ondragover=e=>{e.preventDefault();dr.classList.add('on')};dr.ondragleave=()=>dr.classList.remove('on');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('on');take(e.dataTransfer.files[0])};$('#obsw').onchange=e=>{OBD.accent=e.target.value;obPv()}}
+ if(i===0)$('#ob_name').addEventListener('input',e=>{const s=$('#ob_short');if(s&&!s.dataset.t)s.placeholder=e.target.value.trim()||'Ex.: Mecânica Silva'});const sh=$('#ob_short');if(sh)sh.oninput=()=>sh.dataset.t='1';
+ $('#obf').onsubmit=async e=>{e.preventDefault();er('');obCollect();const b=$('#obnext');
+  if(i===0&&OBD.name.length<2){er('Indique o nome da oficina.');$('#ob_name').focus();return}
+  if(i===1){if(!OBD.tel&&!OBD.tlm){er('Indique pelo menos um telefone.');$('#ob_tel').focus();return}if(OBD.email&&!/^\S+@\S+\.\S+$/.test(OBD.email)){er('O email não parece válido.');$('#ob_email').focus();return}}
+  b.disabled=true;b.textContent='A guardar…';
+  try{if(i===0)await saveSet('shop',{...SET.shop,name:OBD.name,short:OBD.short,tag:OBD.tag,desc:OBD.desc});
+   if(i===1)await saveSet('shop',{...SET.shop,tel:OBD.tel,tlm:OBD.tlm,email:OBD.email,addr1:OBD.addr1,addr2:OBD.addr2});
+   if(i===2){await saveSet('design',{...SET.design,logo:await toAsset(OBD.logo),accent:OBD.accent});await saveSet('shop',{...SET.shop,onboarded:true})}
+   OBS++;drawOnb()}catch(x){console.error(x);b.disabled=false;b.textContent=i===2?'Concluir':'Continuar';er('Não foi possível guardar. Verifique a ligação e tente de novo.')}};
+ setTimeout(()=>{const t=m.querySelector('#obf input:not([type=file]):not([type=radio])')||$('#obt');t?.focus()},30)}
+function obGo(go){closeOnb();if(go==='onb'){openOnb();return}const [sec,sub]=go.split(':');if(sub)DZ=sub;if(location.hash!=='#oficina')location.hash='oficina';setTimeout(()=>aGo(sec),0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-obgo]');if(b){e.preventDefault();obGo(b.dataset.obgo)}});
+function obKey(){return 'steps_hide_'+(typeof TENANT==='undefined'?'jpc':TENANT)}
+function stepsCard(){const r=$('#a-resumo');if(!r||!ME||$('.stc'))return;if(!['admin','super'].includes(roleOf(ME.email)))return;let hide=false;try{hide=localStorage.getItem(obKey())==='1'}catch{}const L=obSteps(),n=L.filter(s=>s.ok).length;if(hide||n===L.length)return;
+ r.insertAdjacentHTML('afterbegin',`<section class="card stc"><div class="ah"><div><h3>Primeiros passos</h3><p class="note" style="margin:2px 0 0">${n} de ${L.length} feitos. Complete-os para o site ficar pronto para os clientes.</p></div><div class="sth"><button type="button" class="btn sm" id="stonb">Abrir o guia</button><button type="button" class="lnk" id="sthide">Esconder</button></div></div><div class="stbar"><i style="width:${Math.round(n/L.length*100)}%"></i></div><div class="stl">${L.map(s=>`<button type="button" class="${s.ok?'ok':''}" data-obgo="${s.go}"><i aria-hidden="true">${s.ok?'✓':''}</i><span><b>${s.t}</b><small>${s.d}</small></span></button>`).join('')}</div></section>`);
+ $('#stonb').onclick=openOnb;$('#sthide').onclick=()=>{try{localStorage.setItem(obKey(),'1')}catch{}$('.stc')?.remove()}}
+function obAuto(){if(!ME||ISJPC||roleOf(ME.email)!=='admin')return;if(!(LOCAL||SETOK))return;if((SET.shop||{}).onboarded||window._obShown)return;try{if(sessionStorage.getItem('onb_later'))return}catch{}window._obShown=true;openOnb()}
+{const f=aResumo;aResumo=function(...a){f.apply(this,a);stepsCard()}}
+{const f=renderAdmin;renderAdmin=function(...a){const r=f.apply(this,a);try{obAuto()}catch(e){console.error(e)}return r}}
+
+/* ---- Oficinas na plataforma ---- */
+const slugify=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30);
+const siteOf=id=>location.origin+location.pathname+(id==='jpc'?'':'?o='+id);
+async function pzOf(){const tb=$('#pzof');if(!tb||!SB)return;const {data,error}=await SB.from('oficinas').select('id,nome,plano,estado,criado_em').order('criado_em');if(error||!data)return;
+ tb.closest('table').querySelector('thead').innerHTML='<tr><th>Oficina</th><th>Plano</th><th>Estado</th><th>Site</th></tr>';
+ tb.innerHTML=data.map(o=>`<tr><td><b>${esc(o.nome)}</b><br><span class="note">${esc(o.id)}${typeof TENANT!=='undefined'&&o.id===TENANT?' · está a ver esta':''}</span></td><td>${esc(o.plano)}</td><td><span class="tag" data-v="${o.estado==='ativa'?'Confirmada':'Cancelada'}">${o.estado==='ativa'?'Ativa':'Suspensa'}</span></td><td><a href="${esc(siteOf(o.id))}" target="_blank" rel="noopener">Site</a> · <a href="${esc(siteOf(o.id)+'#oficina')}" target="_blank" rel="noopener">Painel</a></td></tr>`).join('')}
+function openNew(){let m=$('#onew');if(!m){m=document.createElement('div');m.id='onew';m.className='ovl';document.body.append(m);m.addEventListener('click',e=>{if(e.target===m)m.hidden=true});m.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true})}m.hidden=false;
+ m.innerHTML=`<div class="obc" role="dialog" aria-modal="true" aria-labelledby="ont"><div class="obh"><small>Plataforma</small><button type="button" class="x" id="onx" aria-label="Fechar">×</button></div><h2 id="ont">Nova oficina</h2><p class="note obs">Cria o site e o painel da oficina, vazios. O dono fica administrador quando criar conta com o email indicado, e um guia de 3 passos ajuda-o a pôr o nome e os contactos.</p>
+ <form id="onf" novalidate><div class="of"><label for="on_n">Nome da oficina</label><input id="on_n" maxlength="90" placeholder="Ex.: Auto Mecânica Silva"></div>
+ <div class="of"><label for="on_i">Endereço do site</label><div class="onurl"><span title="${esc(location.host+location.pathname)}">${esc(location.host+location.pathname)}?o=</span><input id="on_i" maxlength="30" placeholder="mecanica-silva" autocapitalize="off" spellcheck="false"></div><p class="note" style="margin:4px 0 0">Letras minúsculas, números e hífenes (3 a 30).</p></div>
+ <div class="of"><label for="on_e">Email do dono</label><input id="on_e" type="email" placeholder="dono@oficina.pt" autocapitalize="off"></div>
+ <div class="of"><label for="on_p">Plano</label><select id="on_p">${PLANS.map(p=>`<option value="${esc(p[0])}" ${p[0]==='Profissional'?'selected':''}>${esc(p[0])} · ${p[2]} €/mês</option>`).join('')}</select></div>
+ <p class="err" id="onerr" role="alert"></p><div class="obft"><button type="button" class="btn g" id="onc">Cancelar</button><button class="btn" id="ongo">Criar oficina</button></div></form></div>`;
+ const close=()=>m.hidden=true;$('#onx').onclick=$('#onc').onclick=close;const si=$('#on_i');
+ $('#on_n').oninput=e=>{if(!si.dataset.t)si.value=slugify(e.target.value)};si.oninput=()=>{si.dataset.t='1';si.value=si.value.toLowerCase().replace(/[^a-z0-9-]/g,'')};
+ setTimeout(()=>$('#on_n').focus(),30);
+ $('#onf').onsubmit=async e=>{e.preventDefault();const er=$('#onerr'),n=$('#on_n').value.trim(),id=si.value.trim(),em=$('#on_e').value.trim().toLowerCase(),pl=$('#on_p').value,b=$('#ongo');er.textContent='';
+  if(n.length<2){er.textContent='Indique o nome da oficina.';$('#on_n').focus();return}
+  if(!/^[a-z0-9-]{3,30}$/.test(id)){er.textContent='O endereço tem de ter 3 a 30 letras minúsculas, números ou hífenes.';si.focus();return}
+  if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Indique o email do dono.';$('#on_e').focus();return}
+  b.disabled=true;b.textContent='A criar…';const {error}=await SB.rpc('criar_oficina',{o:id,nome:n,email_dono:em,plano:pl});
+  if(error){b.disabled=false;b.textContent='Criar oficina';er.textContent=/existe/i.test(error.message)?'Já existe uma oficina com esse endereço. Escolha outro.':'Não foi possível criar: '+error.message;return}
+  const url=siteOf(id),msg=`Olá! A ${n} já tem o seu site e painel na plataforma.\n\n1. Abra ${url}\n2. Carregue em Entrar e depois em Criar conta, com o email ${em}\n3. Confirme o email e entre. Um guia de 3 passos ajuda a pôr o nome, os contactos e o logótipo da oficina.`;
+  m.querySelector('.obc').innerHTML=`<div class="obh"><small>Plataforma</small><button type="button" class="x" id="onx" aria-label="Fechar">×</button></div><h2 id="ont">${esc(n)} foi criada</h2><p class="note obs">O site já está no ar, com espaços por preencher. Envie esta mensagem ao dono:</p><textarea class="onmsg" rows="8" readonly>${esc(msg)}</textarea><div class="obft"><a class="btn g" href="${esc(url)}" target="_blank" rel="noopener">Abrir o site</a><button type="button" class="btn" id="oncp">Copiar mensagem</button></div>`;
+  $('#onx').onclick=close;$('#oncp').onclick=()=>{navigator.clipboard?.writeText(msg).then(()=>toast('Mensagem copiada'),()=>toast('Selecione e copie a mensagem'))};pzOf()}}
+{const f=pzGeral;pzGeral=function(...a){f.apply(this,a);const b=$('#pznew');if(b&&SB)b.onclick=openNew;pzOf()}}
+
+function logoHTML(D,sub,nm0){const nm0v=nm0!=null?nm0:ID().short,nm=esc(nm0v||PH.short),nmH=nm0v?nm:`<span class="phd">${nm}</span>`;if(!D.logo)return `<i>${WRENCH}</i><span><b>${nmH}</b><small>${esc(sub)}</small></span>`;
  const img=`<img src="${esc(D.logo)}" alt="${nm}">`;return `<span class="lgfull">${img}</span>`}
-function applyLogo(D){$$('a.logo').forEach(a=>{if(a.dataset.sub==null)a.dataset.sub=a.querySelector('small')?.textContent||'';a.innerHTML=logoHTML(D,a.dataset.sub);a.setAttribute('aria-label','José P. Carreira — início')});
+function applyLogo(D){$$('a.logo').forEach(a=>{if(a.dataset.sub==null)a.dataset.sub=a.querySelector('small')?.textContent||'';a.innerHTML=logoHTML(D,a.dataset.sub==='Auto Mecânica'?(ID().tag||PH.tag):a.dataset.sub);a.setAttribute('aria-label',(ID().short||'Oficina')+' — início')});
  let l=document.querySelector('link[rel=icon]');if(D.logo){if(!l){l=document.createElement('link');l.rel='icon';document.head.append(l)}l.href=D.logo}}
 function applyDesign(){applyLogo(SET.design||{});const D=SET.design||{},on=k=>D[k]!==false,r=document.documentElement;
  const map={promo:'.promo',help:'.help',offers:'#ofertas',services:'#servicos',reviews:'#avaliacoes',about:'#porque'};
@@ -1257,21 +1383,22 @@ function applyDesign(){applyLogo(SET.design||{});const D=SET.design||{},on=k=>D[
  if(D.accent&&/^#[0-9a-f]{6}$/i.test(D.accent))r.style.setProperty('--acc',D.accent);
  {const n=(SET.shop.msg||{}).notice,e=$('#snote');if(e){e.hidden=!n;e.textContent=n||''}}
  $$('.menu a').forEach(a=>{const k={'#ofertas':'offers','#servicos':'services','#avaliacoes':'reviews','#porque':'about'}[a.getAttribute('href')];if(k)a.hidden=!on(k)})}
-function applySettings(){{let b=$('#suspb');if(SUSP()){if(!b){b=document.createElement('div');b.id='suspb';b.className='snote w';b.setAttribute('role','status');$('#home').prepend(b)}b.textContent='As marcações online estão temporariamente indisponíveis. Ligue 244 872 082 ou fale connosco por WhatsApp.'}else b?.remove()}const S0=SET.shop||{},P=SET.prices||{};applyDesign();
+function applySettings(){{let b=$('#suspb');if(SUSP()){if(!b){b=document.createElement('div');b.id='suspb';b.className='snote w';b.setAttribute('role','status');$('#home').prepend(b)}{const n=ID().tel||ID().tlm;b.textContent='As marcações online estão temporariamente indisponíveis.'+(n?' Ligue '+n+' ou fale connosco por WhatsApp.':'')}}else b?.remove()}const S0=SET.shop||{},P=SET.prices||{};applyDesign();
  SV.forEach(s=>{if(P[s[0]]!=null)s[3]=P[s[0]]});renderPick();
  if(S0.promo){const e=$('.promo .pl');if(e)e.textContent=S0.promo}
- const tel=S0.tel||'244 872 082',tlm=S0.tlm||'919 590 749',mail=S0.email||'josepcarreira@iol.pt',fb=S0.fb||'https://www.facebook.com/jpcoficinaauto',tl=n=>'tel:+351'+String(n).replace(/\D/g,'');
- WA_NUMBER='351'+String(tlm).replace(/\D/g,'').slice(-9);
- $$('a.tel').forEach(a=>{a.href=tl(tel);const b=a.querySelector('b');if(b)b.textContent=tel});$$('.mbar a[href^="tel:"]').forEach(a=>a.href=tl(tel));
- const fc=$('#f_cont');if(fc)fc.innerHTML=`Tel. <a href="${tl(tel)}">${esc(tel)}</a><br>Tlm. <a href="${tl(tlm)}">${esc(tlm)}</a><br><a href="mailto:${esc(mail)}">${esc(mail)}</a><br>${/^https:\/\//.test(fb)?`<a href="${esc(fb)}" target="_blank" rel="noopener">Facebook</a>`:''}${/^https:\/\//.test(S0.ig||'')?` · <a href="${esc(S0.ig)}" target="_blank" rel="noopener">Instagram</a>`:''}`;
- const fa=$('#f_addr');if(fa&&(S0.addr1||S0.addr2||S0.maps))fa.innerHTML=esc(S0.addr1||'')+'<br>'+esc(S0.addr2||'')+(/^https:\/\//.test(S0.maps||'')?`<br><a href="${esc(S0.maps)}" target="_blank" rel="noopener">Ver no mapa</a>`:'');
+ const I=ID(),tel=I.tel,tlm=I.tlm,mail=I.email,fb=I.fb,tl=n=>'tel:+351'+String(n).replace(/\D/g,'');
+ WA_NUMBER=tlm?'351'+String(tlm).replace(/\D/g,'').slice(-9):'';document.documentElement.classList.toggle('nowa',!WA_NUMBER);
+ $$('a.tel').forEach(a=>{const n=tel||tlm;a.style.display=n?'':'none';a.href=tl(n);const b=a.querySelector('b');if(b)b.textContent=n});$$('.mbar a[href^="tel:"]').forEach(a=>{a.href=tl(tel||tlm);a.style.display=(tel||tlm)?'':'none'});
+ const fc=$('#f_cont');if(fc){const L=[];if(tel)L.push(`Tel. <a href="${tl(tel)}">${esc(tel)}</a>`);if(tlm)L.push(`Tlm. <a href="${tl(tlm)}">${esc(tlm)}</a>`);if(mail)L.push(`<a href="mailto:${esc(mail)}">${esc(mail)}</a>`);const so=[/^https:\/\//.test(fb)?`<a href="${esc(fb)}" target="_blank" rel="noopener">Facebook</a>`:'',/^https:\/\//.test(I.ig||'')?`<a href="${esc(I.ig)}" target="_blank" rel="noopener">Instagram</a>`:''].filter(Boolean).join(' · ');if(so)L.push(so);fc.innerHTML=L.length?L.join('<br>'):`<span class="phd">${PH.tel}</span><br><span class="phd">${PH.email}</span>`}
+ const fa=$('#f_addr');if(fa)fa.innerHTML=(I.addr1||I.addr2)?esc(I.addr1)+'<br>'+esc(I.addr2)+(/^https:\/\//.test(I.maps||'')?`<br><a href="${esc(I.maps)}" target="_blank" rel="noopener">Ver no mapa</a>`:''):`<span class="phd">${PH.addr1}</span><br><span class="phd">${PH.addr2}</span>`;
+ applyId();
  const H={...DEFH,...(S0.hours||{})},hh=t=>t.replace(':00','h').replace(':','h');const fh=$('#f_hrs');if(fh)fh.innerHTML=`Seg–Sex ${hh(H.open)}–${hh(H.close)}<br>${H.sat?`Sáb ${hh(H.satOpen)}–${hh(H.satClose)}`:'Sábado fechado'}`;
  buildDays();if(!DAYS.some(d=>dkey(d)===S.day)){S.day=dkey(DAYS[0]);S.hour=null}if(step===2)renderDays();rev();tyre();summary();if(!$('#adm').hidden)renderAdmin()}
 /* ---------- WhatsApp ---------- */
 let WA_NUMBER='351919590749';
 const waLink=t=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
-function waGeneric(){const c=carLabel();return `${(SET.shop.msg||{}).wa||'Olá José P. Carreira!'} Gostava de marcar um serviço.${c?`\nCarro: ${c}`:''}${S.svc.size?`\nServiços: ${[...S.svc].map(id=>SV.find(x=>x[0]===id)[1]).join(', ')}`:''}`}
-function waBooking(ref){const {g,total,from}=totals();return [`${(SET.shop.msg||{}).wa||'Olá José P. Carreira!'} ${ref?`Marcação ${ref}`:'Pedido de marcação'}:`,`Carro: ${carLabel()||'—'}${$('#rkm').value?` (${(+$('#rkm').value).toLocaleString('pt-PT')} km)`:''}`,`Serviços: ${g.map(x=>x.t+(x.sub?` (${x.sub})`:'')).join(', ')}`,`Dia: ${dayTxt(S.day)}, ${S.hour}`,`Estimativa: ${from?'desde ':''}${eur(total)}`,$('#bn').value?`Nome: ${$('#bn').value}`:'',$('#bo').value?`Notas: ${$('#bo').value}`:''].filter(Boolean).join('\n')}
+function waGeneric(){const c=carLabel();return `${(SET.shop.msg||{}).wa||waHi()} Gostava de marcar um serviço.${c?`\nCarro: ${c}`:''}${S.svc.size?`\nServiços: ${[...S.svc].map(id=>SV.find(x=>x[0]===id)[1]).join(', ')}`:''}`}
+function waBooking(ref){const {g,total,from}=totals();return [`${(SET.shop.msg||{}).wa||waHi()} ${ref?`Marcação ${ref}`:'Pedido de marcação'}:`,`Carro: ${carLabel()||'—'}${$('#rkm').value?` (${(+$('#rkm').value).toLocaleString('pt-PT')} km)`:''}`,`Serviços: ${g.map(x=>x.t+(x.sub?` (${x.sub})`:'')).join(', ')}`,`Dia: ${dayTxt(S.day)}, ${S.hour}`,`Estimativa: ${from?'desde ':''}${eur(total)}`,$('#bn').value?`Nome: ${$('#bn').value}`:'',$('#bo').value?`Notas: ${$('#bo').value}`:''].filter(Boolean).join('\n')}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-wa]');if(a)a.href=waLink(waGeneric())},true);
 /* ---------- gravar ---------- */
 let db=null,UID=null,MINE=[],LOCAL=false;
@@ -1369,7 +1496,7 @@ function aMarc(E,today){const q=($('#fq')?.value||'').trim().toLowerCase(),per=$
 document.addEventListener('click',e=>{const r=e.target.closest('#adm [data-ref]');if(r&&!e.target.closest('.drawer')){openBk(r.dataset.ref);return}const g=e.target.closest('#adm [data-go2]');if(g)aGo(g.dataset.go2)});
 function openBk(ref){const b0=ALLB.find(x=>x.ref===ref);if(!b0)return;DRAWER=ref;const b=eff(b0),dd=DAYS.concat().map(dkey);if(!dd.includes(b.date))dd.unshift(b.date);
  $('#adrawer').innerHTML=`<div class="dh"><div><small class="note">${esc(b.ref)}</small><h3>${esc(b.name)}</h3></div><button class="x" data-close aria-label="Fechar">×</button></div>
- <div class="dsec"><div class="row2"><a class="btn g" href="tel:${esc(b.phone)}">Ligar</a><a class="btn g" href="${waLinkTo(b.phone,`Olá ${b.name}! Sobre a sua marcação ${b.ref} na oficina José P. Carreira (${dayTxt(b.date)}, ${b.time}):`)}" target="_blank" rel="noopener">WhatsApp</a>${b.email?`<a class="btn g" href="mailto:${esc(b.email)}">Email</a>`:''}</div>
+ <div class="dsec"><div class="row2"><a class="btn g" href="tel:${esc(b.phone)}">Ligar</a><a class="btn g" href="${waLinkTo(b.phone,`Olá ${b.name}! Sobre a sua marcação ${b.ref} na oficina ${ID().short} (${dayTxt(b.date)}, ${b.time}):`)}" target="_blank" rel="noopener">WhatsApp</a>${b.email?`<a class="btn g" href="mailto:${esc(b.email)}">Email</a>`:''}</div>
  <dl><dt>Telefone</dt><dd>${esc(b.phone)}</dd>${b.email?`<dt>Email</dt><dd>${esc(b.email)}</dd>`:''}<dt>Carro</dt><dd>${esc(b.car||'—')}${b.plate?' · '+esc(b.plate):''}</dd>${b.km?`<dt>Km</dt><dd>${(+b.km).toLocaleString('pt-PT')}</dd>`:''}<dt>Serviços</dt><dd>${(b.services||[]).map(x=>esc(x.name+(x.detail?' ('+x.detail+')':''))).join(', ')||esc(b.serviceLabel)}</dd><dt>Estimativa</dt><dd>${b.from?'desde ':''}${eur(+b.estimate||0)}</dd>${b.notes?`<dt>Notas do cliente</dt><dd>${esc(b.notes)}</dd>`:''}${b.courtesyCar?'<dt>Extra</dt><dd>Carro de substituição</dd>':''}${b.pickup?`<dt>Recolha</dt><dd>${esc(b.pickup)}</dd>`:''}</dl></div>
  <form class="dsec" id="bkf"><h4>Gestão</h4>
   <div class="row2"><div><label for="bks">Estado</label><select id="bks">${STS.filter(x=>x!=='Cancelada'||can('cancel')||b.status==='Cancelada').map(x=>`<option ${x===b.status?'selected':''}>${x}</option>`).join('')}</select></div><div><label for="bkm">Mecânico</label><select id="bkm"><option value="">Por atribuir</option>${[...(SET.team||[]),...((SET.team||[]).some(m=>m.id==='mdemo')?[]:[{id:'mdemo',name:'Mecânico Demo'}])].map(m=>`<option value="${esc(m.id)}" ${m.id===b.mech?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div></div>
@@ -1437,10 +1564,10 @@ function aEquipa(E){const T=SET.team||[];
 
 
 /* ---- Design ---- */
-let DZ='marca';const DZS=[['marca','Logótipo'],['contactos','Contactos'],['topo','Topo da página'],['seccoes','Secções'],['cores','Cores'],['admins','Acessos']];
+let DZ='marca';const DZS=[['marca','Logótipo'],['oficina','Oficina'],['contactos','Contactos'],['topo','Topo da página'],['seccoes','Secções'],['cores','Cores'],['admins','Acessos']];
 function aDesign(){$('#a-design').innerHTML=`<div class="dsub" role="tablist">${DZS.map(([k,t])=>`<button type="button" role="tab" aria-selected="${k===DZ}" data-dz="${k}">${t}</button>`).join('')}</div><div id="dzp"></div>`;
  $('#a-design .dsub').onclick=e=>{const b=e.target.closest('[data-dz]');if(b){DZ=b.dataset.dz;aDesign()}};
- ({marca:aDzMarca,contactos:aDzCont,topo:aDzTopo,seccoes:aDzSec,cores:aDzCor,admins:aDzAdm}[DZ])()}
+ ({marca:aDzMarca,oficina:aDzId,contactos:aDzCont,topo:aDzTopo,seccoes:aDzSec,cores:aDzCor,admins:aDzAdm}[DZ])()}
 async function upBlob(b){if(!(b instanceof Blob))return b;
  if(typeof SB!=='undefined'&&SB){const ext=(b.type.split('/')[1]||'bin').replace('jpeg','jpg').replace('svg+xml','svg');const p=`${TENANT}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;const {error}=await SB.storage.from('media').upload(p,b,{contentType:b.type,upsert:false});if(error)throw error;return SB.storage.from('media').getPublicUrl(p).data.publicUrl}
  let A=null;try{A=window.claude?await window.claude.use('assets'):null}catch{}if(!A)throw new Error('Não há onde guardar o ficheiro');const r=await A.upload(b);return r.url||('/_blob/'+r.id)}
@@ -1467,7 +1594,7 @@ function aDzMarca(){const D=SET.design||{};let logo=D.logo||'',mode=D.logoMode||
  $('#lfile').onchange=e=>take(e.target.files[0]);const dr=$('#ldrop');dr.ondragover=e=>{e.preventDefault();dr.classList.add('on')};dr.ondragleave=()=>dr.classList.remove('on');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('on');take(e.dataTransfer.files[0])};
  $('#lrm').onclick=()=>{logo='';pv()};$('#dzm').onchange=e=>{if(e.target.name==='lmode')mode=e.target.value;if(e.target.id==='ltile')tile=e.target.checked;pv()};
  $('#dzm').onsubmit=e=>{e.preventDefault();dsave({...SET.design,logo,logoMode:'icon',logoTile:tile},'Logótipo guardado')}}
-function aDzCont(){const S0=SET.shop||{};const F=[['tel','Telefone fixo','tel',S0.tel??'244 872 082','244 000 000'],['tlm','Telemóvel / WhatsApp','tel',S0.tlm??'919 590 749','9xx xxx xxx'],['email','Email','email',S0.email??'josepcarreira@iol.pt','oficina@exemplo.pt'],['fb','Página de Facebook','url',S0.fb??'https://www.facebook.com/jpcoficinaauto','https://facebook.com/…'],['ig','Instagram','url',S0.ig??'','https://instagram.com/…'],['addr1','Rua e número','text',S0.addr1??'','Rua da Oficina, 12'],['addr2','Código postal e localidade','text',S0.addr2??'','2400-000 Leiria'],['maps','Link do Google Maps','url',S0.maps??'','https://maps.google.com/…']];
+function aDzCont(){const S0=SET.shop||{};const F=[['tel','Telefone fixo','tel',(S0.tel??ID().tel),'244 000 000'],['tlm','Telemóvel / WhatsApp','tel',(S0.tlm??ID().tlm),'9xx xxx xxx'],['email','Email','email',(S0.email??ID().email),'oficina@exemplo.pt'],['fb','Página de Facebook','url',(S0.fb??ID().fb),'https://facebook.com/…'],['ig','Instagram','url',S0.ig??'','https://instagram.com/…'],['addr1','Rua e número','text',S0.addr1??'','Rua da Oficina, 12'],['addr2','Código postal e localidade','text',S0.addr2??'','2400-000 Leiria'],['maps','Link do Google Maps','url',S0.maps??'','https://maps.google.com/…']];
  $('#dzp').innerHTML=`<form class="dzl" id="dzc2"><div class="card"><h3>Contactos da oficina</h3><p class="note" style="margin-top:0">Aparecem no cabeçalho, no rodapé, no botão de WhatsApp e na barra do telemóvel.</p>
  ${F.map(([k,l,t,v,ph])=>`<div style="margin-bottom:10px"><label for="ct_${k}">${l}</label><input id="ct_${k}" data-ct="${k}" type="${t}" value="${esc(v)}" placeholder="${esc(ph)}" ${t==='tel'?'inputmode="tel"':''}></div>`).join('')}
  <p class="err" id="ct_err" role="alert"></p><button class="btn" style="width:100%;min-height:52px">Guardar contactos</button></div>
@@ -1539,11 +1666,11 @@ function aPlat(E){const P={status:'ativa',plan:'Profissional',setup:990,price:79
  ({geral:pzGeral,conta:pzConta,perm:pzPerm,suporte:pzSup}[PZ])(E,P)}
 function pzGeral(E,P){const mo=dkey(new Date()).slice(0,7),D=SET.design||{},S0=SET.shop||{};
  const nMo=E.filter(b=>(b.created||b.date||'').slice(0,7)===mo).length,clients=new Set(E.map(b=>b.email||b.phone).filter(Boolean)).size,team=(SET.team||[]).length;
- const steps=[['Logótipo carregado',!!D.logo,'design'],['Contactos e morada',!!(S0.addr1&&(S0.tel||S0.tlm)),'design'],['Horário definido',!!S0.hours,'definicoes'],['Preços revistos',!!(SET.prices&&Object.keys(SET.prices).length),'precos'],['Equipa adicionada',team>0,'equipa'],['Imagem do topo',!!D.heroImg,'design']],done=steps.filter(x=>x[1]).length,pct=Math.round(done/steps.length*100);
+ const steps=[['Nome da oficina',!!ID().name,'design'],['Logótipo carregado',!!D.logo,'design'],['Contactos e morada',!!(S0.addr1&&(S0.tel||S0.tlm)),'design'],['Horário definido',!!S0.hours,'definicoes'],['Preços revistos',!!(SET.prices&&Object.keys(SET.prices).length),'precos'],['Equipa adicionada',team>0,'equipa'],['Imagem do topo',!!D.heroImg,'design']],done=steps.filter(x=>x[1]).length,pct=Math.round(done/steps.length*100);
  $('#pzp').innerHTML=`<div class="kpis"><div class="kpi"><small>Estado da conta</small><b><span class="dot ${P.status==='ativa'?'ok':'off'}"></span>${P.status==='ativa'?'Ativa':'Suspensa'}</b></div><div class="kpi"><small>Plano</small><b>${esc(P.plan)}</b></div><div class="kpi"><small>Receita mensal (MRR)</small><b>${eur(+P.price||0)}</b></div><div class="kpi"><small>Marcações este mês</small><b>${nMo}</b></div></div>
- <div class="dzl" style="margin-top:16px"><section class="card"><div class="chead"><h3>Oficinas na plataforma</h3><button type="button" class="btn g sm" disabled title="Disponível com a versão servidor">+ Nova oficina</button></div>
-  <div class="scroll"><table class="tbl"><thead><tr><th>Oficina</th><th>Plano</th><th>Estado</th><th>Marcações</th><th>Clientes</th></tr></thead><tbody><tr><td><b>José P. Carreira</b><br><span class="note">${esc(S0.email||'josepcarreira@iol.pt')}</span></td><td>${esc(P.plan)}</td><td><span class="tag" data-v="${P.status==='ativa'?'Confirmada':'Cancelada'}">${P.status==='ativa'?'Ativa':'Suspensa'}</span></td><td>${E.length}</td><td>${clients}</td></tr></tbody></table></div>
-  <p class="note">Criar e gerir várias oficinas fica disponível quando a plataforma passar para o servidor (Supabase), com uma conta por oficina.</p></section>
+ <div class="dzl" style="margin-top:16px"><section class="card"><div class="chead"><h3>Oficinas na plataforma</h3><button type="button" class="btn g sm" id="pznew" ${SB?'':'disabled title="Disponível com a versão servidor"'}>+ Nova oficina</button></div>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Oficina</th><th>Plano</th><th>Estado</th><th>Marcações</th><th>Clientes</th></tr></thead><tbody id="pzof"><tr><td><b>${esc(ID().short||PH.short)}</b><br><span class="note">${esc(ID().email)}</span></td><td>${esc(P.plan)}</td><td><span class="tag" data-v="${P.status==='ativa'?'Confirmada':'Cancelada'}">${P.status==='ativa'?'Ativa':'Suspensa'}</span></td><td>${E.length}</td><td>${clients}</td></tr></tbody></table></div>
+  <p class="note">${SB?'Cada oficina tem o seu endereço e só vê os seus dados. O dono entra com a conta do email indicado.':'Criar e gerir várias oficinas fica disponível na versão servidor (Supabase), com uma conta por oficina.'}</p></section>
  <section class="card"><div class="chead"><h3>Configuração da oficina</h3><b class="pct">${pct}%</b></div><div class="bar"><i style="width:${pct}%"></i></div>
   <ul class="steps2">${steps.map(([t,ok,go])=>`<li class="${ok?'ok':''}"><span class="ck">${ok?'✓':''}</span><span>${t}</span>${ok?'':`<button type="button" class="lnk" data-pgo="${go}">Abrir</button>`}</li>`).join('')}</ul></section></div>`;
  $('#pzp').onclick=e=>{const g=e.target.closest('[data-pgo]');if(g)aGo(g.dataset.pgo)}}
@@ -1604,7 +1731,7 @@ function aDefOff(){const O=offersData();
   try{await saveSet('design',{...SET.design,offers:N});toast('Ofertas guardadas')}catch{toast('Sem permissão para guardar')}}}
 function aDefMsg(){const M=SET.shop.msg||{};
  $('#defp').innerHTML=`<form class="card" id="dmsf" style="max-width:640px"><h3>Mensagens aos clientes</h3>
- <div style="margin-bottom:12px"><label for="ms_w">Início das mensagens de WhatsApp</label><input id="ms_w" maxlength="80" value="${esc(M.wa||'Olá José P. Carreira!')}"></div>
+ <div style="margin-bottom:12px"><label for="ms_w">Início das mensagens de WhatsApp</label><input id="ms_w" maxlength="80" value="${esc(M.wa||waHi())}"></div>
  <div style="margin-bottom:12px"><label for="ms_d">Nota no ecrã de marcação confirmada</label><textarea id="ms_d" rows="3" maxlength="240" placeholder="Ex.: Traga o livro de revisões e a chave suplente.">${esc(M.done||'')}</textarea></div>
  <div><label for="ms_c">Aviso no simulador (opcional)</label><textarea id="ms_c" rows="2" maxlength="200" placeholder="Ex.: Em agosto fechamos para férias de 1 a 15.">${esc(M.notice||'')}</textarea></div>
  <button class="btn" style="min-height:50px;margin-top:14px">Guardar mensagens</button></form>`;
@@ -1627,7 +1754,7 @@ function aDefHorario(){const S0=SET.shop||{},H={...DEFH,...(S0.hours||{})};
  <div id="h_list" class="tags">${(S0.closed||[]).sort().map(d=>`<span class="tg">${esc(d.split('-').reverse().join('/'))}<button type="button" data-cd="${esc(d)}" aria-label="Remover ${esc(d)}">×</button></span>`).join('')||'<span class="note">Nenhum dia fechado.</span>'}</div>
  <h3 style="margin-top:18px">Bloquear horas</h3><p class="note" style="margin-top:0">Toque num horário livre para o bloquear e outra vez para o libertar.</p><div class="days" id="hd"></div><div class="slots" id="hh" style="margin-top:12px"></div></div>
  <div class="card"><h3>Contactos e morada</h3>
- ${[['s_tel','Telefone fixo',S0.tel??'244 872 082'],['s_tlm','Telemóvel / WhatsApp',S0.tlm??'919 590 749'],['s_mail','Email',S0.email??'josepcarreira@iol.pt'],['s_fb','Facebook',S0.fb??'https://www.facebook.com/jpcoficinaauto'],['s_ad1','Morada',S0.addr1??'Rua da Oficina, 00'],['s_ad2','Código postal e localidade',S0.addr2??'0000-000 Localidade']].map(([i,l,v])=>`<div style="margin-bottom:10px"><label for="${i}">${l}</label><input id="${i}" value="${esc(v)}"></div>`).join('')}
+ ${[['s_tel','Telefone fixo',(S0.tel??ID().tel)],['s_tlm','Telemóvel / WhatsApp',(S0.tlm??ID().tlm)],['s_mail','Email',(S0.email??ID().email)],['s_fb','Facebook',(S0.fb??ID().fb)],['s_ad1','Morada',(S0.addr1??'')],['s_ad2','Código postal e localidade',(S0.addr2??'')]].map(([i,l,v])=>`<div style="margin-bottom:10px"><label for="${i}">${l}</label><input id="${i}" value="${esc(v)}"></div>`).join('')}
  <button class="btn" style="width:100%;min-height:50px;margin-top:6px">Guardar definições</button></div></form>`;
  let closed=[...(S0.closed||[])];
  const drawC=()=>{$('#h_list').innerHTML=closed.sort().map(d=>`<span class="tg">${esc(d.split('-').reverse().join('/'))}<button type="button" data-cd="${esc(d)}" aria-label="Remover">×</button></span>`).join('')||'<span class="note">Nenhum dia fechado.</span>'};
@@ -1651,13 +1778,13 @@ BST=LS.get('dp_bst',{});applySettings();REVS=LS.get('dp_reviews',[]);PEND=LS.get
   if(!session){const r=await SB.auth.signInAnonymously();session=r.data?.session}
   UID=session?.user?.id||null;await sbRole();sbUser(session?.user);db=sbShim(SB);route();
   SB.auth.onAuthStateChange(async(ev,ss)=>{if(ev==='PASSWORD_RECOVERY')openAuth('new');if(ss?.user&&ss.user.id!==UID){UID=ss.user.id;await sbRole();sbUser(ss.user);db.refresh()}});
-  try{const {data}=await SB.from('oficinas').select('estado,plano').eq('id',TENANT).maybeSingle();if(data){SET.platform={...(SET.platform||{}),status:data.estado,plan:data.plano};applySettings()}}catch{}
+  try{const {data}=await SB.from('oficinas').select('estado,plano').eq('id',TENANT).maybeSingle();if(data){SET.platform={...(SET.platform||{}),status:data.estado,plan:data.plano,nome:data.nome};applySettings()}else if(TENANT!=='jpc'){document.body.innerHTML='<main style="min-height:100svh;display:grid;place-items:center;padding:24px;text-align:center;font-family:system-ui,sans-serif"><div><h1 style="font-size:28px;margin:0 0 8px">Esta oficina não existe</h1><p style="color:#6b7480;margin:0">Confirme o endereço que recebeu.</p></div></main>'}}catch{}
  }else{const t=setTimeout(()=>{if(!db){LOCAL=true;renderAdm(store.get())}},10000);
  try{db=window.claude?await window.claude.use('db'):null}catch{db=null}clearTimeout(t);
  if(!db){LOCAL=true;renderAdm(store.get());return}}
  db.collection('reviews').onSnapshot(q=>{REVS=q.docs.map(d=>d.data());renderRevs();renderPend()},()=>{});
  db.collection('reviewsPending').onSnapshot(q=>{PEND=q.docs.flatMap(d=>d.data().list||[]);renderPend()},()=>{$('#admr').textContent='Só a equipa da oficina pode ver as avaliações por aprovar.'});
- db.collection('settings').onSnapshot(q=>{q.docs.forEach(d=>{const v=d.data();SET[d.id]=d.id==='team'?(v.list||v):v});if(Array.isArray(SET.team)===false&&SET.team&&SET.team.list)SET.team=SET.team.list;applySettings()},()=>{});
+ db.collection('settings').onSnapshot(q=>{SETOK=true;q.docs.forEach(d=>{const v=d.data();SET[d.id]=d.id==='team'?(v.list||v):v});if(Array.isArray(SET.team)===false&&SET.team&&SET.team.list)SET.team=SET.team.list;applySettings()},()=>{});
  db.collection('bookingStatus').onSnapshot(q=>{BST={};q.docs.forEach(d=>BST[d.id]=d.data());renderDash();if(location.hash==='#conta')renderConta()},()=>{});
  db.collection('slots').onSnapshot(s=>{TAKEN=new Set(s.docs.map(d=>d.id.replace(/(\d{2})(\d{2})$/,'$1:$2')));if(step===2)slots();if(!$('#adm').hidden)renderHours()},()=>{});
  if(!SB){try{const u=await window.claude.use('user');UID=u?await u.id():null}catch{UID=null}}
