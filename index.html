@@ -874,6 +874,17 @@ input,select,textarea{border-radius:8px}
 .promo .pl{border:0;border-radius:0;background:none;color:inherit;font:inherit;letter-spacing:normal;height:auto;padding:0;overflow:visible}
 /* ofertas: preço em cima, botão a toda a largura */
 .offer .pr{flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:14px!important}.offer .pr b{min-height:52px;display:flex;flex-direction:column;justify-content:flex-end}.offer .pr button[data-go]{width:100%;min-height:46px}
+/* ofertas: mais contraste e hierarquia */
+.offer:nth-child(n),:root.dk .offer:nth-child(n){background:#173762!important;border:1px solid #2f5687!important;box-shadow:0 24px 48px -28px rgba(0,0,0,.8)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:12px 12px 22px!important;gap:10px!important}
+.offer:hover{border-color:#4f86c6!important}
+.offer .oimg{margin:0 0 6px!important;aspect-ratio:16/9!important}
+.offer small{background:rgba(142,193,240,.14)!important;border:1px solid rgba(142,193,240,.4)!important;color:#cfe6ff!important;opacity:1!important;font-size:11px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.08em!important;padding:4px 10px!important}
+.offer h3{color:#fff;font-size:23px!important;line-height:1.15!important;letter-spacing:-.01em}
+.offer p{color:#d3e1f1!important;opacity:1!important;font-size:15px!important;line-height:1.5}
+.offer .pr{margin-top:auto!important;padding-top:16px!important;border-top:1px solid #2b4f80}
+.offer .pr b{color:#fff;font-size:36px!important;min-height:80px!important}
+.offer .pr b span{font-size:11px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.08em;color:#9fcbf5!important;opacity:1!important;margin:4px 0 6px}
+@media(max-width:700px){.offer .pr b{min-height:0!important}}
 /* botões com cantos de 8px */
 :root{--btn-r:8px}
 .btn,.btn.g,.thm:not(.acb),.lngb,.offer button,.offer .btn,.svc .pr .btn.g,#anav button,.dsub button,.slots button,.days button,.box .btn,.wbar .btn,.rnav button,.nc button,.tabs button,.mbar a,.mbar button,.x{border-radius:var(--btn-r)!important}
