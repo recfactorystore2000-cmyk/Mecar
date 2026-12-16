@@ -2,7 +2,7 @@
 
 Site de uma página com simulador de revisão e pneus, marcação em 5 passos, contas de cliente, avaliações com aprovação e marcação por WhatsApp.
 
-- **Frontend:** `index.html` (HTML/CSS/JS, sem build)
+- **Frontend:** `index.html` (página do produto) e `oficina.html?o=<oficina>` (site e painel de cada oficina), HTML/CSS/JS sem build
 - **Base de dados e contas:** Supabase (Postgres + Auth + Realtime)
 - **Matrículas:** Supabase Edge Function `plate` → API RegCheck
 - **Alojamento:** GitHub Pages (publica automaticamente a cada push para `main`)
@@ -59,4 +59,4 @@ Em **Settings → Pages → Custom domain** (ex.: `oficinajpc.pt`) e criar o reg
    Cada email é enviado uma só vez por marcação. Pré-visualização: `email-preview.png`.
 
 ## Ainda por fazer
-- Morada e horário reais da oficina (rodapé de `index.html`).
+- Morada e horário reais da oficina (rodapé de `oficina.html`).
