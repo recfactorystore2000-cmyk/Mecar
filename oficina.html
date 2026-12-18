@@ -136,7 +136,7 @@ nav .top{display:flex;align-items:center;gap:18px;height:68px}
 .help{padding-block:28px;border-bottom:1px solid var(--line)}.help .w{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.help b{flex:none;font:800 18px 'Manrope','Saira',system-ui,sans-serif;margin-right:8px}@media(max-width:700px){.help b{width:100%}}
 .help button{flex:none;border:1.5px solid var(--line);border-radius:99px;padding:10px 16px;color:var(--ink);background:none;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}.help button:hover{border-color:var(--blue);color:var(--blue)}
 </style>
-<div class="help"><div class="w"><b>Em que podemos ajudar?</b><button data-go="revisao">Fazer a revisão</button><button data-go="pneus">Trocar pneus</button><button data-go="travoes">Travões a chiar</button><button data-go="diagnostico">Luz acesa no painel</button><button data-go="ac">Ar condicionado fraco</button><button data-go="inspecao">Preparar a inspeção</button><button data-go="bateria">Carro não pega</button></div></div>
+<div class="help"><div class="w"><b>Em que podemos ajudar?</b><div class="hrun"><div class="htrack"><div class="hset"><button data-go="revisao">Fazer a revisão</button><button data-go="pneus">Trocar pneus</button><button data-go="travoes">Travões a chiar</button><button data-go="diagnostico">Luz acesa no painel</button><button data-go="ac">Ar condicionado fraco</button><button data-go="inspecao">Preparar a inspeção</button><button data-go="bateria">Carro não pega</button></div><div class="hset" aria-hidden="true"><button tabindex="-1" data-go="revisao">Fazer a revisão</button><button tabindex="-1" data-go="pneus">Trocar pneus</button><button tabindex="-1" data-go="travoes">Travões a chiar</button><button tabindex="-1" data-go="diagnostico">Luz acesa no painel</button><button tabindex="-1" data-go="ac">Ar condicionado fraco</button><button tabindex="-1" data-go="inspecao">Preparar a inspeção</button><button tabindex="-1" data-go="bateria">Carro não pega</button></div></div></div></div></div>
 
 <style>
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
@@ -889,6 +889,13 @@ input,select,textarea{border-radius:8px}
 @media(min-width:1100px) and (max-width:1360px){.offer h3{font-size:20px!important}.offer .pr b{font-size:32px!important}}
 /* etiquetas de ajuda: contorno mais grosso */
 .help button{border:2px solid #c3d2e4!important;min-height:46px!important;padding-inline:16px!important}:root.dk .help button{border:2px solid #2f5687!important}.help button:hover,:root.dk .help button:hover{border-color:var(--acc)!important}
+/* ajuda: faixa animada da esquerda para a direita */
+.help .w{flex-wrap:nowrap}.hrun{flex:1 1 0;min-width:0;overflow:hidden;padding-block:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.htrack{display:flex;width:max-content;animation:hscroll 40s linear infinite}.hset{display:flex;gap:10px;padding-right:10px}
+.hrun:hover .htrack,.hrun:focus-within .htrack{animation-play-state:paused}
+@keyframes hscroll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:700px){.help .w{flex-wrap:wrap}.hrun{flex-basis:100%}.htrack{animation-duration:28s}}
+@media(prefers-reduced-motion:reduce){.htrack{animation:none;width:auto}.hset{flex-wrap:wrap;padding:0}.hset[aria-hidden]{display:none}.hrun{-webkit-mask-image:none;mask-image:none}}
 /* botões com cantos de 8px */
 :root{--btn-r:8px}
 .btn,.btn.g,.thm:not(.acb),.lngb,.offer button,.offer .btn,.svc .pr .btn.g,#anav button,.dsub button,.slots button,.days button,.box .btn,.wbar .btn,.rnav button,.nc button,.tabs button,.mbar a,.mbar button,.x{border-radius:var(--btn-r)!important}
