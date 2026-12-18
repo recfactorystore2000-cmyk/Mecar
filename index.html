@@ -24,6 +24,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 @media(max-width:560px){.navcta{display:none!important}}
 section:not(#topo):not(.tbar){min-height:calc(100svh - 69px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}section:not(#topo):not(.tbar)>div{width:100%;box-sizing:border-box}
 @media(max-width:860px){.odr{grid-template-columns:1fr!important;padding:22px 18px!important;gap:14px!important}#oficina-digital ol{padding:6px!important}.odr>div>p:last-child{border-radius:10px!important}}.odr{transition:background-color .2s ease,box-shadow .2s ease}.odr:hover{background:#fff;box-shadow:0 12px 28px -18px rgba(11,29,54,.35)}
+.hnot{animation:hfloat 6s ease-in-out infinite}@keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@media(prefers-reduced-motion:reduce){.hnot{animation:none}}@media(max-width:860px){.hvis{padding:8px 0 40px 0!important}.hnot{left:4%!important;right:4%!important;top:auto!important;bottom:8px;padding:10px 12px!important;gap:10px!important}.hnot b{font-size:14px!important}.hnot>span:nth-child(2)>span{font-size:12px!important}.hnot>span:first-child{width:32px!important;height:32px!important}}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -72,12 +73,15 @@ section:not(#topo):not(.tbar){min-height:calc(100svh - 69px);display:flex;flex-d
 <a href="#produto" style="background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-weight:600;padding:0 22px;min-height:52px;display:inline-flex;align-items:center;gap:8px;border-radius:8px;font-size:16px;border:1px solid rgba(255,255,255,.24)">Ver o produto<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
 <p style="margin:0;font-size:14px;color:#9fb6d1">Desde 39 € por mês · Valores sem IVA · <a href="oficina.html?o=jpc" style="color:#cfe6ff;font-weight:600">Ver uma oficina de exemplo →</a></p>
 </div>
-<div style="position:relative;align-self:end">
-<div style="background:#fff;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)">
-<div style="height:34px;background:#eef1f5;display:flex;align-items:center;gap:7px;padding:0 14px"><i style="width:10px;height:10px;border-radius:50%;background:#f26b5b"></i><i style="width:10px;height:10px;border-radius:50%;background:#f5bf4f"></i><i style="width:10px;height:10px;border-radius:50%;background:#5dc466"></i></div>
-<img src="img/lp/home.jpg" alt="Página inicial do site de uma oficina, com o simulador de marcação" style="display:block;width:100%;height:auto"></div>
-<div class="mob" style="position:absolute;left:-40px;bottom:-70px;width:140px;border-radius:22px;border:6px solid #0b1d36;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);background:#fff">
-<img src="img/lp/mobile.jpg" alt="O mesmo site num telemóvel" style="display:block;width:100%;height:auto"></div>
+<div class="hvis" style="position:relative;align-self:center;padding:24px 0 72px 64px">
+<div style="background:#04070d;border-radius:30px;padding:12px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 50px 90px -30px rgba(0,0,0,.75)">
+<div style="border-radius:20px;overflow:hidden;background:#fff;aspect-ratio:16 / 10.6"><img src="img/lp/home.jpg" alt="Página inicial do site de uma oficina, com o simulador de marcação" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div></div>
+<div class="mob" style="position:absolute;left:0;bottom:12px;width:25%;background:#04070d;border-radius:34px;padding:9px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 70px -20px rgba(0,0,0,.8)">
+<div style="border-radius:26px;overflow:hidden;background:#fff;aspect-ratio:9 / 19"><img src="img/lp/mobile.jpg" alt="O mesmo site num telemóvel" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div></div>
+<div class="hnot" role="img" aria-label="Notificação: nova marcação de revisão para amanhã às 09:00, marcada às 23:14" style="position:absolute;left:14%;right:-6%;top:50%;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:20px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 0 1px rgba(255,255,255,.6),0 24px 50px -16px rgba(0,0,0,.55)">
+<span style="flex:none;width:40px;height:40px;border-radius:50%;background:#22c55e;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+<span style="flex:1;min-width:0"><b style="display:block;font-family:'Manrope',sans-serif;font-size:17px;font-weight:800;color:#0b1d36;line-height:1.2">Nova marcação · Revisão</b><span style="display:block;font-size:14px;color:#4b5563;margin-top:2px">Amanhã, 09:00 · marcada às 23:14</span></span>
+<span style="flex:none;font-size:13px;font-weight:600;color:#4b5563">Agora</span></div>
 </div></div></section>
 
 <!-- BARRA DE CONFIANÇA -->
