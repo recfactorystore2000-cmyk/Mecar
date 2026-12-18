@@ -890,7 +890,7 @@ input,select,textarea{border-radius:8px}
 /* etiquetas de ajuda: contorno mais grosso */
 .help button{border:2px solid #c3d2e4!important;min-height:46px!important;padding-inline:16px!important}:root.dk .help button{border:2px solid #2f5687!important}.help button:hover,:root.dk .help button:hover{border-color:var(--acc)!important}
 /* ajuda: faixa animada da esquerda para a direita */
-.help .w{flex-wrap:nowrap}.hrun{flex:1 1 0;min-width:0;overflow:hidden;padding-block:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.help .w{flex-wrap:wrap;row-gap:12px!important}.help .w>b{width:100%;margin:0}.hrun{flex:1 1 100%;min-width:0;overflow:hidden;padding-block:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .htrack{display:flex;width:max-content;animation:hscroll 40s linear infinite}.hset{display:flex;gap:10px;padding-right:10px}
 .hrun:hover .htrack,.hrun:focus-within .htrack{animation-play-state:paused}
 @keyframes hscroll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
