@@ -17,7 +17,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 details[open] .pl{transform:rotate(45deg)}
 a,button,summary{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #8ec1f0;outline-offset:2px}
-.ln:hover{color:#0b2545!important}.tb:hover{background:#eef3fa!important}
+.ln:hover{color:#0b2545!important}.tb:hover{color:#1d4e89!important}
 @media(max-width:860px){.navl{display:none!important}.herog,.faqg,.tabg{grid-template-columns:1fr!important}.mob{display:none!important}.h1{font-size:38px!important}.cmpw{overflow-x:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:860px){.prow{grid-template-columns:1fr!important;gap:18px!important;padding:32px 0!important}.pnum{font-size:52px!important}.ph2{font-size:40px!important}}
@@ -113,9 +113,9 @@ section:not(#topo):not(.tbar){min-height:calc(100svh - 69px);display:flex;flex-d
 <div style="text-align:center;max-width:720px;margin:0 auto 36px">
 <p style="margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2f6fb5">O produto</p>
 <h2 style="font-size:42px;font-weight:800;margin-bottom:14px;line-height:1.1">Veja a plataforma pelos olhos de quem a usa.</h2>
-<p style="font-size:18px;color:#5b6470;margin:0">O cliente marca, o dono gere e a equipa sabe que carro vem a seguir.</p></div>
-<div role="tablist" aria-label="Partes do produto" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:36px">
-<button type="button" role="tab" id="tab0" aria-controls="pan0" aria-selected="true" class="tb" data-tab="0" style="min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #0b2545;background:#0b2545;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer">Para o cliente</button><button type="button" role="tab" id="tab1" aria-controls="pan1" aria-selected="false" class="tb" data-tab="1" style="min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #d5dde7;background:#fff;color:#3d4550;font:600 15px Inter,sans-serif;cursor:pointer">Para o dono</button><button type="button" role="tab" id="tab2" aria-controls="pan2" aria-selected="false" class="tb" data-tab="2" style="min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #d5dde7;background:#fff;color:#3d4550;font:600 15px Inter,sans-serif;cursor:pointer">Para a equipa</button></div>
+<p style="font-size:16px;color:#5b6470;margin:0">O cliente marca, o dono gere e a equipa sabe que carro vem a seguir.</p></div>
+<div role="tablist" aria-label="Partes do produto" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:fit-content;max-width:100%;margin:0 auto 40px;border-bottom:1px solid #e6e9ee">
+<button type="button" role="tab" id="tab0" aria-controls="pan0" aria-selected="true" class="tb" data-tab="0" style="min-height:46px;padding:0 14px;border:0;border-bottom:2px solid #2f6fb5;margin-bottom:-1px;background:none;color:#2f6fb5;font:600 15px Inter,sans-serif;cursor:pointer">Para o cliente</button><button type="button" role="tab" id="tab1" aria-controls="pan1" aria-selected="false" class="tb" data-tab="1" style="min-height:46px;padding:0 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:#8a94a3;font:600 15px Inter,sans-serif;cursor:pointer">Para o dono</button><button type="button" role="tab" id="tab2" aria-controls="pan2" aria-selected="false" class="tb" data-tab="2" style="min-height:46px;padding:0 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:#8a94a3;font:600 15px Inter,sans-serif;cursor:pointer">Para a equipa</button></div>
 <div style="background:#f4f6f9;border-radius:20px;padding:40px">
 <div role="tabpanel" id="pan0" aria-labelledby="tab0">
 <div class="tabg" style="display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center">
@@ -272,7 +272,7 @@ section:not(#topo):not(.tbar){min-height:calc(100svh - 69px);display:flex;flex-d
 </div>
 
 <script>
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>{const on=x.dataset.tab===n;x.setAttribute('aria-selected',on);x.setAttribute('style',on?'min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #0b2545;background:#0b2545;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer':'min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #d5dde7;background:#fff;color:#3d4550;font:600 15px Inter,sans-serif;cursor:pointer')});document.querySelectorAll('[role=tabpanel]').forEach(p=>p.hidden=p.id!=='pan'+n)}));
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>{const on=x.dataset.tab===n;x.setAttribute('aria-selected',on);x.setAttribute('style',on?'min-height:46px;padding:0 14px;border:0;border-bottom:2px solid #2f6fb5;margin-bottom:-1px;background:none;color:#2f6fb5;font:600 15px Inter,sans-serif;cursor:pointer':'min-height:46px;padding:0 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:#8a94a3;font:600 15px Inter,sans-serif;cursor:pointer')});document.querySelectorAll('[role=tabpanel]').forEach(p=>p.hidden=p.id!=='pan'+n)}));
 </script>
 <div class="lgo" id="lgo" hidden><div class="lgc" role="dialog" aria-modal="true" aria-labelledby="lgt">
 <div class="lgh"><div><h2 id="lgt">Entrar</h2><p class="s" id="lgs">Para donos e equipas das oficinas. Abrimos o painel certo para a sua conta.</p></div><button type="button" class="lgx" id="lgx" aria-label="Fechar">×</button></div>
