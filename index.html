@@ -22,8 +22,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:860px){.prow{grid-template-columns:1fr!important;gap:18px!important;padding:32px 0!important}.pnum{font-size:52px!important}.ph2{font-size:40px!important}}
 @media(max-width:560px){.navcta{display:none!important}}
+section:not(#topo):not(.tbar){min-height:calc(100svh - 69px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}section:not(#topo):not(.tbar)>div{width:100%;box-sizing:border-box}
 </style>
-
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
@@ -80,36 +80,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 </div></div></section>
 
 <!-- BARRA DE CONFIANÇA -->
-<section style="border-bottom:1px solid #e6e9ee">
+<section class="tbar" style="border-bottom:1px solid #e6e9ee">
 <div style="max-width:1200px;margin:0 auto;padding:26px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 28px;font-size:15px;color:#3d4550">
 <div style="display:flex;gap:12px;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z"></path></svg><span><b style="color:#191c1f">Dados na União Europeia</b><br>Cada oficina vê só os seus dados</span></div>
 <div style="display:flex;gap:12px;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path></svg><span><b style="color:#191c1f">Feito para telemóvel</b><br>Onde os clientes procuram</span></div>
 <div style="display:flex;gap:12px;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span><b style="color:#191c1f">4 línguas</b><br>Português, inglês, francês, alemão</span></div>
 <div style="display:flex;gap:12px;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"></path></svg><span><b style="color:#191c1f">Acessos por papel</b><br>Dono, receção e mecânico</span></div>
 </div></section>
+<section id="oficina-digital" style="background:#ffffff;color:#191c1f">
+<div class="herog" style="max-width:1200px;margin:0 auto;padding:120px 24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:96px;align-items:start">
+<div><p style="margin: 0; font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2f6fb5;margin-bottom:20px">A Oficina Digital</p>
+<h2 style="font-family: 'Manrope',system-ui,sans-serif; margin: 0; letter-spacing: -.02em; font-size:52px;line-height:1.05;font-weight:800;color:#0b1d36;margin-bottom:24px">Um site que atende, mostra o preço e marca por si.</h2>
+<p style="margin: 0; font-size:18px;line-height:1.6;color:#5b6470;max-width:26em">Três coisas que a plataforma faz por si enquanto a equipa trabalha nos carros.</p></div>
+<div style="border-bottom:1px solid #e3e8ef"><div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid #e3e8ef">
+<span style="font:700 14px/1.9 'Inter',sans-serif;color:#2f6fb5">01</span>
+<div><h3 style="font-family: 'Manrope',system-ui,sans-serif; margin: 0; letter-spacing: -.02em; font-size:24px;font-weight:700;color:#0b1d36;margin-bottom:8px">Marcações a qualquer hora</h3><p style="margin: 0; font-size:16px;line-height:1.6;color:#5b6470;margin-bottom:14px">O cliente escolhe o serviço e a hora no site da oficina, sem telefonar. A marcação chega ao painel com o carro e o contacto.</p>
+<p style="margin: 0; display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#1d4e89"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Aberto 24 horas, também ao fim de semana.</p></div></div><div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid #e3e8ef">
+<span style="font:700 14px/1.9 'Inter',sans-serif;color:#2f6fb5">02</span>
+<div><h3 style="font-family: 'Manrope',system-ui,sans-serif; margin: 0; letter-spacing: -.02em; font-size:24px;font-weight:700;color:#0b1d36;margin-bottom:8px">Preço antes de marcar</h3><p style="margin: 0; font-size:16px;line-height:1.6;color:#5b6470;margin-bottom:14px">O simulador calcula a revisão e os pneus pela matrícula, com IVA e com os preços que a oficina define.</p>
+<p style="margin: 0; display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#1d4e89"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>O cliente decide sem pedir orçamento.</p></div></div><div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid #e3e8ef">
+<span style="font:700 14px/1.9 'Inter',sans-serif;color:#2f6fb5">03</span>
+<div><h3 style="font-family: 'Manrope',system-ui,sans-serif; margin: 0; letter-spacing: -.02em; font-size:24px;font-weight:700;color:#0b1d36;margin-bottom:8px">Uma agenda para toda a equipa</h3><p style="margin: 0; font-size:16px;line-height:1.6;color:#5b6470;margin-bottom:14px">A receção e os mecânicos veem o mesmo dia, hora a hora. Para remarcar, basta arrastar.</p>
+<p style="margin: 0; display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#1d4e89"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Cada mecânico sabe que carro vem a seguir.</p></div></div></div>
+</div></section>
 
 <!-- PROBLEMA → SOLUÇÃO -->
-<section style="background:#0b1d36;color:#fff">
-<div style="max-width:1200px;margin:0 auto;padding:112px 24px">
-<p style="margin:0 0 24px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8ec1f0">[ 01 — O problema ]</p>
-<h2 class="ph2" style="font-size:68px;line-height:1;font-weight:800;letter-spacing:-.03em;margin-bottom:56px;max-width:14em">Quando ninguém atende,<br><span style="color:#7fb3ec">o cliente liga para a oficina seguinte.</span></h2>
-<div class="prow" style="display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;padding:40px 0;border-top:1px solid #23406a">
-<b class="pnum" aria-hidden="true" style="font-family:'Manrope',sans-serif;font-size:76px;line-height:.9;font-weight:800;color:transparent;-webkit-text-stroke:1.5px #5f93d0;letter-spacing:-.03em">01</b>
-<div><p style="display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb4a8;background:rgba(255,120,100,.12);border:1px solid rgba(255,140,120,.35);padding:4px 10px;border-radius:999px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Hoje</p>
-<h3 style="font-size:30px;line-height:1.1;font-weight:800;margin-bottom:12px;color:#fff">O telefone toca a meio do trabalho</h3><p style="margin:0;color:#b8cbe2;font-size:17px;line-height:1.55;max-width:30em">Está debaixo de um carro e não pode atender. Quem liga nem sempre deixa mensagem.</p></div>
-<div style="background:#14305a;border:1px solid #2f5687;border-radius:16px;padding:24px 26px"><p style="display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7ee2ae"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Com a Oficina Digital</p><p style="margin:0;color:#fff;font-size:18px;font-weight:600;line-height:1.45">O cliente marca sozinho no site, a qualquer hora, e a marcação aparece na sua agenda.</p></div>
-</div><div class="prow" style="display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;padding:40px 0;border-top:1px solid #23406a">
-<b class="pnum" aria-hidden="true" style="font-family:'Manrope',sans-serif;font-size:76px;line-height:.9;font-weight:800;color:transparent;-webkit-text-stroke:1.5px #5f93d0;letter-spacing:-.03em">02</b>
-<div><p style="display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb4a8;background:rgba(255,120,100,.12);border:1px solid rgba(255,140,120,.35);padding:4px 10px;border-radius:999px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Hoje</p>
-<h3 style="font-size:30px;line-height:1.1;font-weight:800;margin-bottom:12px;color:#fff">O cliente quer saber o preço antes</h3><p style="margin:0;color:#b8cbe2;font-size:17px;line-height:1.55;max-width:30em">Sem um valor à vista, adia a revisão ou escolhe a oficina que mostra o preço.</p></div>
-<div style="background:#14305a;border:1px solid #2f5687;border-radius:16px;padding:24px 26px"><p style="display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7ee2ae"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Com a Oficina Digital</p><p style="margin:0;color:#fff;font-size:18px;font-weight:600;line-height:1.45">O simulador mostra o orçamento com IVA, calculado com os seus preços, antes de marcar.</p></div>
-</div><div class="prow" style="display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;padding:40px 0;border-top:1px solid #23406a;border-bottom:1px solid #23406a">
-<b class="pnum" aria-hidden="true" style="font-family:'Manrope',sans-serif;font-size:76px;line-height:.9;font-weight:800;color:transparent;-webkit-text-stroke:1.5px #5f93d0;letter-spacing:-.03em">03</b>
-<div><p style="display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb4a8;background:rgba(255,120,100,.12);border:1px solid rgba(255,140,120,.35);padding:4px 10px;border-radius:999px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Hoje</p>
-<h3 style="font-size:30px;line-height:1.1;font-weight:800;margin-bottom:12px;color:#fff">A agenda vive num caderno</h3><p style="margin:0;color:#b8cbe2;font-size:17px;line-height:1.55;max-width:30em">Chamadas, papéis e mensagens no telemóvel. Amanhã de manhã, ninguém sabe ao certo que carros chegam.</p></div>
-<div style="background:#14305a;border:1px solid #2f5687;border-radius:16px;padding:24px 26px"><p style="display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7ee2ae"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Com a Oficina Digital</p><p style="margin:0;color:#fff;font-size:18px;font-weight:600;line-height:1.45">Uma agenda única para a receção e os mecânicos, com cada carro, serviço e hora.</p></div>
-</div>
-</div></section>
+
 
 <!-- PRODUTO EM SEPARADORES -->
 <section id="produto">
@@ -278,7 +274,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 <script>
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>{const on=x.dataset.tab===n;x.setAttribute('aria-selected',on);x.setAttribute('style',on?'min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #0b2545;background:#0b2545;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer':'min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #d5dde7;background:#fff;color:#3d4550;font:600 15px Inter,sans-serif;cursor:pointer')});document.querySelectorAll('[role=tabpanel]').forEach(p=>p.hidden=p.id!=='pan'+n)}));
 </script>
-
 <div class="lgo" id="lgo" hidden><div class="lgc" role="dialog" aria-modal="true" aria-labelledby="lgt">
 <div class="lgh"><div><h2 id="lgt">Entrar</h2><p class="s" id="lgs">Para donos e equipas das oficinas. Abrimos o painel certo para a sua conta.</p></div><button type="button" class="lgx" id="lgx" aria-label="Fechar">×</button></div>
 <form id="lgf" novalidate>
