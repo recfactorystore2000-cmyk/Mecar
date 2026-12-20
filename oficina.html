@@ -1175,7 +1175,7 @@ $('#af').addEventListener('submit',async e=>{e.preventDefault();const er=$('#aer
   U[em]={name:n,phone:ph,email:em,h,cars:[],created:new Date().toISOString()};LS.set('dp_users',U)}
  else if(!U[em]||U[em].h!==h){er.textContent='Email ou palavra-passe incorretos.';return}
  LS.set('dp_session',em);login(em);closeAuth();$('#af').reset();afterLogin()});
-function afterLogin(){if(SB?IS_ADMIN:isAdminEmail(ME?.email)){location.hash='oficina'}else if(['#oficina','#conta'].includes(location.hash)&&!isAdminEmail(ME?.email)){location.hash=''}}
+function afterLogin(){const adm=SB?IS_ADMIN:isAdminEmail(ME?.email);const t=adm?'#oficina':(ME?'#conta':'');if(location.hash!==t){location.hash=t}else route()}
 function login(em){const u=users()[em];if(!u){LS.del('dp_session');ME=null;paintAcc();return}ME=u;paintAcc();
  if(!$('#bn').value)$('#bn').value=u.name;if(!$('#bp').value)$('#bp').value=u.phone||'';if(!$('#be').value)$('#be').value=u.email;
  if(!S.car&&u.cars?.[0])setCar(u.cars[0]);summary()}
