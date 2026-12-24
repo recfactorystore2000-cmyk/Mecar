@@ -147,6 +147,25 @@ section a[style*="min-height:52px"],section a[style*="min-height:48px"]{width:10
 :root.dk #oficina-digital a[href="#produto"]{background:#0c182a;border-color:rgba(255,255,255,.14);color:#eef3f9!important}
 #precos a[href="#contacto"],#contacto form button{min-height:52px!important}#oficina-digital ol{padding:0!important;border:0!important}#oficina-digital .odr{padding:22px 0!important}#contacto form{padding:0!important;border:0!important;background:transparent!important}:root.dk #contacto form{background:transparent!important}#precos [style*="border-radius:28px;padding:36px"]{padding:28px 24px!important}#como a[href="#contacto"],#contacto a[href^="https://wa.me"]{width:100%;justify-content:center}
 }
+
+/* telemovel-centrado */
+@media(max-width:860px){
+.shd{flex-direction:column;align-items:center!important;text-align:center}.shd>p{margin:0 auto!important}.shd h2{margin-left:auto;margin-right:auto}
+section .eb{margin-left:auto;margin-right:auto}
+section:not(#topo) .eb{display:flex;width:fit-content}
+#oficina-digital .herog>div:first-child,#como>div>div:first-child,#perguntas .faqg>div:first-child,#contacto .herog>div:first-child{text-align:center}
+#oficina-digital .herog>div:first-child>p,#como>div>div:first-child>p,#perguntas .faqg>div:first-child>p,#contacto .herog>div:first-child>p{margin-left:auto!important;margin-right:auto!important}
+#oficina-digital h2{text-align:center}
+#oficina-digital .odr{grid-template-columns:1fr!important;justify-items:center;text-align:center}#oficina-digital .odr p{margin-left:auto!important;margin-right:auto!important}
+#produto .tabg>div{text-align:center}#produto .tabg ul,#contacto ul{width:fit-content;margin-left:auto!important;margin-right:auto!important;text-align:left}
+.bento>div{align-items:center;text-align:center}.bento .mock{width:100%;text-align:left}
+#precos [style*="border-radius:28px"]>div:first-child,#precos [style*="border-radius:28px"]>p{text-align:center}#precos [style*="border-radius:28px"]>div:first-child>div{justify-content:center!important}
+#precos ul{width:fit-content;margin-left:auto!important;margin-right:auto!important;padding-left:0;border-top:0!important}
+#perguntas [style*="border-radius:20px;padding:22px;display:flex"]{display:flex!important;flex-direction:column;align-items:center!important;text-align:center}
+#contacto a[href^="https://wa.me"]{justify-content:center}
+footer>div:first-child{text-align:center;justify-items:center}footer>div:first-child>div{grid-column:auto!important;max-width:none!important}footer>div:first-child span[style*="display:flex"]{justify-content:center}
+footer>div:last-child{justify-content:center!important;text-align:center}.tbar>div{justify-items:center;text-align:center}.tbar>div>div{flex-direction:column;gap:8px!important}#como .stp{text-align:left}#como>div>div:first-child>ol{text-align:left}
+}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
