@@ -169,11 +169,11 @@ footer>div:last-child{justify-content:center!important;text-align:center}.tbar>d
 
 .pdots{display:none}
 @media(max-width:860px){
-#precos .pgrid{position:relative;display:flex!important;gap:8px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px!important;padding:8px 15vw 24px!important;scroll-padding:0;align-items:stretch!important}
+#precos .pgrid{position:relative;display:flex!important;gap:8px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px!important;padding:16px 15vw 64px!important;margin-bottom:-36px!important;scroll-padding:0;align-items:stretch!important}
 #precos .pgrid::-webkit-scrollbar{display:none}
 #precos .pgrid>div{flex:0 0 70vw;min-width:0;max-width:70vw;box-sizing:border-box;scroll-snap-align:center;scroll-snap-stop:always;transition:transform .35s cubic-bezier(.23,1,.32,1),opacity .35s ease;transform-origin:center}
 #precos .pgrid.js>div{transform:scale(.86);opacity:.5}#precos .pgrid.js>div.pv{transform-origin:right center}#precos .pgrid.js>div.nx{transform-origin:left center}#precos .pgrid.js>div.on{transform:scale(1);opacity:1}
-#precos .pgrid>div:hover{box-shadow:none}
+#precos .pgrid>div:hover{box-shadow:none}#precos .pgrid>div[style*="box-shadow"]{box-shadow:0 22px 36px -26px rgba(11,37,69,.55)!important}
 .pdots{display:flex;justify-content:center;gap:8px;margin-top:4px}.pdots span{width:8px;height:8px;border-radius:999px;background:#cfd8e3;transition:width .3s cubic-bezier(.23,1,.32,1),background-color .3s ease}.pdots span.on{width:24px;background:#2f6fb5}
 :root.dk .pdots span{background:rgba(255,255,255,.18)}:root.dk .pdots span.on{background:#8ec1f0}
 }
