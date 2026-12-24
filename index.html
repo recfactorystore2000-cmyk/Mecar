@@ -25,7 +25,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 section:not(#topo):not(.tbar){min-height:calc(100svh - 69px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}section:not(#topo):not(.tbar)>div{width:100%;box-sizing:border-box}
 @media(max-width:860px){.odr{grid-template-columns:1fr!important;padding:22px 18px!important;gap:14px!important}#oficina-digital ol{padding:6px!important}.odr>div>p:last-child{border-radius:10px!important}}.odr{transition:background-color .2s ease,box-shadow .2s ease}.odr:hover{background:#f7f9fc;box-shadow:0 12px 28px -18px rgba(11,29,54,.35)}
 .hnot{animation:hfloat 6s ease-in-out infinite}@keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@media(prefers-reduced-motion:reduce){.hnot{animation:none}}@media(max-width:860px){.hvis{padding:8px 0 40px 0!important;margin-right:0!important}.hnot{left:4%!important;right:4%!important;top:auto!important;bottom:8px;padding:10px 12px!important;gap:10px!important}.hnot b{font-size:14px!important}.hnot>span:nth-child(2)>span{font-size:12px!important}.hnot>span:first-child{width:32px!important;height:32px!important}}
-.fcard{transition:transform .2s ease,border-color .2s ease}.fcard:hover{transform:translateY(-3px);border-color:#4f86c6!important}.crow:hover{background:#fafcfe}details{transition:border-color .2s ease}details[open]{border-color:#9cc0e6!important;box-shadow:0 10px 24px -18px rgba(11,29,54,.35)}#precos>div>div:last-child>div{transition:transform .2s ease,box-shadow .2s ease}#precos>div>div:last-child>div:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(11,29,54,.4)}@media(prefers-reduced-motion:reduce){.fcard:hover,#precos>div>div:last-child>div:hover{transform:none}}
+.fcard{transition:transform .2s ease,border-color .2s ease}.fcard:hover{transform:translateY(-3px);border-color:#4f86c6!important}.crow:hover{background:#fafcfe}details{transition:border-color .2s ease}details[open]{border-color:#9cc0e6!important;box-shadow:0 10px 24px -18px rgba(11,29,54,.35)}#precos .pgrid>div{transition:transform .2s ease,box-shadow .2s ease}@media(min-width:861px){#precos .pgrid>div:hover{transform:translateY(-4px)}}#precos .xx{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(11,29,54,.4)}@media(prefers-reduced-motion:reduce){.fcard:hover,#precos>div>div:last-child>div:hover{transform:none}}
 
 .eb{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:7px 12px 7px 10px;border-radius:999px;background:#fff;border:1px solid #e1e7ef;font:700 12px/1 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#1d4e89}
 .eb::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:#2f6fb5}
@@ -166,6 +166,18 @@ section:not(#topo) .eb{display:flex;width:fit-content}
 footer>div:first-child{text-align:center;justify-items:center}footer>div:first-child>div{grid-column:auto!important;max-width:none!important}footer>div:first-child span[style*="display:flex"]{justify-content:center}
 footer>div:last-child{justify-content:center!important;text-align:center}.tbar>div{justify-items:center;text-align:center}.tbar>div>div{flex-direction:column;gap:8px!important}#como .stp{text-align:left}#como>div>div:first-child>ol{text-align:left}
 }
+
+.pdots{display:none}
+@media(max-width:860px){
+#precos .pgrid{position:relative;display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px!important;padding:8px 11vw 24px!important;scroll-padding:0;align-items:stretch!important}
+#precos .pgrid::-webkit-scrollbar{display:none}
+#precos .pgrid>div{flex:0 0 78vw;min-width:0;max-width:78vw;box-sizing:border-box;scroll-snap-align:center;scroll-snap-stop:always;transition:transform .35s cubic-bezier(.23,1,.32,1),opacity .35s ease;transform-origin:center}
+#precos .pgrid.js>div{transform:scale(.93);opacity:.55}#precos .pgrid.js>div.on{transform:scale(1);opacity:1}
+#precos .pgrid>div:hover{box-shadow:none}
+.pdots{display:flex;justify-content:center;gap:8px;margin-top:4px}.pdots span{width:8px;height:8px;border-radius:999px;background:#cfd8e3;transition:width .3s cubic-bezier(.23,1,.32,1),background-color .3s ease}.pdots span.on{width:24px;background:#2f6fb5}
+:root.dk .pdots span{background:rgba(255,255,255,.18)}:root.dk .pdots span.on{background:#8ec1f0}
+}
+@media(max-width:860px) and (prefers-reduced-motion:reduce){#precos .pgrid>div{transition:none;transform:none!important;opacity:1}}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -325,7 +337,7 @@ footer>div:last-child{justify-content:center!important;text-align:center}.tbar>d
 <section id="precos" style="background:#f4f6f9">
 <div style="max-width:1200px;margin:0 auto;padding:96px 24px">
 <div class="shd"><div><p class="eb">Preços</p><h2 class="h2x" style="max-width:12em">Escolha o plano pelo tamanho da oficina.</h2></div><p style="color:#5b6470">Paga a instalação uma vez e depois uma mensalidade. Valores sem IVA.</p></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;align-items:stretch">
+<div class="pgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;align-items:stretch">
 <div style="background:#fff;border:1px solid #e6ebf2;border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:18px">
 <div><h3 style="font-size:20px;margin-bottom:6px">Essencial</h3><p style="margin:0;color:#5b6470;font-size:15px">Para começar a receber marcações online.</p></div>
 <p style="margin:0"><b style="font-family:'Manrope',sans-serif;font-size:56px;font-weight:800;letter-spacing:-.035em">39 €</b><span style="color:#5b6470"> /mês</span><br><span style="color:#5b6470;font-size:14px">+ 490 € de instalação</span></p>
@@ -354,7 +366,7 @@ footer>div:last-child{justify-content:center!important;text-align:center}.tbar>d
 <li style="display:flex;gap:10px"><svg style="flex:none;margin-top:4px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f7a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Várias oficinas</li>
 <li style="display:flex;gap:10px"><svg style="flex:none;margin-top:4px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f7a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Integrações com faturação e peças</li>
 <li style="display:flex;gap:10px"><svg style="flex:none;margin-top:4px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f7a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Funcionalidades novas</li></ul></div>
-</div></div></section>
+</div><div class="pdots" aria-hidden="true"><span class="on"></span><span></span><span></span></div></div></section>
 
 <!-- FAQ -->
 <section id="perguntas" style="background:#fff">
@@ -424,6 +436,15 @@ function paint(){r.classList.toggle('dk',dark());document.querySelectorAll('[dat
 document.querySelectorAll('[data-theme-toggle]').forEach(function(b){b.addEventListener('click',function(){saved=dark()?'light':'dark';try{localStorage.setItem('dp_theme',saved)}catch(e){}paint()})});
 mq.addEventListener&&mq.addEventListener('change',function(){if(!saved)paint()});
 paint();lang();
+})();
+</script>
+<script>
+(function(){var g=document.querySelector('#precos .pgrid');if(!g)return;var cs=[].slice.call(g.children),ds=[].slice.call(document.querySelectorAll('.pdots span'));
+var mq=matchMedia('(max-width:860px)');
+function upd(){if(!mq.matches){g.classList.remove('js');cs.forEach(function(e){e.classList.remove('on')});return}g.classList.add('js');var c=g.scrollLeft+g.clientWidth/2,b=0,bd=1e9;cs.forEach(function(e,i){var d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;b=i}});cs.forEach(function(e,i){e.classList.toggle('on',i===b)});ds.forEach(function(d,i){d.classList.toggle('on',i===b)})}
+var t=0;g.addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(function(){t=0;upd()})},{passive:true});
+function start(){if(mq.matches&&cs[1]){g.scrollLeft=cs[1].offsetLeft-(g.clientWidth-cs[1].offsetWidth)/2}upd()}
+start();addEventListener('resize',upd);mq.addEventListener&&mq.addEventListener('change',start);
 })();
 </script>
 <div class="lgo" id="lgo" hidden><div class="lgc" role="dialog" aria-modal="true" aria-labelledby="lgt">
