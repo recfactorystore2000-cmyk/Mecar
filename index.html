@@ -136,6 +136,17 @@ footer a{display:inline-block;padding:10px 0}#topo ul{grid-template-columns:1fr!
 .cmp tbody td.od{background:rgba(47,111,181,.06)}.cmp tbody td.od::before{color:#1d4e89;font-weight:700}
 :root.dk .cmp tbody tr{background:#0c182a;border-color:rgba(255,255,255,.09)}:root.dk .cmp tbody td{border-top-color:rgba(255,255,255,.07)!important}:root.dk .cmp tbody td::before{color:#9fb0c6}:root.dk .cmp tbody td.od::before{color:#8ec1f0}
 }
+
+@media(max-width:860px){
+section>div,#topo .herog,.tbar>div,#contacto>div,footer>div{padding-left:20px!important;padding-right:20px!important}
+header nav{padding-left:20px!important;padding-right:20px!important}
+#produto [role=tablist]{margin-left:-20px!important;margin-right:-20px!important;padding:0 20px!important}
+section div:has(>a[style*="min-height:52px"]),section div:has(>a[style*="min-height:48px"]){flex-direction:column!important;align-items:stretch!important;width:100%}
+section a[style*="min-height:52px"],section a[style*="min-height:48px"]{width:100%!important;box-sizing:border-box;justify-content:center!important;min-height:52px!important;padding:0 20px!important}
+#oficina-digital a[href="#produto"]{background:#fff;border:1px solid #cfd8e3;border-radius:8px;color:#0b1d36!important}
+:root.dk #oficina-digital a[href="#produto"]{background:#0c182a;border-color:rgba(255,255,255,.14);color:#eef3f9!important}
+#precos a[href="#contacto"],#contacto form button{min-height:52px!important}#oficina-digital ol{padding:0!important;border:0!important}#oficina-digital .odr{padding:22px 0!important}#contacto form{padding:0!important;border:0!important;background:transparent!important}:root.dk #contacto form{background:transparent!important}#precos [style*="border-radius:28px;padding:36px"]{padding:28px 24px!important}#como a[href="#contacto"],#contacto a[href^="https://wa.me"]{width:100%;justify-content:center}
+}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
