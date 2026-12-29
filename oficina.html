@@ -2383,6 +2383,14 @@ html.dmo-lock{overflow:hidden}
  #dmo-chip{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:0 14px;font-size:13px}#dmo-pan{right:10px;left:10px;width:auto;bottom:calc(66px + env(safe-area-inset-bottom))}}
 @media (max-width:720px){body.wiz #dmo-chip{bottom:calc(92px + env(safe-area-inset-bottom))}body.wiz #dmo-hint{bottom:calc(146px + env(safe-area-inset-bottom))}body.wiz #dmo-pan{bottom:calc(146px + env(safe-area-inset-bottom))}#dmo-hint{padding:12px 14px}#dmo-hint p{font-size:13px}}
 /* DEMO-ONB CSS END */
+/* CAR-FEE CSS */
+.carfee{margin:-4px 0 10px;font-size:14px}
+.cpay h2{margin:4px 0 6px}.cpsum{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--soft);margin:14px 0}.cpsum b{font-size:20px}
+.cpm{border:0;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.cpm legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.cpo{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px}html body .cpo input[type=radio]{width:20px!important;height:20px!important;min-height:0!important;padding:0!important;margin:2px 0 0!important;flex:none;border:0;box-shadow:none;accent-color:var(--acc)}.cpo span{display:flex;flex-direction:column;gap:2px}.cpo small{color:var(--mut);font-size:13px}
+.cpo:has(input:checked){border-color:var(--acc);background:var(--soft)}
+#cptelw input{font-size:16px}#cptelw{margin-bottom:12px}#cperr:empty{display:none}.cpdemo{text-align:center;font-size:13px;margin:10px 0 0}
+@media (max-width:480px){.cpm{grid-template-columns:1fr}}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -2418,7 +2426,7 @@ function sbShim(sb){const subs=[];let tm=null;const refresh=()=>{clearTimeout(tm
    onSnapshot(cb,err){const f=async()=>{const {data,error}=await sb.from('kv').select('path,data').eq('oficina_id',TENANT).eq('path',p).maybeSingle();if(error)return err&&err(error);cb(data?snap(data):{exists:false,data:()=>undefined,metadata:{fromCache:false}})};subs.push(f);f()}}),
   collection:c=>({onSnapshot(cb,err){const f=async()=>{const {data,error}=await sb.from('kv').select('path,data').eq('oficina_id',TENANT).eq('coll',c);if(error)return err&&err(error);cb({docs:(data||[]).map(snap)})};subs.push(f);f()}})}}
 async function sbRole(){if(!SB)return;try{const {data}=await SB.rpc('meu_papel',{o:TENANT});SBROLE=data||null}catch{SBROLE=null}IS_ADMIN=['super','admin','rec','mec'].includes(SBROLE)}
-function sbUser(u){if(!SB)return;if(!u||u.is_anonymous){ME=null;SBROLE=null;IS_ADMIN=false;paintAcc();return}const m=u.user_metadata||{};ME={email:u.email,name:m.name||u.email.split('@')[0],phone:m.phone||'',cars:m.cars||[],photo:m.photo||''};paintAcc()}
+function sbUser(u){if(!SB)return;if(!u||u.is_anonymous){ME=null;SBROLE=null;IS_ADMIN=false;paintAcc();return}const m=u.user_metadata||{};ME={email:u.email,name:m.name||u.email.split('@')[0],phone:m.phone||'',cars:m.cars||[],photo:m.photo||'',carCredits:+m.carCredits||0,carPays:m.carPays||[]};paintAcc()}
 /* ---------- tema ---------- */
 {const r=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
  const isDark=()=>r.dataset.mode?r.dataset.mode==='dark':r.dataset.theme?r.dataset.theme==='dark':mq.matches;
@@ -2665,7 +2673,7 @@ function login(em){const u=users()[em];if(!u){LS.del('dp_session');ME=null;paint
  if(!S.car&&u.cars?.[0])setCar(u.cars[0]);summary()}
 const LANDING=()=>location.pathname.replace(/[^/]*$/,'');
 async function logout(){const wasStaff=SB?IS_ADMIN:!!(ME&&isAdminEmail(ME.email));if(SB){await SB.auth.signOut();ME=null;SBROLE=null;IS_ADMIN=false;if(wasStaff){location.href=LANDING();return}paintAcc();if(['#oficina','#conta'].includes(location.hash))location.hash='';await SB.auth.signInAnonymously();return}if(wasStaff){LS.del('dp_session');location.href=LANDING();return}if(location.hash==='#oficina')location.hash='';LS.del('dp_session');ME=null;['#bn','#bp','#be'].forEach(s=>$(s).value='');paintAcc();$$('.amenu').forEach(m=>m.remove());if(location.hash==='#conta')location.hash=''}
-function saveMe(){if(SB){SB.auth.updateUser({data:{name:ME.name,phone:ME.phone,cars:ME.cars,photo:ME.photo||''}});return}const U=users();U[ME.email]=ME;LS.set('dp_users',U)}
+function saveMe(){if(SB){SB.auth.updateUser({data:{name:ME.name,phone:ME.phone,cars:ME.cars,photo:ME.photo||'',carCredits:+ME.carCredits||0,carPays:ME.carPays||[]}});return}const U=users();U[ME.email]=ME;LS.set('dp_users',U)}
 function paintAcc(){$$('.acb').forEach(b=>{b.classList.toggle('on',!!ME);b.innerHTML=ME?(ME.photo&&/^data:image\//.test(ME.photo)?`<img src="${esc(ME.photo)}" alt="">`:esc(ME.name.trim()[0].toUpperCase())):(b.dataset.ic||b.innerHTML);b.classList.toggle('ph',!!(ME&&ME.photo));b.setAttribute('aria-label',ME?'A minha conta: '+ME.name:'Entrar na conta')})}
 $$('.acb').forEach(b=>b.dataset.ic=b.innerHTML);
 document.addEventListener('click',e=>{const b=e.target.closest('.acb');
@@ -2694,7 +2702,7 @@ function renderConta(){if(!ME)return;const mine=store.get().filter(b=>b.account=
    ${mine.length?`<div class="blist">${mine.map(b=>{const x=dd(b.date);return `<div class="brow2"><div class="bdate"><b>${x.d}</b><small>${x.m}</small></div><div class="binfo"><b>${esc(b.serviceLabel)}</b><span class="note">${esc(b.car)} · ${esc(b.time)} · ${esc(b.ref)}</span></div><div class="bside"><span class="tag" data-v="${esc(stOf(b))}">${esc(stOf(b))}</span><small class="note">${b.from?'desde ':''}${eur(+b.estimate||0)}</small>${stOf(b)==='Concluída'?(revDone(b.ref)?'<small class="revsent">Avaliação enviada</small>':`<button type="button" class="lnk" data-revref="${esc(b.ref)}">Avaliar serviço</button>`):''}</div></div>`}).join('')}</div>`
    :`<div class="aempty"><p><b>Ainda não fez marcações com esta conta.</b></p><p class="note">Simule o orçamento e marque em menos de 1 minuto.</p><button class="btn" data-go="">Fazer a primeira marcação</button></div>`}
   </section>
-  <section class="card"><div class="chead"><h3>Os meus carros</h3>${cars.length&&!ADDCAR?'<button type="button" class="btn g sm" id="caradd">+ Adicionar carro</button>':''}</div>
+  <section class="card"><div class="chead"><h3>Os meus carros</h3>${cars.length&&!ADDCAR?`<button type="button" class="btn g sm" id="caradd">+ Adicionar carro${carFree()?'':' · '+eur(CARFEE().price)}</button>`:''}</div>${cars.length?carNote(cars):''}
    ${cars.map((c,i)=>`<div class="carrow">${c.plate?`<span class="pl"><i>P</i>${esc(c.plate)}</span>`:'<span class="pl nop">Sem matrícula</span>'}<div class="binfo"><b>${esc(c.make)} ${esc(c.model)}</b><span class="note">${[c.year,c.fuel,c.km?(+c.km).toLocaleString('pt-PT')+' km':''].filter(Boolean).map(esc).join(' · ')}</span></div><div class="cact"><button type="button" class="btn sm" data-usecar="${i}">Marcar serviço</button><button type="button" class="lnk danger" data-delcar="${i}" aria-label="Remover ${esc(c.make)} ${esc(c.model)}">Remover</button></div></div>`).join('')}
    ${ADDCAR?addCarHTML(cars.length):''}
   </section>
@@ -2704,7 +2712,7 @@ function renderConta(){if(!ME)return;const mine=store.get().filter(b=>b.account=
  $('#pf2').onsubmit=e=>{e.preventDefault();ME.name=$('#pn').value.trim()||ME.name;ME.phone=$('#pp').value.replace(/\s/g,'');saveMe();paintAcc();$('#pok').textContent='Dados guardados.';setTimeout(()=>{const p=$('#pok');if(p)p.textContent=''},2500)};
  bindAddCar();
  $('#contac').onclick=e=>{const rr=e.target.closest('[data-revref]');if(rr){openRev(rr.dataset.revref,true);return}const u=e.target.closest('[data-usecar]'),d=e.target.closest('[data-delcar]');
-  if(e.target.closest('#caradd')){ADDCAR={step:'plate'};renderConta();setTimeout(()=>$('#acp')?.focus(),0);return}
+  if(e.target.closest('#caradd')){const go=()=>{ADDCAR={step:'plate'};renderConta();setTimeout(()=>$('#acp')?.focus(),0)};if(carFree())go();else openCarPay(go);return}
   if(e.target.closest('#acx')){ADDCAR=cars.length?null:{step:'plate'};renderConta();return}
   if(e.target.closest('#acman')){ADDCAR={step:'manual'};renderConta();setTimeout(()=>$('#acmk')?.focus(),0);return}
   if(e.target.closest('#acback')){ADDCAR={step:'plate'};renderConta();return}
@@ -2725,13 +2733,48 @@ function bindAddCar(){const f=$('#acf'),mf=$('#acmf'),sv=$('#acsave');
   f.onsubmit=async e=>{e.preventDefault();const p=$('#acp').value,er=$('#acerr');if(!valid(p)){er.textContent='Matrícula inválida (ex.: AA-00-AA)';return}
    if((ME.cars||[]).some(c=>c.plate===p)){er.textContent='Este carro já está guardado.';return}
    const b=$('#acgo');b.disabled=true;b.textContent='A procurar…';try{ADDCAR={step:'found',car:await lookupPlate(p)};renderConta()}catch{er.textContent='Não encontrámos esta matrícula. Pode indicar o carro à mão.';b.disabled=false;b.textContent='Procurar'}}}
- if(sv)sv.onclick=()=>{const c={...ADDCAR.car},k=+$('#ackm').value;if(k>0)c.km=k;ME.cars=[c,...(ME.cars||[])].slice(0,10);saveMe();ADDCAR=null;toast('Carro guardado');renderConta()};
+ if(sv)sv.onclick=()=>{if(!carFree()){openCarPay(()=>sv.click());return}const c={...ADDCAR.car},k=+$('#ackm').value;if(k>0)c.km=k;ME.cars=[c,...(ME.cars||[])].slice(0,10);saveMe();ADDCAR=null;toast('Carro guardado');renderConta()};
  if(mf){$('#acpl').addEventListener('input',e=>e.target.value=fmt(e.target.value));
   mf.onsubmit=e=>{e.preventDefault();const mk=$('#acmk').value.trim(),pl=$('#acpl').value,er=$('#acerr');if(mk.length<2){er.textContent='Indique a marca e o modelo.';return}if(pl&&!valid(pl)){er.textContent='Matrícula inválida (ex.: AA-00-AA)';return}
+   if(!carFree()){openCarPay(()=>mf.requestSubmit?mf.requestSubmit():mf.dispatchEvent(new Event('submit',{cancelable:true})));return}
    const [make,...rest]=mk.split(' '),c={plate:pl||'',make,model:rest.join(' '),year:+$('#acyr').value,fuel:$('#acfu').value,cc:0,tyre:'205/55 R16',km:0,color:'—'};
    ME.cars=[c,...(ME.cars||[])].slice(0,10);saveMe();ADDCAR=null;toast('Carro guardado');renderConta()}}}
-function rememberCar(c){if(!ME||!c)return;ME.cars=ME.cars||[];if(!ME.cars.some(x=>x.plate===c.plate)){ME.cars.unshift(c);ME.cars=ME.cars.slice(0,10);saveMe()}}
+function rememberCar(c){if(!ME||!c)return;ME.cars=ME.cars||[];if(!ME.cars.some(x=>x.plate===c.plate)&&carFree()){ME.cars.unshift(c);ME.cars=ME.cars.slice(0,10);saveMe()}}
 
+/* CAR-FEE START — 2 cars free, each extra car is a one-off payment */
+const CARFEE=()=>({free:2,price:.5,...((SET&&SET.shop&&SET.shop.carFee)||{})});
+const carSlots=()=>CARFEE().free+(+(ME&&ME.carCredits)||0);
+const carFree=()=>!!ME&&(ME.cars||[]).length<carSlots();
+function carNote(cars){const F=CARFEE(),n=cars.length,paid=+(ME.carCredits||0),left=carSlots()-n;
+ if(n<F.free&&!paid)return '';
+ return `<p class="note carfee">${left>0?`${left===1?'Tem 1 lugar livre':'Tem '+left+' lugares livres'} para mais carros${paid?' (inclui '+paid+' pago'+(paid===1?'':'s')+')':''}.`:`Guardou os ${F.free} carros sem custo${paid?' e '+paid+' pago'+(paid===1?'':'s'):''}. Cada carro a mais custa ${eur(F.price)}, pagamento único.`}</p>`}
+function openCarPay(then){const F=CARFEE();let m=$('#cpay');if(!m){m=document.createElement('div');m.id='cpay';m.className='ovl';document.body.append(m);m.addEventListener('click',e=>{if(e.target===m||e.target.closest('#cpx,#cpno'))m.hidden=true});m.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true})}
+ const n=(ME.cars||[]).length,tel=(ME.phone||'').replace(/\D/g,'').slice(-9);
+ m.innerHTML=`<div class="obc cpay" role="dialog" aria-modal="true" aria-labelledby="cpt"><div class="obh"><small>Os meus carros</small><button type="button" class="x" id="cpx" aria-label="Fechar">×</button></div>
+  <h2 id="cpt">Adicionar o ${n+1}.º carro</h2>
+  <p class="note obs">Pode guardar ${F.free} carros sem custo. Cada carro a mais custa <b>${eur(F.price)}</b>, pagamento único. O lugar fica seu: se apagar um carro, pode pôr outro no lugar sem pagar de novo.</p>
+  <div class="cpsum"><span>Lugar para mais 1 carro</span><b>${eur(F.price)}</b></div>
+  <form id="cpf" novalidate><fieldset class="cpm"><legend>Como quer pagar?</legend>
+   <label class="cpo"><input type="radio" name="cpm" value="mbway" checked><span><b>MB WAY</b><small>Recebe o pedido no telemóvel</small></span></label>
+   <label class="cpo"><input type="radio" name="cpm" value="card"><span><b>Cartão</b><small>Abre a página segura do banco</small></span></label></fieldset>
+   <div id="cptelw"><label for="cptel">Telemóvel MB WAY</label><input id="cptel" type="tel" inputmode="numeric" maxlength="9" placeholder="912 345 678" value="${esc(tel)}" autocomplete="tel"></div>
+   <p class="err" id="cperr" role="alert"></p>
+   <button class="btn" id="cpgo" style="width:100%;min-height:52px">Pagar ${eur(F.price)}</button>
+   <p class="note cpdemo">${SB?'O pagamento é processado pelo fornecedor de pagamentos. [PLACEHOLDER: fornecedor e função do servidor que confirma o pagamento]':'Demonstração: nenhum valor é cobrado. O pagamento é simulado.'}</p>
+   <p style="text-align:center;margin:4px 0 0"><button type="button" class="lnk" id="cpno">Agora não</button></p></form></div>`;
+ m.hidden=false;const f=$('#cpf'),tw=$('#cptelw');
+ f.onchange=()=>{tw.hidden=f.cpm.value!=='mbway'};
+ $('#cptel').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,9);$('#cperr').textContent=''});
+ f.onsubmit=async e=>{e.preventDefault();const meth=f.cpm.value,ph=$('#cptel').value,er=$('#cperr'),b=$('#cpgo');
+  if(meth==='mbway'&&!/^9[1236]\d{7}$/.test(ph)){er.textContent='Indique um telemóvel português válido (9 dígitos, começa por 91, 92, 93 ou 96).';$('#cptel').focus();return}
+  b.disabled=true;b.textContent=meth==='mbway'?'A aguardar confirmação no telemóvel…':'A abrir a página segura…';
+  try{const ok=window.CARPAY?await window.CARPAY({amount:F.price,method:meth,phone:ph,email:ME.email}):await new Promise(r=>setTimeout(()=>r({ref:'CP-'+Date.now().toString(36).toUpperCase()}),1200));
+   if(!ok)throw new Error('cancelado');
+   ME.carCredits=(+ME.carCredits||0)+1;ME.carPays=[...(ME.carPays||[]),{t:new Date().toISOString(),amount:F.price,method:meth==='mbway'?'MB WAY':'Cartão',ref:ok.ref||''}].slice(-50);saveMe();
+   m.hidden=true;toast('Pagamento confirmado. Já pode adicionar o carro.');then&&then()}
+  catch(err){b.disabled=false;b.textContent='Pagar '+eur(F.price);er.textContent='O pagamento não foi concluído. Tente de novo ou escolha outro método.'}};
+ setTimeout(()=>$('#cpgo')?.focus(),30)}
+/* CAR-FEE END */
 /* ---------- avaliações ---------- */
 let REVS=[],PEND=[],MYREV=[],REVHID=new Set();
 const stars=n=>'<span class="stars" aria-label="'+n+' de 5 estrelas">'+[1,2,3,4,5].map(i=>i<=n?'★':'<span class="off">★</span>').join('')+'</span>';
