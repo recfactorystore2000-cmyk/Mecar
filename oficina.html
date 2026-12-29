@@ -2304,6 +2304,85 @@ html body .pv2-sample,html body .pv3-demo,html body .pv4-demo,html body .pv5-dem
 :root.dk .pv2-sample,:root.dk .pv3-demo,:root.dk .pv4-demo,:root.dk .pv5-demo span{color:#f5c66b!important;background:#3a2a0a!important}
 /* PV-GLUE CSS END */
 
+/* DEMO-ONB CSS START */
+html.dmo-lock{overflow:hidden}
+.dmo-ovl{position:fixed;inset:0;z-index:1200;background:rgba(6,13,24,.55);display:grid;place-items:center;padding:24px;overflow:auto}
+.dmo-ovl[hidden]{display:none}
+.dmo-dlg{position:relative;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 64px -24px rgba(6,13,24,.5);width:min(1040px,100%);padding:32px;max-height:calc(100vh - 48px);overflow:auto;animation:dmoIn .22s cubic-bezier(.23,1,.32,1)}
+@keyframes dmoIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.dmo-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;background:transparent;color:var(--mut);border-radius:8px;display:grid;place-items:center;cursor:pointer}
+.dmo-x:hover{background:var(--soft);color:var(--ink)}
+.dmo-eye{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.dmo-dlg h2{margin:0;font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.01em;max-width:22ch}
+.dmo-sub{margin:10px 0 24px;color:var(--mut);font-size:16px;max-width:62ch;line-height:1.5}
+.dmo-roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.dmo-role{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px 16px;cursor:pointer;font:inherit;min-height:44px;transition:border-color .16s ease,box-shadow .2s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.dmo-role:hover{border-color:var(--acc);box-shadow:0 8px 24px -16px rgba(29,78,137,.6)}
+.dmo-role:active{transform:scale(.98)}
+.dmo-role:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dmo-role.on{border-color:var(--acc);background:var(--soft)}
+.dmo-ri{width:44px;height:44px;border-radius:10px;background:var(--soft);color:var(--blue);display:grid;place-items:center}
+.dmo-role.on .dmo-ri{background:var(--bg)}
+.dmo-rn{display:flex;flex-direction:column;gap:2px}.dmo-rn b{font-size:17px}.dmo-rn small{color:var(--mut);font-size:13px}
+.dmo-role ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink);flex:1}
+.dmo-role li{position:relative;padding-left:16px;line-height:1.35}.dmo-role li::before{content:'';position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.dmo-go{font-size:14px;font-weight:600;color:var(--blue);margin-top:4px}
+.dmo-story{margin-top:20px;display:flex;align-items:center;gap:24px;justify-content:space-between;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:20px}
+.dmo-story>div{flex:1;min-width:0}.dmo-story b{font-size:16px}.dmo-story p{margin:4px 0 12px;color:var(--mut);font-size:14px;line-height:1.5;max-width:70ch}
+.dmo-story .bar{max-width:420px}.dmo-story .btn{flex:none;min-height:48px;padding:0 22px}
+.dmo-foot{margin:16px 0 0;font-size:13px;color:var(--mut)}
+/* chip */
+#dmo-chip{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:1100;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #24395a;background:#0b2545;color:#eef4fc;font:500 14px/1 inherit;font-family:inherit;box-shadow:0 10px 28px -12px rgba(6,13,24,.6);cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+#dmo-chip[hidden]{display:none}
+#dmo-chip:active{transform:scale(.97)}#dmo-chip b{font-weight:700}
+#dmo-chip em{font-style:normal;font-size:12px;font-weight:700;background:#2f6fb5;color:#fff;border-radius:99px;padding:3px 8px}
+.dmo-cd{width:8px;height:8px;border-radius:50%;background:#3fd08a;box-shadow:0 0 0 3px rgba(63,208,138,.25)}
+#dmo-chip.dmo-pulse{animation:dmoPulse 1.2s ease-out 2}
+@keyframes dmoPulse{0%{box-shadow:0 0 0 0 rgba(47,111,181,.7)}100%{box-shadow:0 0 0 14px rgba(47,111,181,0)}}
+@media (prefers-reduced-motion:reduce){#dmo-chip.dmo-pulse,.dmo-dlg{animation:none}}
+/* panel */
+#dmo-pan{position:fixed;right:20px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:1101;width:min(360px,calc(100vw - 40px));max-height:calc(100vh - 110px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 56px -20px rgba(6,13,24,.5);padding:16px 18px 14px}
+#dmo-pan[hidden]{display:none}
+.dmo-ph{display:flex;align-items:center;justify-content:space-between;margin:-4px -6px 4px 0}.dmo-ph b{font-size:16px}.dmo-ph .dmo-x{position:static}
+.dmo-pl{margin:12px 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.dmo-sw{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dmo-sw button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.dmo-sw button:hover{border-color:var(--acc)}.dmo-sw button[aria-current=true]{border-color:var(--acc);background:var(--soft);font-weight:600}
+.dmo-sw button svg{color:var(--blue);flex:none}
+.dmo-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.dmo-steps button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 8px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.dmo-steps button:hover{background:var(--soft)}
+.dmo-ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mut)}
+.dmo-steps li.ok .dmo-ck{background:var(--ok);border-color:var(--ok);color:#fff}.dmo-steps li.ok span:last-child{color:var(--mut)}
+.dmo-steps li.nx .dmo-ck{border-color:var(--acc);color:var(--blue)}.dmo-steps li.nx button{background:var(--soft);font-weight:600}
+.dmo-pa{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.dmo-pa .lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+/* hint */
+#dmo-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));z-index:1099;width:min(520px,calc(100vw - 40px));background:var(--bg);color:var(--ink);border:1px solid var(--acc);border-radius:12px;box-shadow:0 18px 44px -18px rgba(6,13,24,.55);padding:14px 16px;display:grid;gap:4px}
+#dmo-hint[hidden]{display:none}#dmo-hint b{font-size:15px}#dmo-hint p{margin:0;color:var(--mut);font-size:14px;line-height:1.45}
+.dmo-hn{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+#dmo-hint .lnk{justify-self:end;min-height:36px}#dmo-hint .btn{justify-self:start;margin-top:6px;min-height:44px}
+/* tour */
+#dmo-spot{position:fixed;z-index:1150;border-radius:12px;box-shadow:0 0 0 9999px rgba(6,13,24,.5),0 0 0 2px #8ec1f0;pointer-events:none;transition:top .22s cubic-bezier(.23,1,.32,1),left .22s cubic-bezier(.23,1,.32,1),width .22s cubic-bezier(.23,1,.32,1),height .22s cubic-bezier(.23,1,.32,1)}
+#dmo-pop{position:fixed;z-index:1151;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 56px -20px rgba(6,13,24,.55);padding:18px 18px 14px}
+#dmo-pop h3{margin:2px 0 6px;font-size:18px;line-height:1.25}#dmo-pop p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+#dmo-pop .dmo-pc{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin:0}
+.dmo-pb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.dmo-pb>span{display:flex;align-items:center;gap:12px}
+.dmo-pb .btn{min-height:44px;padding:0 18px}.dmo-pb .lnk{min-height:44px}
+#dmo-pop.sheet{left:0!important;right:0;bottom:0;top:auto!important;width:auto!important;border-radius:16px 16px 0 0;padding:20px 20px calc(16px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){#dmo-spot{transition:none}}
+/* entry in the login form */
+.dmo-entry{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 8px;padding:12px 14px;min-height:56px;border:1px solid var(--acc);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.dmo-entry svg{color:var(--blue);flex:none}.dmo-entry span{display:flex;flex-direction:column;gap:2px}.dmo-entry b{font-size:15px}.dmo-entry small{font-size:13px;color:var(--mut)}
+.dmo-entry:hover{background:var(--bg)}
+:root.dk #dmo-chip{background:#13315c;border-color:#2b4f80}
+@media (max-width:1100px){.dmo-roles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.dmo-ovl{padding:0;place-items:end stretch}.dmo-dlg{border-radius:16px 16px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;width:100%}
+ .dmo-roles{grid-template-columns:1fr;gap:8px}.dmo-role{flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px}.dmo-role ul{display:none}.dmo-rn{flex:1}.dmo-go{width:100%;margin:0}
+ .dmo-story{flex-direction:column;align-items:stretch;gap:14px}.dmo-story .btn{width:100%}
+ #dmo-chip{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:0 14px;font-size:13px}#dmo-pan{right:10px;left:10px;width:auto;bottom:calc(66px + env(safe-area-inset-bottom))}}
+@media (max-width:720px){body.wiz #dmo-chip{bottom:calc(92px + env(safe-area-inset-bottom))}body.wiz #dmo-hint{bottom:calc(146px + env(safe-area-inset-bottom))}body.wiz #dmo-pan{bottom:calc(146px + env(safe-area-inset-bottom))}#dmo-hint{padding:12px 14px}#dmo-hint p{font-size:13px}}
+/* DEMO-ONB CSS END */
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -5312,6 +5391,162 @@ function pv5Bind(el){
  const f=PSX.psuporte;if(f)PSX.psuporte=function(ctx){try{if(window.PVTICKET&&window.pv4){const P=window.pv4.P4;P.sub='pedidos';P.f='todos';P.prio='';P.q='';P.sel=window.PVTICKET;P.conv=true;window.PVTICKET=null}}catch(e){console.error(e)}return f.apply(this,arguments)};}
 /* PV-GLUE END */
 
+
+/* DEMO-ONB START — demo onboarding: role launcher, demo chip, guided tours, cross-role story */
+{
+const DMO_ROLES=[
+ {em:'admin@demo.pt',r:'admin',n:'Dono da oficina',ic:'home',who:'Quem gere o negócio',try:['Ver o dia e o mês num relance','Decidir o que a equipa vê','Mudar o site com pré-visualização']},
+ {em:'rececao@demo.pt',r:'rec',n:'Receção',ic:'list',who:'Quem atende e recebe',try:['Confirmar marcações do dia','Atribuir o trabalho ao mecânico','Registar o pagamento e a fatura']},
+ {em:'mecanico@demo.pt',r:'mec',n:'Mecânico',ic:'cal',who:'Quem faz o trabalho',try:['Ver o carro que tem agora','Registar peças, horas e fotos','Concluir com relatório']},
+ {em:'cliente@demo.pt',r:'client',n:'Cliente',ic:'users',who:'Quem traz o carro',try:['Simular e marcar um serviço','Acompanhar o estado','Avaliar depois de levantar']},
+ {em:'fornecedor@demo.pt',r:'super',n:'Fornecedor',ic:'chart',who:'Quem vende a Oficina Digital',try:['Ver a receita recorrente','Acompanhar cada oficina','Entrar como uma oficina']}];
+const dRole=()=>{const e=(ME?.email||'').toLowerCase();return DMO_ROLES.find(x=>x.em===e)||null};
+const dLS={g(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch{return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},d(k){try{localStorage.removeItem(k)}catch{}}};
+const dIco={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"/>',chart:'<path d="M3 3v18h18M7 15l4-4 3 3 5-6"/>',play:'<path d="M7 4l13 8-13 8z"/>',swap:'<path d="M7 7h13l-3-3M17 17H4l3 3"/>',reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ok:'<path d="M5 12l5 5L20 7"/>'};
+const svg=(k,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${dIco[k]||''}</svg>`;
+const isLocalDemo=()=>!SB;
+/* ---------- sample data for a fresh demo (local build only) ---------- */
+function dmoSeedIfEmpty(){if(!isLocalDemo())return false;let has=false;try{has=JSON.parse(localStorage.getItem('dp_bookings')||'[]').length>0}catch{}if(has)return false;
+ try{(()=>{
+const team=[{id:'m1',name:'Carlos Silva'},{id:'m2',name:'Rui Matos'},{id:'m3',name:'Ana Costa'}];
+const cars=[['12-AB-34','Renault Clio 1.5 dCi'],['45-ZB-12','Opel Corsa 1.3 CDTi'],['AA-21-BC','Peugeot 208 1.2'],['78-QR-90','VW Golf 1.6 TDI'],['33-LM-07','Toyota Yaris Híbrido'],['BX-04-TT','Mercedes Classe A 180d'],['61-HJ-55','Seat Ibiza 1.0 TSI'],['92-PO-18','Fiat 500 1.2'],['AD-77-KM','BMW Série 1 116d'],['20-FG-63','Citroën C3 1.2']];
+const names=['João Ferreira','Marta Lopes','Pedro Santos','Inês Rodrigues','Miguel Alves','Sofia Pereira','Tiago Gomes','Catarina Martins','Nuno Ribeiro','Beatriz Sousa','André Carvalho','Rita Fernandes'];
+const sv=[['Revisão intermédia',189],['Revisão oficial',249],['Pneus (2)',178],['Travões dianteiros',145],['Diagnóstico',35],['Ar condicionado',59],['Mudança de óleo',89],['Revisão completa',319]];
+const off=[-25,-23,-21,-17,-15,-5,-5,-4,-4,-3,-3,-2,-2,-1,-1,0,1,1,2,2,3,7];const iso=d=>{const x=new Date();x.setDate(x.getDate()+d);if(x.getDay()===0)x.setDate(x.getDate()+1);return x.toISOString().slice(0,10)};const TODAY=iso(0);const days=off.map(iso);
+const hours=['08:30','09:00','10:00','11:30','14:00','15:00','16:30','09:30'];
+const L=days.map((d,i)=>{const c=cars[i%cars.length],s=sv[i%sv.length],past=d<TODAY;
+ return {ref:'JC-'+(4200+i*37).toString(36).toUpperCase(),services:[{id:'s'+i,name:s[0],detail:'',price:s[1],from:false}],serviceLabel:s[0],estimate:s[1],from:false,date:d,time:hours[i%hours.length],
+ name:names[i%names.length],phone:'91'+(2000000+i*12345),email:'',plate:c[0],car:c[1],km:60000+i*3100,notes:'',courtesyCar:false,account:'',pickup:'',
+ status:past?(i%7===3?'Cancelada':'Concluída'):(d===TODAY?'Em curso':(i%3?'Confirmada':'Pendente')),final:past?s[1]:null,paid:past&&i%4!==0,mech:(i%2?'mdemo':team[i%3].id),created:'2026-12-01T10:00:00Z'}});
+localStorage.setItem('dp_bookings',JSON.stringify(L));const B={};L.forEach(b=>{B[b.ref]={status:b.status,mech:b.mech,paid:b.paid,final:b.final}});localStorage.setItem('dp_bst',JSON.stringify(B));localStorage.setItem('dp_set_team',JSON.stringify(team));
+})();const L=JSON.parse(localStorage.getItem('dp_bookings')||'[]');const today=dkey(new Date());
+  const past=L.filter(b=>b.date<today),fut=L.filter(b=>b.date>today);const mine=[past[past.length-3],fut[1]].filter(Boolean);
+  mine.forEach(b=>{b.account='cliente@demo.pt';b.name='Cliente Demo';b.email='cliente@demo.pt'});
+  L.forEach((b,i)=>{const d=new Date();d.setDate(d.getDate()-Math.max(1,30-i));b.created=d.toISOString()});
+  localStorage.setItem('dp_bookings',JSON.stringify(L));dLS.s('dmo_seeded',new Date().toISOString());return true}catch(e){console.error(e);return false}}
+function dmoReset(){if(!isLocalDemo()){toast('Na versão servidor, os dados de demonstração repõem-se a partir do Supabase.');return}
+ ['dp_bookings','dp_bst','dp_plat_v1','dp_imp','dmo_story','dmo_seeded','dmo_tours','dp_rpend'].forEach(k=>dLS.d(k));dmoSeedIfEmpty();toast('Dados de demonstração repostos');setTimeout(()=>location.reload(),500)}
+/* ---------- enter / switch role ---------- */
+function dmoEnter(em,after){try{sessionStorage.setItem('dmo_next',em);if(after!=null)sessionStorage.setItem('dmo_after',String(after))}catch{}
+ if(dmoSeedIfEmpty()){if(ME){LS.del('dp_session')}location.replace(location.pathname+location.search+'#');setTimeout(()=>location.reload(),30);return}
+ if(ME&&String(ME.email).toLowerCase()===em){try{sessionStorage.removeItem('dmo_next')}catch{}dmoClose();dmoAfterLogin();return}
+ const finish=()=>{try{localStorage.removeItem('dp_imp')}catch{}const url=location.pathname+location.search;location.replace(url+'#');setTimeout(()=>location.reload(),30)};
+ if(ME){if(SB){SB.auth.signOut().finally(finish)}else{LS.del('dp_session');finish()}}else{dmoLogin(em)}}
+function dmoLogin(em){try{sessionStorage.removeItem('dmo_next')}catch{}dmoClose();openAuth('in');$('#ae').value=em;$('#apw').value=DEMOPW;const f=$('#af');if(f.requestSubmit)f.requestSubmit();else $('#ago').click();
+ let n=0;const t=setInterval(()=>{n++;if(ME&&String(ME.email).toLowerCase()===em){clearInterval(t);setTimeout(dmoAfterLogin,500)}else if(n>40)clearInterval(t)},150)}
+function dmoAfterLogin(){dmoChip();let a=null;try{a=sessionStorage.getItem('dmo_after');sessionStorage.removeItem('dmo_after')}catch{}
+ if(a!==null&&a!==''){const s=STORY[+a];if(s){setTimeout(()=>{s.go&&s.go();setTimeout(()=>dmoHint(+a),450)},300);return}}
+ dmoMaybeTour()}
+function dmoMaybeTour(){const r=dRole();if(!r||window._dmoT||TOUR||dLS.g('dmo_tours',{})[r.r]||dLS.g('dmo_story',{}).start)return;try{if(sessionStorage.getItem('dmo_after')||sessionStorage.getItem('dmo_next'))return}catch{}if(!['adm','conta'].includes(document.body.className))return;if($('#dmo-l')&&!$('#dmo-l').hidden)return;window._dmoT=1;setTimeout(()=>{if(dRole()&&dRole().r===r.r)dmoTour(r.r)},800)}
+/* ---------- launcher ---------- */
+function dmoClose(){const m=$('#dmo-l');if(m)m.hidden=true;document.documentElement.classList.remove('dmo-lock')}
+function dmoOpen(){let m=$('#dmo-l');if(!m){m=document.createElement('div');m.id='dmo-l';m.className='dmo-ovl';document.body.append(m);
+  m.addEventListener('click',e=>{if(e.target===m)dmoClose();const c=e.target.closest('[data-dmo-em]');if(c){dmoEnter(c.dataset.dmoEm)}if(e.target.closest('#dmo-lx'))dmoClose();if(e.target.closest('#dmo-lreset'))dmoReset();if(e.target.closest('#dmo-lstory')){dmoStoryStart()}});
+  m.addEventListener('keydown',e=>{if(e.key==='Escape')dmoClose()})}
+ const cur=dRole(),st=storyState();
+ m.innerHTML=`<div class="dmo-dlg" role="dialog" aria-modal="true" aria-labelledby="dmo-lt"><button type="button" class="dmo-x" id="dmo-lx" aria-label="Fechar">${svg('x')}</button>
+  <p class="dmo-eye">Demonstração</p><h2 id="dmo-lt">Explore a Oficina Digital por dentro</h2>
+  <p class="dmo-sub">Escolha um papel. Entra sem palavra-passe e uma visita curta mostra o essencial. Os dados são de exemplo e ficam só neste browser.</p>
+  <div class="dmo-roles">${DMO_ROLES.map(x=>`<button type="button" class="dmo-role${cur&&cur.em===x.em?' on':''}" data-dmo-em="${x.em}"><span class="dmo-ri">${svg(x.ic,22)}</span><span class="dmo-rn"><b>${x.n}</b><small>${x.who}</small></span><ul>${x.try.map(t=>`<li>${t}</li>`).join('')}</ul><span class="dmo-go">${cur&&cur.em===x.em?'Está neste papel':'Entrar como '+x.n.toLowerCase()} →</span></button>`).join('')}</div>
+  <div class="dmo-story"><div><b>Percurso completo · ${st.done} de ${STORY.length}</b><p>Siga uma marcação do início ao fim: o cliente marca, a receção confirma, o mecânico conclui, a receção recebe, o dono vê o resultado e o cliente avalia.</p><div class="bar"><i style="width:${Math.round(st.done/STORY.length*100)}%"></i></div></div><button type="button" class="btn" id="dmo-lstory">${st.done?'Continuar o percurso':'Começar o percurso'}</button></div>
+  <p class="dmo-foot">${isLocalDemo()?'<button type="button" class="lnk" id="dmo-lreset">Repor os dados de demonstração</button> · ':''}Palavra-passe de todas as contas: <b>${esc(DEMOPW)}</b></p></div>`;
+ m.hidden=false;document.documentElement.classList.add('dmo-lock');setTimeout(()=>m.querySelector('.dmo-role')?.focus(),30)}
+/* ---------- cross-role story ---------- */
+const sB=()=>{const st=dLS.g('dmo_story',{});if(!st.start)return null;const L=(typeof ALLB!=='undefined'?ALLB:[]).filter(b=>String(b.account||b.email||'').toLowerCase()==='cliente@demo.pt'&&(b.created||'')>=st.start).sort((a,b)=>(b.created||'').localeCompare(a.created||''));return L[0]?eff(L[0]):null};
+const flag=k=>!!dLS.g('dmo_story',{})[k],setFlag=k=>{const s=dLS.g('dmo_story',{});if(!s[k]){s[k]=new Date().toISOString();dLS.s('dmo_story',s);dmoChip()}};
+const STORY=[
+ {t:'Marque um serviço como cliente',r:'client',h:'Abra o simulador, escolha um serviço e confirme a marcação.',go:()=>{location.hash='simulador'},done:()=>!!sB()},
+ {t:'Confirme a marcação na receção',r:'rec',h:'Em Marcações, abra a marcação do Cliente Demo, mude o estado para Confirmada e atribua ao Mecânico Demo.',go:()=>aGo('marcacoes'),done:()=>{const b=sB();return !!b&&['Confirmada','Em curso','Concluída'].includes(b.status)}},
+ {t:'Conclua o trabalho como mecânico',r:'mec',h:'Em A minha agenda, abra o carro, descreva o trabalho, indique as horas e conclua.',go:()=>aGo('meudia'),done:()=>{const b=sB();return !!b&&b.status==='Concluída'}},
+ {t:'Registe o pagamento na receção',r:'rec',h:'Em Finanças, em Por receber, marque o serviço como pago e escolha o método.',go:()=>aGo('financas'),done:()=>{const b=sB();return !!b&&!!b.paid}},
+ {t:'Veja o resultado como dono',r:'admin',h:'O Resumo e as Finanças já contam o serviço que acabou de receber.',go:()=>aGo('financas'),done:()=>flag('own')},
+ {t:'Avalie o serviço como cliente',r:'client',h:'Na sua conta, toque em Avaliar serviço na marcação concluída.',go:()=>{location.hash='conta'},done:()=>{const b=sB();if(!b)return false;const A=[...(typeof REVS!=='undefined'?REVS:[]),...(typeof PEND!=='undefined'?PEND:[])];return A.some(r=>r.ref===b.ref)}},
+ {t:'Veja a oficina como fornecedor',r:'super',h:'Na consola do fornecedor, abra a oficina José P. Carreira em Oficinas.',go:()=>{aGo('poficinas');setTimeout(()=>window.pvOpenTenant&&window.pvOpenTenant('jpc'),250)},done:()=>flag('prov')}];
+function storyState(){let done=0,next=-1;STORY.forEach((s,i)=>{let ok=false;try{ok=s.done()}catch{}if(ok)done++;else if(next<0)next=i});return {done,next}}
+function dmoStoryStart(){const s=dLS.g('dmo_story',{});if(!s.start){s.start=new Date().toISOString();dLS.s('dmo_story',s)}const {next}=storyState();if(next<0){toast('Percurso completo. Já viu a plataforma de ponta a ponta.');return}dmoGoStep(next)}
+function dmoGoStep(i){const s=STORY[i],r=DMO_ROLES.find(x=>x.r===s.r),cur=dRole();dmoTourEnd();if(cur&&cur.r===s.r){dmoClose();dmoPanel(false);s.go&&s.go();setTimeout(()=>dmoHint(i),450)}else dmoEnter(r.em,i)}
+function dmoHint(i){const s=STORY[i];if(!s)return;let h=$('#dmo-hint');if(!h){h=document.createElement('div');h.id='dmo-hint';h.setAttribute('role','status');document.body.append(h)}
+ h.innerHTML=`<span class="dmo-hn">Passo ${i+1} de ${STORY.length}</span><b>${s.t}</b><p>${s.h}</p><button type="button" class="lnk" id="dmo-hx">Esconder</button>`;h.hidden=false;$('#dmo-hx').onclick=()=>{h.hidden=true}}
+/* ---------- floating demo chip + panel ---------- */
+function dmoChip(){const r=dRole();let c=$('#dmo-chip');if(!r){if(c)c.hidden=true;const p=$('#dmo-pan');if(p)p.hidden=true;return}
+ if(!c){c=document.createElement('button');c.type='button';c.id='dmo-chip';c.setAttribute('aria-haspopup','dialog');c.onclick=()=>dmoPanel();document.body.append(c)}
+ const st=storyState();c.hidden=false;c.innerHTML=`<span class="dmo-cd" aria-hidden="true"></span><span>Demonstração · <b>${r.n}</b></span>${st.done&&st.done<STORY.length?`<em>${st.done}/${STORY.length}</em>`:''}`;c.setAttribute('aria-label','Demonstração: está como '+r.n+'. Abrir opções');
+ const h=$('#dmo-hint');if(h&&!h.hidden&&st.next>=0){const m=h.querySelector('.dmo-hn');const cur=m&&+(m.textContent.match(/\d+/)||[0])[0]-1;if(cur>=0&&cur!==st.next&&cur<st.next){h.innerHTML=`<span class="dmo-hn">Feito</span><b>${STORY[cur].t}</b><p>Próximo: ${STORY[st.next].t.toLowerCase()}.</p><button type="button" class="btn" id="dmo-hn2">Ir para o passo ${st.next+1}</button>`;$('#dmo-hn2').onclick=()=>{h.hidden=true;dmoGoStep(st.next)}}}
+ if(h&&!h.hidden&&st.next<0){h.innerHTML='<span class="dmo-hn">Percurso completo</span><b>Viu a plataforma de ponta a ponta</b><p>Pode continuar a explorar qualquer papel.</p><button type="button" class="lnk" id="dmo-hx">Fechar</button>';$('#dmo-hx').onclick=()=>{h.hidden=true}}}
+function dmoPanel(toggle=true){let p=$('#dmo-pan');if(!p){p=document.createElement('div');p.id='dmo-pan';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label','Demonstração');document.body.append(p);
+  p.addEventListener('click',e=>{const em=e.target.closest('[data-dmo-sw]');if(em){p.hidden=true;dmoEnter(em.dataset.dmoSw)}const st=e.target.closest('[data-dmo-step]');if(st){p.hidden=true;dmoStoryStartAt(+st.dataset.dmoStep)}if(e.target.closest('#dmo-ptour')){p.hidden=true;const r=dRole();r&&dmoTour(r.r)}if(e.target.closest('#dmo-pall')){p.hidden=true;dmoOpen()}if(e.target.closest('#dmo-preset'))dmoReset();if(e.target.closest('#dmo-px'))p.hidden=true});
+  document.addEventListener('click',e=>{if(!p.hidden&&!p.contains(e.target)&&!e.target.closest('#dmo-chip'))p.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){p.hidden=true;$('#dmo-chip')?.focus()}})}
+ if(toggle&&!p.hidden){p.hidden=true;return}if(!toggle){p.hidden=true;return}
+ const r=dRole(),st=storyState(),started=!!dLS.g('dmo_story',{}).start;
+ p.innerHTML=`<div class="dmo-ph"><b>Demonstração</b><button type="button" class="dmo-x" id="dmo-px" aria-label="Fechar">${svg('x',18)}</button></div>
+  <p class="dmo-pl">Mudar de papel</p><div class="dmo-sw">${DMO_ROLES.map(x=>`<button type="button" data-dmo-sw="${x.em}" ${r&&r.em===x.em?'aria-current="true"':''}>${svg(x.ic,18)}<span>${x.n}</span></button>`).join('')}</div>
+  <p class="dmo-pl">Percurso completo · ${st.done} de ${STORY.length}</p><ol class="dmo-steps">${STORY.map((s,i)=>{let ok=false;try{ok=s.done()}catch{}return `<li class="${ok?'ok':i===st.next?'nx':''}"><button type="button" data-dmo-step="${i}"><span class="dmo-ck">${ok?svg('ok',14):i+1}</span><span>${s.t}</span></button></li>`}).join('')}</ol>
+  ${started?'':'<p class="note" style="margin:6px 0 0">Comece pelo passo 1. Cada passo leva-o ao papel certo.</p>'}
+  <div class="dmo-pa"><button type="button" class="lnk" id="dmo-ptour">${svg('play',16)} Rever a visita guiada</button><button type="button" class="lnk" id="dmo-pall">Ver todos os papéis</button>${isLocalDemo()?`<button type="button" class="lnk" id="dmo-preset">${svg('reset',16)} Repor dados</button>`:''}</div>`;
+ p.hidden=false;p.querySelector('[data-dmo-step].nx,button[data-dmo-step]')}
+function dmoStoryStartAt(i){const s=dLS.g('dmo_story',{});if(!s.start){s.start=new Date().toISOString();dLS.s('dmo_story',s)}dmoGoStep(i)}
+/* ---------- guided tour (coach marks) ---------- */
+const byText=(sel,txt,up)=>{const e=[...document.querySelectorAll(sel)].find(x=>x.offsetParent&&(x.textContent||'').trim().startsWith(txt));return e?(up?e.closest(up)||e:e):null};
+const vis=sel=>{const e=document.querySelector(sel);return e&&!e.hidden&&(e.offsetParent||getComputedStyle(e).position==='fixed')&&e.getClientRects().length?e:null};
+const TOURS={
+ admin:[[()=>vis('#a-resumo .kpis'),'O dia da oficina num relance','Marcações de hoje e da semana e o previsto do mês, calculados a partir das marcações.',()=>aGo('resumo')],
+  [()=>byText('#a-resumo h3','A tratar','.card'),'O que precisa de si','Por confirmar, prontos a levantar, faturas por emitir e avaliações por aprovar. Cada linha abre o que tem de fazer.'],
+  [()=>vis('#anav [data-s="financas"]'),'Finanças e faturas','Pagamentos por método (Numerário, Cartão, MB WAY), valores por receber e rascunhos de fatura para o programa certificado.'],
+  [()=>vis('#anav [data-s="equipa"]'),'Quem vê o quê','Em Equipa decide o que a receção e o mecânico podem ver: valores, contactos e áreas do painel.'],
+  [()=>vis('#anav [data-s="design"]'),'O site da oficina','Cores, secções, promoções, perguntas frequentes e galeria, com pré-visualização enquanto edita.'],
+  [()=>vis('#dmo-chip'),'Experimente os outros papéis','Aqui muda para receção, mecânico, cliente ou fornecedor. O percurso completo mostra como tudo se liga.']],
+ rec:[[()=>vis('#a-resumo .kpis'),'O balcão do dia','Chegadas de hoje, marcações por confirmar, carros prontos a levantar e o que falta receber.',()=>aGo('resumo')],
+  [()=>byText('#a-resumo h3','A tratar','.card'),'O que tratar agora','Toque numa linha para confirmar, receber ou emitir a fatura.'],
+  [()=>vis('#anav [data-s="marcacoes"]'),'Marcações','Na ficha de cada marcação confirma, remarca, atribui ao mecânico e regista o pagamento.'],
+  [()=>vis('#bellb'),'Avisos','Novas marcações e avaliações chegam aqui, também com o painel aberto noutro separador.'],
+  [()=>vis('#dmo-chip'),'Siga uma marcação','Abra o percurso completo para ver a marcação passar pela receção, pelo mecânico e voltar ao cliente.']],
+ mec:[[()=>vis('#a-meudia .card'),'O trabalho que tem agora','O carro atual e o seguinte aparecem primeiro, com o serviço e a lista de verificação.',()=>aGo('meudia')],
+  [()=>{const t=document.querySelector('#a-meudia textarea[id^="mw_"]');if(!t||!t.offsetParent)return null;let e=t;while(e.parentElement&&e.parentElement.getBoundingClientRect().height<innerHeight*.75&&!e.parentElement.matches('#a-meudia'))e=e.parentElement;return e},'Registe o que fez','Descrição, peças, horas e até 8 fotos. Ao concluir, o relatório para o cliente fica pronto.'],
+  [()=>byText('#a-meudia button','Semana'),'Dia, semana ou mês','Veja o que vem a seguir para preparar peças com tempo.'],
+  [()=>vis('#dmo-chip'),'Veja o outro lado','Mude para cliente e veja o relatório que o seu trabalho gerou.']],
+ client:[[()=>byText('#conta h3','As minhas marcações','section,.card'),'As suas marcações','O estado de cada marcação, datas remarcadas e o relatório quando o carro fica pronto.',()=>{if(location.hash!=='#conta')location.hash='conta'}],
+  [()=>byText('#conta button, #conta a','Nova'),'Marcar um serviço','O simulador dá um orçamento em menos de um minuto e mostra os horários livres.'],
+  [()=>byText('#conta h3','Os meus carros','section,.card'),'Os seus carros','Guarde a matrícula e a próxima marcação já sabe qual é o carro.'],
+  [()=>vis('#dmo-chip'),'Experimente a oficina','Mude para receção e veja a sua marcação chegar ao balcão.']],
+ super:[[()=>vis('#a-pvisao .kpis'),'A plataforma num relance','Receita recorrente, oficinas ativas e em teste, cancelamentos e o que está por cobrar.',()=>aGo('pvisao')],
+  [()=>{const h=$('#pv1-att-h');return h&&h.offsetParent?h.closest('section,.card')||h:null},'Precisa de atenção','Testes a terminar, faturas vencidas, pedidos urgentes e oficinas paradas, com uma ação em cada linha.'],
+  [()=>vis('#pv1-fbtn'),'Oficina em foco','Procure qualquer oficina. Pode abrir a ficha ou entrar no painel dela, com um aviso sempre visível.'],
+  [()=>vis('#anav [data-s="poficinas"]'),'Carteira e novas oficinas','Saúde de cada oficina, funil de vendas e a conversão de um contacto em oficina em teste.'],
+  [()=>vis('#anav [data-s="pfaturacao"]'),'Cobrar às oficinas','Mensalidades, cobranças em atraso e planos. As faturas são emitidas pelo programa certificado.'],
+  [()=>vis('#dmo-chip'),'Volte à oficina','Mude para dono ou receção para ver o produto que as oficinas usam.']]};
+let TOUR=null;
+function dmoTour(role){const L=TOURS[role];if(!L)return;dmoPanel(false);TOUR={role,L,i:0};dmoStep(0)}
+function dmoTourEnd(done){if(!TOUR)return;const r=TOUR.role;TOUR=null;['#dmo-spot','#dmo-pop'].forEach(s=>{const e=$(s);if(e)e.remove()});const t=dLS.g('dmo_tours',{});t[r]=1;dLS.s('dmo_tours',t);removeEventListener('resize',dmoPlace);removeEventListener('scroll',dmoPlace,true);
+ if(done&&!dLS.g('dmo_story',{}).start){setTimeout(()=>{const c=$('#dmo-chip');if(c){c.classList.add('dmo-pulse');setTimeout(()=>c.classList.remove('dmo-pulse'),2400)}},200)}}
+function dmoStep(i){if(!TOUR)return;const L=TOUR.L;if(i<0)i=0;if(i>=L.length){dmoTourEnd(true);return}TOUR.i=i;const st=L[i];if(st[3])try{st[3]()}catch{}
+ setTimeout(()=>{if(!TOUR)return;let el=null;try{el=st[0]()}catch{}if(!el){if(i+1<L.length&&TOUR.dir!==-1){dmoStep(i+1)}else if(TOUR.dir===-1&&i>0){dmoStep(i-1)}else dmoTourEnd(true);return}
+  TOUR.el=el;el.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+  let sp=$('#dmo-spot');if(!sp){sp=document.createElement('div');sp.id='dmo-spot';sp.setAttribute('aria-hidden','true');document.body.append(sp);sp.onclick=()=>{}}
+  let pp=$('#dmo-pop');if(!pp){pp=document.createElement('div');pp.id='dmo-pop';pp.setAttribute('role','dialog');pp.setAttribute('aria-modal','false');pp.setAttribute('aria-labelledby','dmo-pt');document.body.append(pp);
+   pp.addEventListener('keydown',e=>{if(e.key==='Escape')dmoTourEnd();if(e.key==='ArrowRight'){TOUR.dir=1;dmoStep(TOUR.i+1)}if(e.key==='ArrowLeft'){TOUR.dir=-1;dmoStep(TOUR.i-1)}});
+   pp.addEventListener('click',e=>{if(e.target.closest('#dmo-tn')){TOUR.dir=1;dmoStep(TOUR.i+1)}if(e.target.closest('#dmo-tb')){TOUR.dir=-1;dmoStep(TOUR.i-1)}if(e.target.closest('#dmo-ts'))dmoTourEnd()})}
+  const last=i===L.length-1;pp.innerHTML=`<p class="dmo-pc">${i+1} de ${L.length}</p><h3 id="dmo-pt">${st[1]}</h3><p>${st[2]}</p><div class="dmo-pb"><button type="button" class="lnk" id="dmo-ts">${last?'':'Saltar visita'}</button><span>${i>0?'<button type="button" class="lnk" id="dmo-tb">Anterior</button>':''}<button type="button" class="btn" id="dmo-tn">${last?'Concluir':'Seguinte'}</button></span></div>`;
+  if(last)$('#dmo-ts').remove();
+  dmoPlace();addEventListener('resize',dmoPlace);addEventListener('scroll',dmoPlace,true);setTimeout(()=>$('#dmo-tn')?.focus({preventScroll:true}),20)},180)}
+function dmoPlace(){if(!TOUR||!TOUR.el)return;const sp=$('#dmo-spot'),pp=$('#dmo-pop');if(!sp||!pp)return;const r=TOUR.el.getBoundingClientRect(),pad=6;
+ sp.style.cssText=`top:${r.top-pad}px;left:${r.left-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`;
+ if(innerWidth<640){pp.classList.add('sheet');pp.style.cssText='';return}pp.classList.remove('sheet');
+ const w=Math.min(360,innerWidth-32),h=pp.offsetHeight||180;let top=r.bottom+14,left=Math.min(Math.max(16,r.left),innerWidth-w-16);
+ if(top+h>innerHeight-16){top=r.top-h-14}if(top<16){top=Math.min(innerHeight-h-16,Math.max(16,r.top));left=r.right+14+w<innerWidth?r.right+14:Math.max(16,r.left-w-14)}
+ pp.style.cssText=`top:${top}px;left:${left}px;width:${w}px`}
+/* ---------- hooks ---------- */
+{const f=aGo;aGo=function(k){const r=f.apply(this,arguments);try{const ro=dRole();if(ro&&ro.r==='admin'&&['resumo','financas'].includes(k)){const b=sB();if(b&&b.paid)setFlag('own')}if(ro&&ro.r==='super'&&k==='poficinas'&&dLS.g('dmo_story',{}).start)setFlag('prov')}catch{}return r};window.aGo=aGo}
+{const f=renderAdmin;renderAdmin=function(){const r=f.apply(this,arguments);try{dmoChip();dmoMaybeTour()}catch{}return r};window.renderAdmin=renderAdmin}
+{const f=renderConta;renderConta=function(){const r=f.apply(this,arguments);try{dmoChip();dmoMaybeTour()}catch{}return r}}
+addEventListener('storage',e=>{if(['dp_bookings','dp_bst','dp_rpend','dmo_story'].includes(e.key))setTimeout(dmoChip,60)});
+addEventListener('hashchange',()=>{setTimeout(()=>{dmoChip();if(location.hash==='#demo')dmoOpen()},60)});
+/* login form: a clear way into the demo */
+{const d=document.querySelector('#auth details.demo');if(d){const b=document.createElement('button');b.type='button';b.className='dmo-entry';b.innerHTML=`${svg('play',18)}<span><b>Explorar a demonstração</b><small>Entre num papel sem palavra-passe, com visita guiada</small></span>`;b.onclick=()=>{closeAuth();dmoOpen()};d.before(b);d.querySelector('summary').textContent='Entrar com uma conta de demonstração'}}
+window.dmoOpen=dmoOpen;window.dmoEnter=dmoEnter;window.dmoTour=dmoTour;window.dmoReset=dmoReset;window.dmoStoryState=storyState;
+/* boot: continue a role switch, or open the launcher on #demo */
+setTimeout(()=>{let nx=null;try{nx=sessionStorage.getItem('dmo_next')}catch{}if(nx){dmoLogin(nx);return}if(location.hash==='#demo'||/[?&]demo\b/.test(location.search)){if(dmoSeedIfEmpty()){location.reload();return}dmoOpen()}dmoChip();dmoMaybeTour()},450);
+}
+/* DEMO-ONB END */
 
 function mdGather(r){const box=$('#a-meudia'),q=s=>box.querySelector(s);const pl=[...box.querySelectorAll('[data-pn]')].map(x=>({n:x.value.trim(),q:(box.querySelector(`[data-pq="${x.dataset.pn}"]`)||{}).value||''}));const v=k=>(q(`[data-f="${k}"]`)||{}).value;
  const g={partsList:pl,parts:pl.filter(p=>p.n).map(p=>p.n+(p.q&&+p.q!==1?' ×'+String(p.q).replace('.',','):'')).join(', ')};['work','inotes'].forEach(k=>{const x=v(k);if(x!=null)g[k]=x.trim()});const h=v('hours');if(h!=null)g.hours=h===''?'':+h;return g}
