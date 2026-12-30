@@ -210,7 +210,322 @@ footer>div:last-child{justify-content:center!important;text-align:center}.tbar>d
 .lgc .er{color:#b42318;font-size:14px;min-height:20px;margin:0 0 10px}.lgc .ok{color:#0f7a4a}
 .lgh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.lgx{background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:#5b6470;width:40px;height:40px}
 .lgl{display:grid;gap:8px;margin:4px 0 8px}.lgl a{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #dfe5ec;border-radius:12px;padding:14px 16px;text-decoration:none;color:#191c1f;min-height:44px}.lgl a:hover{border-color:#2f6fb5}.lgl small{color:#5b6470}
-/* OD-LOGO */.odlogo{display:block;width:auto;color:#0b1d36}.odhdr{height:38px}.odftr{height:41.8px}.dk .odlogo{color:#fff;--odb:#5FA8E0}@media(max-width:600px){.odhdr{height:32.3px}}</style>
+/* OD-LOGO */.odlogo{display:block;width:auto;color:#0b1d36}.odhdr{height:38px}.odftr{height:41.8px}.dk .odlogo{color:#fff;--odb:#5FA8E0}@media(max-width:600px){.odhdr{height:32.3px}}
+/* IC-AG1 CSS START */
+/* ============================================================
+   "O que vem com a plataforma" (#incluido) — section shell + shared card look
+   SHARED API (used by all 6 cards; agent 2 / integrator can rely on these):
+   Vars (set on #incluido, light values; dark values under :root.dk #incluido):
+     --ic-card-bg / --ic-card-border / --ic-card-shadow / --ic-card-hover   card surface
+     --ic-radius (24px) / --ic-pad (26px; 22px mobile)                     card geometry
+     --ic-panel-bg / --ic-panel-border / --ic-panel-shadow / --ic-panel-r  inner mock surface ("screen")
+     --ic-ink (strong text) / --ic-ink-2 (body) / --ic-muted / --ic-line (hairline) / --ic-chip-bg
+     --ic-accent / --ic-accent-ink / --ic-accent-soft   brand blue, text on it, tinted bg
+     --ic-ok / --ic-ok-soft                              success green
+     --ic-skel                                           skeleton/placeholder fill
+     --ic-ease  cubic-bezier(.23,1,.32,1)   (ease-out: enters, UI responses)
+     --ic-ease-io cubic-bezier(.77,0,.175,1) (ease-in-out: on-screen movement)
+     --ic-mock-h  reserved mock-zone height: 200px for span-7/5 cards, 112px for span-3 cards
+   Classes:
+     card look is applied structurally to every `#incluido .bento>[data-card]` (no class needed);
+     `.ic-card` is an optional alias marker.  `.bico` (or `.ic-ico`) = icon tile.
+     `.mock` / `.ic-mock` = mock zone, pinned to the card bottom, min-height:var(--ic-mock-h).
+     `.ic-panel` = inner surface for a mock (white in light, lifted navy in dark).
+     `.ic-chip`  = small pill (optional <em> label inside).
+     Section entrance: JS adds `.ic-pre` then `.ic-on` to #incluido; cards fade/rise in with a
+     60 ms stagger (only container opacity/transform — card content animations are untouched).
+   ============================================================ */
+#incluido{
+  --ic-card-bg:#f5f7fa;--ic-card-border:#e8edf3;--ic-card-shadow:0 1px 0 rgba(255,255,255,.9) inset;--ic-card-hover:#cfdcea;
+  --ic-radius:24px;--ic-pad:26px;
+  --ic-panel-bg:#fff;--ic-panel-border:#e5ebf2;--ic-panel-shadow:0 1px 2px rgba(11,29,54,.04),0 14px 30px -22px rgba(11,29,54,.28);--ic-panel-r:16px;
+  --ic-ink:#0b1d36;--ic-ink-2:#3d4550;--ic-muted:#6b7684;--ic-line:#e9eef4;--ic-chip-bg:#f2f5f9;
+  --ic-accent:#2f6fb5;--ic-accent-ink:#fff;--ic-accent-soft:#eaf2fb;
+  --ic-ok:#16865a;--ic-ok-soft:#e6f6ee;--ic-skel:#edf1f6;
+  --ic-ease:cubic-bezier(.23,1,.32,1);--ic-ease-io:cubic-bezier(.77,0,.175,1);
+  --ic-mock-h:112px;
+}
+:root.dk #incluido{
+  --ic-card-bg:#0f1e33;--ic-card-border:rgba(148,180,220,.1);--ic-card-shadow:0 1px 0 rgba(255,255,255,.04) inset;--ic-card-hover:rgba(142,193,240,.32);
+  --ic-panel-bg:#15263e;--ic-panel-border:rgba(255,255,255,.07);--ic-panel-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 16px 32px -22px rgba(0,0,0,.7);
+  --ic-ink:#eef3f9;--ic-ink-2:#c3cfdd;--ic-muted:#93a5bc;--ic-line:rgba(255,255,255,.08);--ic-chip-bg:rgba(255,255,255,.06);
+  --ic-accent:#3b7fca;--ic-accent-ink:#fff;--ic-accent-soft:rgba(142,193,240,.12);
+  --ic-ok:#5fd49c;--ic-ok-soft:rgba(63,208,138,.13);--ic-skel:rgba(255,255,255,.07);
+}
+/* header */
+#incluido .ic-hd{margin-bottom:40px;align-items:end}
+#incluido .ic-lead{margin:0;max-width:21em;font-size:17px;line-height:1.55;color:var(--ic-muted);padding-bottom:6px}
+#incluido .ic-lead b{color:var(--ic-ink);font-weight:600}
+/* grid + card shell */
+#incluido .bento{gap:16px}
+#incluido .bento>[data-card]{background:var(--ic-card-bg);border:1px solid var(--ic-card-border);box-shadow:var(--ic-card-shadow);border-radius:var(--ic-radius);padding:var(--ic-pad);position:relative}
+#incluido .bento>[data-card][style*="span 7"],#incluido .bento>[data-card][style*="span 5"]{--ic-mock-h:200px}
+#incluido .bento>[data-card] h3{font-size:19px;line-height:1.25;letter-spacing:-.02em;margin:0 0 6px;color:var(--ic-ink)}
+#incluido .bento>[data-card]>p{font-size:15px;line-height:1.55;color:var(--ic-muted);max-width:34em}
+#incluido .bico,#incluido .ic-ico{width:40px;height:40px;border-radius:11px;margin-bottom:18px;background:#fff;box-shadow:inset 0 0 0 1px #e1e8f0,0 1px 2px rgba(11,29,54,.06)}
+#incluido .bico svg{width:20px;height:20px}
+:root.dk #incluido .bico,:root.dk #incluido .ic-ico{background:rgba(142,193,240,.1);box-shadow:inset 0 0 0 1px rgba(142,193,240,.18)}
+:root.dk #incluido .bico svg{stroke:#8ec1f0}
+#incluido .mock{margin-top:auto;padding-top:22px;min-height:calc(var(--ic-mock-h) + 22px);box-sizing:border-box;width:100%}
+@media(hover:hover) and (pointer:fine){
+  #incluido .bento>[data-card]{transition:border-color .2s ease,box-shadow .2s ease}
+  #incluido .bento>[data-card]:hover{border-color:var(--ic-card-hover);box-shadow:var(--ic-card-shadow),0 18px 40px -30px rgba(11,29,54,.35)}
+  :root.dk #incluido .bento>[data-card]:hover{box-shadow:var(--ic-card-shadow),0 18px 40px -26px rgba(0,0,0,.8)}
+}
+/* entrance */
+#incluido.ic-pre .bento>[data-card]{opacity:0;transform:translateY(14px)}
+#incluido.ic-pre.ic-on .bento>[data-card]{opacity:1;transform:none;transition:opacity .3s var(--ic-ease),transform .3s var(--ic-ease),border-color .2s ease,box-shadow .2s ease}
+#incluido.ic-on .bento>[data-card]:nth-child(2){transition-delay:60ms}#incluido.ic-on .bento>[data-card]:nth-child(3){transition-delay:120ms}#incluido.ic-on .bento>[data-card]:nth-child(4){transition-delay:180ms}#incluido.ic-on .bento>[data-card]:nth-child(5){transition-delay:240ms}#incluido.ic-on .bento>[data-card]:nth-child(6){transition-delay:300ms}
+/* shared mock primitives */
+#incluido .ic-panel{background:var(--ic-panel-bg);border:1px solid var(--ic-panel-border);box-shadow:var(--ic-panel-shadow);border-radius:var(--ic-panel-r);color:var(--ic-ink);box-sizing:border-box}
+#incluido .ic-chip{display:inline-flex;align-items:baseline;gap:6px;background:var(--ic-chip-bg);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--ic-ink);white-space:nowrap}
+#incluido .ic-chip em{font-style:normal;font-weight:500;font-size:12px;color:var(--ic-muted)}
+#incluido .ic-mock{position:relative}
+#incluido .ic1-cur{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;transition:transform .5s var(--ic-ease-io),opacity .2s ease;filter:drop-shadow(0 2px 3px rgba(11,29,54,.25))}
+#incluido .ic1-cur.is-vis{opacity:1}
+#incluido .ic1-cur.is-tap path{transform:scale(.86);transform-origin:5px 3px;transition:transform .12s ease}
+#incluido .ic1-cur path{transition:transform .16s var(--ic-ease)}
+:root.dk #incluido .ic1-cur path{fill:#fff;stroke:#0b1d36}
+
+/* ---------- matricula ---------- */
+#incluido .ic1-mm,#incluido .ic1-sm{display:flex;flex-direction:column}
+#incluido .ic1-lk{flex:1;padding:18px;display:flex;flex-direction:column;gap:16px}
+#incluido .ic1-in{display:flex;gap:10px;align-items:stretch}
+#incluido .ic1-plate{flex:none;display:flex;border:2px solid #0b1d36;border-radius:9px;overflow:hidden;background:#fff;font-family:'Manrope',sans-serif}
+:root.dk #incluido .ic1-plate{border-color:#cfd9e6}
+#incluido .ic1-eu{width:26px;background:#1f4fb8;color:#fff;font:700 11px/1 Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0}
+#incluido .ic1-pt{display:inline-grid;padding:8px 16px;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:.08em;color:#0b1d36;font-variant-numeric:tabular-nums}
+#incluido .ic1-ghost,#incluido .ic1-live{grid-area:1/1;white-space:nowrap}
+#incluido .ic1-ghost{visibility:hidden}
+#incluido .ic1-caret{display:inline-block;width:2px;height:.95em;margin-left:2px;vertical-align:-.1em;background:#2f6fb5;border-radius:1px;opacity:0}
+#incluido .ic1-lk[data-st="idle"] .ic1-caret,#incluido .ic1-lk[data-st="typing"] .ic1-caret{opacity:1}
+#incluido .ic1-lk[data-st="idle"] .ic1-caret{animation:ic1-blink 1s steps(1) infinite}
+@keyframes ic1-blink{50%{opacity:0}}
+#incluido .ic1-btn{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;background:var(--ic-accent);color:var(--ic-accent-ink);font-weight:600;font-size:15px;padding:0 16px;transition:transform .16s var(--ic-ease),filter .16s ease}
+#incluido .ic1-btn.is-press{transform:scale(.97);filter:brightness(.92);transition-duration:.1s}
+#incluido .ic1-res{display:grid;flex:1;align-content:start}
+#incluido .ic1-skel,#incluido .ic1-out{grid-area:1/1;display:flex;flex-direction:column;gap:12px}
+#incluido .ic1-sk-h,#incluido .ic1-car{display:flex;align-items:center;gap:10px;height:28px}
+#incluido .ic1-sk-r,#incluido .ic1-chips{display:flex;flex-wrap:wrap;gap:8px}
+#incluido .ic1-sk{display:block;height:14px;border-radius:999px;background:var(--ic-skel);position:relative;overflow:hidden}
+#incluido .ic1-sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-100%)}
+:root.dk #incluido .ic1-sk::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent)}
+#incluido .ic1-lk[data-st="loading"] .ic1-sk::after{animation:ic1-shim .8s var(--ic-ease-io) infinite}
+@keyframes ic1-shim{to{transform:translateX(100%)}}
+#incluido .ic1-skel{transition:opacity .18s ease}
+#incluido .ic1-lk[data-st="done"] .ic1-skel{opacity:0}
+#incluido .ic1-cico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--ic-accent-soft);color:var(--ic-accent)}
+:root.dk #incluido .ic1-cico{color:#8ec1f0}
+#incluido .ic1-car b{font:800 17px/1 'Manrope',sans-serif;letter-spacing:-.01em;color:var(--ic-ink)}
+#incluido .ic1-ok{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ic-ok);background:var(--ic-ok-soft);border-radius:999px;padding:4px 9px 4px 7px}
+#incluido .ic1-ok svg{width:11px;height:11px}
+#incluido .ic1-out>*,#incluido .ic1-chips>*{opacity:0;transform:translateY(6px) scale(.98);transition:opacity .22s var(--ic-ease),transform .22s var(--ic-ease)}
+#incluido .ic1-out>.ic1-chips{opacity:1;transform:none}
+#incluido .ic1-lk[data-st="done"] .ic1-out>*,#incluido .ic1-lk[data-st="done"] .ic1-chips>*{opacity:1;transform:none;transition-delay:calc(var(--i,0)*60ms)}
+#incluido .ic1-lk[data-st="done"] .ic1-out>.ic1-chips{transition-delay:0s}
+
+/* ---------- simulador ---------- */
+#incluido .ic1-sim{flex:1;padding:12px 18px 14px;font-size:14px;display:flex;flex-direction:column}
+#incluido .ic1-cap{font-size:12px;font-weight:600;color:var(--ic-muted);letter-spacing:.01em;padding:2px 0 6px}
+#incluido .ic1-row{display:flex;align-items:center;gap:10px;padding:7px 0;position:relative}
+#incluido .ic1-row::before{content:"";position:absolute;inset:1px -10px;border-radius:9px;background:var(--ic-accent-soft);opacity:0;transition:opacity .2s ease}
+#incluido .ic1-row.is-hl::before{opacity:1}
+#incluido .ic1-row>*{position:relative}
+#incluido .ic1-cb{flex:none;width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #c5cfdb;display:grid;place-items:center;color:#fff;position:relative}
+:root.dk #incluido .ic1-cb{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
+#incluido .ic1-cb::before{content:"";position:absolute;inset:0;border-radius:5px;background:var(--ic-accent);opacity:0;transform:scale(.6);transition:opacity .16s ease,transform .2s var(--ic-ease)}
+#incluido .ic1-cb svg{width:11px;height:11px;position:relative;opacity:0;transform:scale(.4);transition:opacity .14s ease,transform .22s var(--ic-ease)}
+#incluido .ic1-row.is-on .ic1-cb::before,#incluido .ic1-row.is-on .ic1-cb svg{opacity:1;transform:none}
+#incluido .ic1-lb{flex:1;min-width:0;display:flex;align-items:center;gap:8px;color:var(--ic-ink)}
+#incluido .ic1-pr{font-variant-numeric:tabular-nums;color:var(--ic-ink)}
+#incluido .ic1-row .ic1-lb,#incluido .ic1-row .ic1-pr{transition:opacity .2s ease}
+#incluido .ic1-row:not(.is-on) .ic1-lb,#incluido .ic1-row:not(.is-on) .ic1-pr{opacity:.55}
+#incluido .ic1-tag{font-size:11px;font-weight:600;color:var(--ic-muted);border:1px solid var(--ic-line);border-radius:999px;padding:1px 7px}
+#incluido .ic1-tot{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--ic-line);margin-top:auto;padding-top:12px}
+#incluido .ic1-tl{display:flex;flex-direction:column;gap:2px;color:var(--ic-ink-2)}
+#incluido .ic1-tl small{font-size:11.5px;color:var(--ic-muted)}
+#incluido .ic1-tv{position:relative}
+#incluido .ic1-num{font:800 22px/1 'Manrope',sans-serif;color:var(--ic-ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#incluido .ic1-dl{position:absolute;right:0;bottom:calc(100% + 6px);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ic-ok);background:var(--ic-ok-soft);border-radius:999px;padding:3px 8px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .2s var(--ic-ease),transform .2s var(--ic-ease)}
+#incluido .ic1-dl.is-minus{color:var(--ic-muted);background:var(--ic-chip-bg)}
+#incluido .ic1-dl.is-vis{opacity:1;transform:none}
+
+/* mobile */
+@media(max-width:860px){
+  #incluido{--ic-pad:22px}
+  #incluido .bento>[data-card][style*="span 7"],#incluido .bento>[data-card][style*="span 5"]{--ic-mock-h:0px}
+  #incluido .ic-lead{padding-bottom:0;text-align:center}
+}
+@media(max-width:480px){
+  #incluido .ic1-in{flex-direction:column}
+  #incluido .ic1-plate{align-self:flex-start}
+  #incluido .ic1-btn{min-height:44px}
+  #incluido .ic1-lk{padding:16px}
+  #incluido .ic1-sim{padding:12px 16px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  #incluido *,#incluido *::before,#incluido *::after{transition:none!important;animation:none!important}
+  #incluido .ic1-cur{display:none}
+}
+/* IC-AG1 CSS END */
+/* IC-AG2 CSS START */
+/* Cards passos / mensagens / avaliacoes / relatorios — product mocks. All selectors scoped to #incluido [data-card] .ic2-m */
+#incluido [data-card] .ic2-m{--e:cubic-bezier(.23,1,.32,1);--bg:#fff;--bd:rgba(11,29,54,.07);--tx:#0b1d36;--mu:#5b6470;--sf:#f2f5f9;--ln:#e4eaf1;--ac:#2f6fb5;--acs:rgba(47,111,181,.16);--gr:#14804f;--grb:#1f9d63;--grs:#e3f5eb;--am:#8a5a0f;--amd:#e0a030;--ams:#fbf0da;--st:#f5b83d;--ste:#dfe5ec;--btx:#fff;
+position:relative;box-sizing:border-box;height:184px;padding:14px;border-radius:16px;background:var(--bg);color:var(--tx);box-shadow:0 0 0 1px var(--bd),0 16px 32px -24px rgba(11,29,54,.35);overflow:hidden;text-align:left;font:500 12.5px/1.35 Inter,system-ui,sans-serif;letter-spacing:0;container-type:inline-size}
+:root.dk #incluido [data-card] .ic2-m{--bg:#0c182a;--bd:rgba(255,255,255,.08);--tx:#eef3f9;--mu:#9fb0c6;--sf:rgba(255,255,255,.055);--ln:rgba(255,255,255,.08);--ac:#5a9be0;--acs:rgba(142,193,240,.2);--gr:#5fdca0;--grb:#2fb877;--grs:rgba(63,208,138,.14);--am:#f3c56f;--amd:#f0b23d;--ams:rgba(245,184,61,.13);--ste:rgba(255,255,255,.13);box-shadow:0 0 0 1px var(--bd),0 22px 40px -28px rgba(0,0,0,.9)}
+#incluido [data-card] .ic2-m *{box-sizing:border-box}
+#incluido [data-card] .ic2-in{height:100%;display:flex;flex-direction:column;transition:opacity .28s ease}
+#incluido [data-card] .ic2-m.ic2-fade .ic2-in{opacity:0}
+#incluido [data-card] .ic2-m.ic2-snap .ic2-in *{transition:none!important}
+#incluido [data-card] .ic2-stack{display:grid}
+#incluido [data-card] .ic2-stack>*{grid-area:1/1}
+#incluido [data-card] .ic2-m b{font-weight:600}
+#incluido [data-card] .ic2-nt{display:flex;flex-direction:column;min-width:0;flex:1}
+#incluido [data-card] .ic2-nt>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#incluido [data-card] .ic2-nt>span{color:var(--mu);font-size:11.5px}
+
+/* step engine: [data-at]/[data-off] (JS adds .on/.past). Without JS or with reduced motion = final state */
+#incluido [data-card] .ic2-m [data-at],#incluido [data-card] .ic2-m [data-off]{transition:opacity .24s var(--e),transform .3s var(--e)}
+#incluido [data-card] .ic2-m [data-off]{opacity:0;transform:translateY(-6px)}
+#incluido [data-card] .ic2-m.ic2-js [data-at]:not(.on),#incluido [data-card] .ic2-m.ic2-js [data-off]:not(.on){opacity:0;transform:translateY(6px)}
+#incluido [data-card] .ic2-m.ic2-js [data-off].past{transform:translateY(-6px)}
+#incluido [data-card] .ic2-m.ic2-js .on{opacity:1;transform:none}
+
+/* shared button (press = scale .96) */
+#incluido [data-card] .ic2-btn{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;border-radius:9px;background:var(--ac);color:var(--btx);font-weight:600;font-size:12.5px;white-space:nowrap}
+#incluido [data-card] .ic2-press-me>*,#incluido [data-card] .ic2-press-me{transition:opacity .24s var(--e),transform .16s var(--e)}
+#incluido [data-card] .ic2-m.ic2-press .ic2-press-me{transform:scale(.95)!important}
+#incluido [data-card] .ic2-btn.ic2-sm{height:26px;padding:0 9px;border-radius:7px;font-size:11.5px;gap:5px;background:var(--acs);color:var(--tx)}
+:root.dk #incluido [data-card] .ic2-btn.ic2-sm{color:#cfe6ff}
+#incluido [data-card] .ic2-m.ic2-press .ic2-btn.ic2-sm{background:var(--ac);color:#fff}
+
+/* ---------- passos ---------- */
+#incluido [data-card="passos"] .ic2-seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#incluido [data-card="passos"] .ic2-seg>span{position:relative;height:5px;border-radius:9px;background:var(--ste);overflow:hidden}
+#incluido [data-card="passos"] .ic2-seg i{position:absolute;inset:0;border-radius:inherit}
+#incluido [data-card="passos"] .ic2-fill{background:var(--ac);transform-origin:left center}
+#incluido [data-card="passos"] .ic2-done{background:var(--grb)}
+#incluido [data-card="passos"] .ic2-m.ic2-js .ic2-fill:not(.on){opacity:1;transform:scaleX(0)}
+#incluido [data-card="passos"] .ic2-m .ic2-fill{transition:transform .36s var(--e)}
+#incluido [data-card="passos"] .ic2-m.ic2-js .ic2-done:not(.on){transform:none}
+#incluido [data-card="passos"] .ic2-done{transition:opacity .3s ease!important}
+#incluido [data-card="passos"] .ic2-seg>span:nth-child(2) .ic2-done{transition-delay:40ms!important}
+#incluido [data-card="passos"] .ic2-seg>span:nth-child(3) .ic2-done{transition-delay:80ms!important}
+#incluido [data-card="passos"] .ic2-seg>span:nth-child(4) .ic2-done{transition-delay:120ms!important}
+#incluido [data-card="passos"] .ic2-seg>span:nth-child(5) .ic2-done{transition-delay:160ms!important}
+#incluido [data-card="passos"] .ic2-scrs{margin-top:16px}
+#incluido [data-card="passos"] .ic2-scr{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#incluido [data-card="passos"] .ic2-eb{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-variant-numeric:tabular-nums}
+#incluido [data-card="passos"] .ic2-t{display:flex;align-items:center;gap:7px;margin-top:3px;font:700 17px/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.01em}
+#incluido [data-card="passos"] .ic2-chip{max-width:100%;margin-top:10px;padding:6px 10px;border-radius:8px;background:var(--sf);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#incluido [data-card="passos"] .ic2-chip-ok{background:var(--grs);color:var(--gr);font-weight:600}
+#incluido [data-card="passos"] .ic2-tick{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--grb);color:#fff;transition:transform .34s var(--e) .05s}
+#incluido [data-card="passos"] .ic2-tick svg{clip-path:inset(0 0 0 0);transition:clip-path .34s var(--e) .18s}
+#incluido [data-card="passos"] .ic2-m.ic2-js .ic2-scr:not(.on) .ic2-tick{transform:scale(.4)}
+#incluido [data-card="passos"] .ic2-m.ic2-js .ic2-scr:not(.on) .ic2-tick svg{clip-path:inset(0 100% 0 0)}
+#incluido [data-card="passos"] .ic2-foot{margin-top:auto}
+#incluido [data-card="passos"] .ic2-sent{display:flex;align-items:center;justify-content:center;gap:7px;height:32px;border-radius:9px;color:var(--gr);font-weight:600;background:var(--grs)}
+
+/* ---------- mensagens ---------- */
+#incluido [data-card="mensagens"] .ic2-msgs{gap:9px}
+#incluido [data-card="mensagens"] .ic2-app{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--acs);color:var(--ac)}
+:root.dk #incluido [data-card="mensagens"] .ic2-app{color:#8ec1f0}
+#incluido [data-card="mensagens"] .ic2-app-wa{background:var(--grs);color:var(--gr)!important}
+#incluido [data-card="mensagens"] .ic2-ntf{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:12px;background:var(--sf)}
+#incluido [data-card="mensagens"] .ic2-now{align-self:flex-start;font-size:11px;color:var(--mu)}
+#incluido [data-card="mensagens"] .ic2-m.ic2-js .ic2-ntf:not(.on){transform:translateY(-10px) scale(.97)}
+#incluido [data-card="mensagens"] .ic2-wa{display:flex;align-items:flex-end;gap:8px;padding-left:9px}
+#incluido [data-card="mensagens"] .ic2-bub{position:relative;display:block;flex:1;min-width:0;padding:7px 11px;color:#0b3d24;font-size:12.5px;line-height:1.38}
+:root.dk #incluido [data-card="mensagens"] .ic2-bub{color:#d8f7e6}
+#incluido [data-card="mensagens"] .ic2-bub-bg{position:absolute;inset:0;border-radius:13px 13px 13px 4px;background:#dcf5e6;clip-path:inset(0 0 0 0 round 13px 13px 13px 4px);transition:clip-path .32s var(--e)}
+:root.dk #incluido [data-card="mensagens"] .ic2-bub-bg{background:rgba(63,208,138,.16)}
+#incluido [data-card="mensagens"] .ic2-m.ic2-js[data-s="2"] .ic2-bub-bg{clip-path:inset(calc(100% - 28px) calc(100% - 50px) 0 0 round 13px 13px 13px 4px)}
+#incluido [data-card="mensagens"] .ic2-bub-t{position:relative;display:block}
+#incluido [data-card="mensagens"] .ic2-m.ic2-js .ic2-bub-t{transition-delay:.08s}
+#incluido [data-card="mensagens"] .ic2-dots{position:absolute;left:12px;bottom:11px;display:flex;gap:4px}
+#incluido [data-card="mensagens"] .ic2-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.35}
+#incluido [data-card="mensagens"] .ic2-dots.on i{animation:ic2-blink 1s ease-in-out infinite}
+#incluido [data-card="mensagens"] .ic2-dots.on i:nth-child(2){animation-delay:.16s}
+#incluido [data-card="mensagens"] .ic2-dots.on i:nth-child(3){animation-delay:.32s}
+#incluido [data-card="mensagens"] .ic2-m.ic2-js .ic2-dots:not(.on){transform:none}
+@keyframes ic2-blink{0%,100%{opacity:.3}40%{opacity:.9}}
+#incluido [data-card="mensagens"] .ic2-ping{margin-top:auto;align-self:flex-end;display:flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 10px;border-radius:999px;background:#0b1d36;color:#fff;font-size:12px;white-space:nowrap}
+#incluido [data-card="mensagens"] .ic2-ping span:last-child{color:rgba(255,255,255,.72)}
+:root.dk #incluido [data-card="mensagens"] .ic2-ping{background:#173a66;color:#fff}
+#incluido [data-card="mensagens"] .ic2-pdot{position:relative;flex:none;width:7px;height:7px;border-radius:50%;background:#5fdca0}
+#incluido [data-card="mensagens"] .ic2-pdot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#5fdca0;opacity:0}
+#incluido [data-card="mensagens"] .ic2-ping.on .ic2-pdot::after{animation:ic2-ring 1s var(--e) .2s 2}
+@keyframes ic2-ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.8);opacity:0}}
+
+/* ---------- avaliacoes ---------- */
+#incluido [data-card="avaliacoes"] .ic2-rh{display:flex;align-items:center;gap:9px}
+#incluido [data-card="avaliacoes"] .ic2-av{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acs);color:var(--ac);font:700 11px/1 Manrope,system-ui,sans-serif}
+:root.dk #incluido [data-card="avaliacoes"] .ic2-av{color:#8ec1f0}
+#incluido [data-card="avaliacoes"] .ic2-stars{display:flex;gap:3px;margin-top:12px}
+#incluido [data-card="avaliacoes"] .ic2-star{position:relative;width:17px;height:17px}
+#incluido [data-card="avaliacoes"] .ic2-star svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--ste)}
+#incluido [data-card="avaliacoes"] .ic2-star svg.ic2-sf{fill:var(--st);transition:opacity .2s ease calc(var(--i)*70ms),transform .32s var(--e) calc(var(--i)*70ms)}
+#incluido [data-card="avaliacoes"] .ic2-m.ic2-js .ic2-sf:not(.on){transform:scale(.3)}
+#incluido [data-card="avaliacoes"] .ic2-quote{margin-top:8px;font-size:12.5px;line-height:1.4;color:var(--tx);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+#incluido [data-card="avaliacoes"] .ic2-rf{margin-top:auto;display:flex;align-items:center;gap:8px}
+#incluido [data-card="avaliacoes"] .ic2-stat{flex:1;min-width:0;justify-items:start}
+#incluido [data-card="avaliacoes"] .ic2-pill{display:inline-flex;align-items:center;gap:6px;max-width:100%;height:26px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden}
+#incluido [data-card="avaliacoes"] .ic2-pill i{flex:none;width:6px;height:6px;border-radius:50%}
+#incluido [data-card="avaliacoes"] .ic2-pend{background:var(--ams);color:var(--am)}
+#incluido [data-card="avaliacoes"] .ic2-pend i{background:var(--amd)}
+#incluido [data-card="avaliacoes"] .ic2-pub{background:var(--grs);color:var(--gr)}
+#incluido [data-card="avaliacoes"] .ic2-pub i{background:var(--grb)}
+#incluido [data-card="avaliacoes"] .ic2-m.ic2-js .ic2-pill:not(.on){transform:scale(.94)}
+#incluido [data-card="avaliacoes"] .ic2-btn.ic2-sq{flex:none;width:30px;height:26px;border-radius:7px;background:var(--grb);padding:0}
+
+/* ---------- relatorios ---------- */
+#incluido [data-card="relatorios"] .ic2-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#incluido [data-card="relatorios"] .ic2-hd b{font:700 14px/1.2 Manrope,system-ui,sans-serif}
+#incluido [data-card="relatorios"] .ic2-bars{flex:1;min-height:0;display:flex;align-items:flex-end;gap:6px;margin-top:10px;padding-bottom:1px;border-bottom:1px solid var(--ln)}
+#incluido [data-card="relatorios"] .ic2-bars>span{flex:1;height:100%;display:flex;align-items:flex-end}
+#incluido [data-card="relatorios"] .ic2-bars i{display:block;width:100%;height:calc(var(--h)*100%);border-radius:4px 4px 2px 2px;background:var(--acs);transform-origin:bottom center}
+#incluido [data-card="relatorios"] .ic2-bars .ic2-cur i{background:var(--ac)}
+#incluido [data-card="relatorios"] .ic2-m .ic2-bars i{transition:transform .5s var(--e) calc(var(--i)*55ms),opacity .2s ease calc(var(--i)*55ms)}
+#incluido [data-card="relatorios"] .ic2-m.ic2-js .ic2-bars i:not(.on){opacity:1;transform:scaleY(0)}
+#incluido [data-card="relatorios"] .ic2-ax{display:flex;gap:6px;margin-top:5px;font-size:10.5px;color:var(--mu)}
+#incluido [data-card="relatorios"] .ic2-ax span{flex:1;text-align:center}
+#incluido [data-card="relatorios"] .ic2-ax .ic2-cur{color:var(--tx);font-weight:600}
+#incluido [data-card="relatorios"] .ic2-file{display:flex;align-items:center;gap:8px;margin-top:10px;height:34px;padding:0 9px 0 6px;border-radius:10px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln)}
+#incluido [data-card="relatorios"] .ic2-m.ic2-js .ic2-file:not(.on){transform:translateY(14px)}
+#incluido [data-card="relatorios"] .ic2-fi{flex:none;display:grid;place-items:center;height:22px;padding:0 5px;border-radius:5px;background:var(--grb);color:#fff;font:700 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.04em}
+#incluido [data-card="relatorios"] .ic2-fn{flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#incluido [data-card="relatorios"] .ic2-fok{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--grs);color:var(--gr)}
+#incluido [data-card="relatorios"] .ic2-m.ic2-js .ic2-fok:not(.on){transform:scale(.4)}
+
+/* narrow cards (860–1000 px viewports) */
+@container (max-width:190px){
+#incluido [data-card="relatorios"] .ic2-hd .ic2-btn>span{display:none}
+#incluido [data-card="avaliacoes"] .ic2-pill{padding:0 8px;font-size:11px}
+#incluido [data-card="mensagens"] .ic2-now{display:none}
+#incluido [data-card="passos"] .ic2-chip{font-size:12px}
+}
+/* stacked (mobile): a little more air */
+@media (max-width:860px){
+#incluido [data-card] .ic2-m{height:176px;padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+#incluido [data-card] .ic2-m *,#incluido [data-card] .ic2-m *::after{transition:none!important;animation:none!important}
+}
+/* IC-AG2 CSS END */
+/* IC-GLUE START: small cards use the shared section colours */
+#incluido [data-card] .ic2-m{--bg:var(--ic-panel-bg);--bd:var(--ic-panel-border);--tx:var(--ic-ink);--mu:var(--ic-muted);box-shadow:none;border:1px solid var(--ic-panel-border);box-shadow:var(--ic-panel-shadow)}
+:root.dk #incluido [data-card] .ic2-m{--bg:var(--ic-panel-bg);--bd:var(--ic-panel-border);--tx:var(--ic-ink);--mu:var(--ic-muted);box-shadow:var(--ic-panel-shadow)}
+@media(min-width:861px){
+#incluido [data-card="mensagens"] .ic2-now{display:none}
+#incluido [data-card="mensagens"] .ic2-ntf{padding:8px 7px;gap:8px}
+#incluido [data-card="mensagens"] .ic2-ntf b{font-size:12px;letter-spacing:-.01em}
+#incluido [data-card="relatorios"] .ic2-fn{font-size:11px;letter-spacing:-.02em}
+#incluido [data-card="relatorios"] .ic2-file{gap:6px;padding:0 6px}
+}
+@media(min-width:861px) and (max-width:1100px){#incluido .bento>[data-card][style*="span 3"]{grid-column:span 6!important}}
+#incluido .ic1-caret{margin-right:-4px}
+/* IC-GLUE END */
+</style>
 <script>try{var _t=localStorage.getItem('dp_theme');if(_t?_t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dk')}catch(e){}</script>
 </head>
 <body>
@@ -322,10 +637,17 @@ footer>div:last-child{justify-content:center!important;text-align:center}.tbar>d
 </div></div></section>
 
 <!-- TUDO INCLUÍDO -->
-<section class="tinc" style="background:#fff;color:#191c1f">
+<section class="tinc" id="incluido" style="background:#fff;color:#191c1f">
 <div style="max-width:1200px;margin:0 auto;padding:72px 24px">
-<div class="shd" style="margin-bottom:36px"><div><p class="eb">Tudo incluído</p><h2 class="h2x">O que vem com a plataforma.</h2></div><p style="color:#5b6470">Seis ferramentas num só painel, prontas no primeiro dia.</p></div>
-<div class="bento"><div style="grid-column:span 7"><span class="bico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"></rect><path d="M7 12h10"></path></svg></span><h3>Pesquisa por matrícula</h3><p>Marca, modelo, motor e medida dos pneus, a partir da matrícula.</p><div class="mock"><div style="background:#fff;border-radius:18px;padding:18px;color:#191c1f;box-shadow:0 16px 32px -24px rgba(11,29,54,.35)"><div style="display:flex;gap:10px;align-items:stretch;flex-wrap:wrap"><span style="display:flex;border:2px solid #0b1d36;border-radius:9px;overflow:hidden;font-family:Manrope,sans-serif"><span style="width:26px;background:#1f4fb8;color:#fff;font:700 11px/1 Inter,sans-serif;display:grid;place-items:end center;padding-bottom:6px">P</span><span style="padding:8px 16px;font-size:24px;font-weight:800;letter-spacing:.08em;color:#0b1d36">12-AB-34</span></span><span style="flex:1;min-width:120px;border-radius:9px;background:#2f6fb5;color:#fff;font-weight:600;display:grid;place-items:center;padding:0 16px">Procurar</span></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px"><span style="background:#f4f6f9;border-radius:999px;padding:6px 12px"><b>Renault Clio</b></span><span style="background:#f4f6f9;border-radius:999px;padding:6px 12px">1.5 dCi · 2017</span><span style="background:#f4f6f9;border-radius:999px;padding:6px 12px">Pneus 185/65 R15</span></div></div></div></div><div style="grid-column:span 5"><span class="bico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span><h3>Simulador de revisão e pneus</h3><p>Com IVA e os preços da oficina. Extras nunca pré-selecionados.</p><div class="mock"><div style="background:#fff;border-radius:18px;padding:12px 18px 16px;color:#191c1f;font-size:14px;box-shadow:0 16px 32px -24px rgba(11,29,54,.35)"><div style="display:flex;align-items:center;gap:10px;padding:8px 0;"><span style="flex:none;width:18px;height:18px;border-radius:5px;background:#2f6fb5;color:#fff;display:grid;place-items:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span style="flex:1">Revisão intermédia</span><span style="font-variant-numeric:tabular-nums">149,00 €</span></div><div style="display:flex;align-items:center;gap:10px;padding:8px 0;"><span style="flex:none;width:18px;height:18px;border-radius:5px;background:#2f6fb5;color:#fff;display:grid;place-items:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span style="flex:1">Filtro de habitáculo</span><span style="font-variant-numeric:tabular-nums">18,00 €</span></div><div style="display:flex;align-items:center;gap:10px;padding:8px 0;color:#8a94a3"><span style="flex:none;width:18px;height:18px;border-radius:5px;border:1.5px solid #c5cfdb"></span><span style="flex:1">Escovas limpa-vidros</span><span style="font-variant-numeric:tabular-nums">24,00 €</span></div><div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #e9eef4;margin-top:6px;padding-top:12px"><span style="color:#5b6470">Total com IVA</span><b style="font:800 22px Manrope,sans-serif;color:#0b1d36">205,41 €</b></div></div></div></div><div style="grid-column:span 3"><span class="bico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M3 9h18M8 2v4M16 2v4"></path></svg></span><h3>Marcação em 5 passos</h3><p>Carro, serviços, dia e hora, dados e confirmação.</p><div class="mock"><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px"><span style="height:6px;border-radius:9px;background:#3fd08a"></span><span style="height:6px;border-radius:9px;background:#3fd08a"></span><span style="height:6px;border-radius:9px;background:#3fd08a"></span><span style="height:6px;border-radius:9px;background:#dfe5ec"></span><span style="height:6px;border-radius:9px;background:#dfe5ec"></span></div><p style="margin-top:10px!important;font-size:13px!important;color:#5b6470!important">Passo 3 de 5 · Dia e hora</p></div></div><div style="grid-column:span 3"><span class="bico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.7A8 8 0 1 1 21 12z"></path></svg></span><h3>Email e WhatsApp</h3><p>Confirmação ao cliente e aviso à oficina a cada marcação.</p><div class="mock"><div style="display:inline-block;background:#e9f8ef;color:#0b3d24;border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:14px;line-height:1.4">Marcação confirmada para sexta às 09:00.</div></div></div><div style="grid-column:span 3"><span class="bico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"></path></svg></span><h3>Avaliações de clientes</h3><p>Deixadas depois do serviço e aprovadas pela oficina.</p><div class="mock"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="color:#f5b83d;font-size:18px;letter-spacing:2px" aria-hidden="true">★★★★★</span><span style="font-size:12px;font-weight:600;color:#1d4e89;background:#fff;border-radius:999px;padding:4px 10px">A aguardar aprovação</span></div></div></div><div style="grid-column:span 3"><span class="bico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg></span><h3>Relatórios e exportação</h3><p>Relatórios da faturação e exportação dos dados em CSV.</p><div class="mock"><div style="display:flex;align-items:end;gap:6px;height:44px" aria-hidden="true"><span style="flex:1;height:38%;border-radius:5px 5px 2px 2px;background:rgba(47,111,181,.22)"></span><span style="flex:1;height:55%;border-radius:5px 5px 2px 2px;background:rgba(47,111,181,.22)"></span><span style="flex:1;height:46%;border-radius:5px 5px 2px 2px;background:rgba(47,111,181,.22)"></span><span style="flex:1;height:70%;border-radius:5px 5px 2px 2px;background:rgba(47,111,181,.22)"></span><span style="flex:1;height:62%;border-radius:5px 5px 2px 2px;background:rgba(47,111,181,.22)"></span><span style="flex:1;height:92%;border-radius:5px 5px 2px 2px;background:#2f6fb5"></span></div></div></div></div></div></section>
+<div class="shd ic-hd"><div><p class="eb">Tudo incluído</p><h2 class="h2x">O que vem com a plataforma.</h2></div><p class="ic-lead">Seis ferramentas num só painel, prontas no primeiro dia.</p></div>
+<div class="bento">
+<!-- IC matricula START --><div data-card="matricula" style="grid-column:span 7"><span class="bico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"></rect><path d="M7 12h10"></path></svg></span><h3>Pesquisa por matrícula</h3><p>Marca, modelo, motor e medida dos pneus, a partir da matrícula.</p><div class="mock ic-mock ic1-mm" aria-hidden="true"><div class="ic-panel ic1-lk" data-st="done"><div class="ic1-in"><span class="ic1-plate"><span class="ic1-eu"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffd84d" stroke-width="3" stroke-dasharray="1 5.28" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle></svg>P</span><span class="ic1-pt"><span class="ic1-ghost">12-AB-34</span><span class="ic1-live"><span class="ic1-txt">12-AB-34</span><i class="ic1-caret"></i></span></span></span><span class="ic1-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><span>Procurar</span></span></div><div class="ic1-res"><div class="ic1-skel"><div class="ic1-sk-h"><i class="ic1-sk" style="width:28px;height:28px;border-radius:8px"></i><i class="ic1-sk" style="width:120px"></i></div><div class="ic1-sk-r"><i class="ic1-sk" style="width:116px;height:30px"></i><i class="ic1-sk" style="width:86px;height:30px"></i><i class="ic1-sk" style="width:142px;height:30px"></i></div></div><div class="ic1-out"><div class="ic1-car" style="--i:0"><span class="ic1-cico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-4l2-5.2A2 2 0 0 1 7.9 5.500h8.200A2 2 0 0 1 18 6.800l2 5.200v4M4 12h16M4 16h16v2.500h-3V16M7 16v2.500H4V16"></path></svg></span><b>Renault Clio</b><span class="ic1-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span>Encontrado</span></span></div><div class="ic1-chips"><span class="ic-chip" style="--i:1"><em>Motor</em>1.5 dCi</span><span class="ic-chip" style="--i:2"><em>Ano</em>2017</span><span class="ic-chip" style="--i:3"><em>Pneus</em>185/65 R15</span></div></div></div></div><svg class="ic1-cur" width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l14 8.500-6.200 1.300L9.500 19z" fill="#0b1d36" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"></path></svg></div></div><!-- IC matricula END -->
+<!-- IC simulador START --><div data-card="simulador" style="grid-column:span 5"><span class="bico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6.500A7 7 0 1 0 18 17.500M3.500 10.500H13M3.500 13.500H12"></path></svg></span><h3>Simulador de revisão e pneus</h3><p>Com IVA e os preços da oficina. Extras nunca pré-selecionados.</p><div class="mock ic-mock ic1-sm" aria-hidden="true"><div class="ic-panel ic1-sim"><div class="ic1-row is-on"><span class="ic1-cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="ic1-lb">Revisão intermédia</span><span class="ic1-pr">149,00 €</span></div><div class="ic1-row is-on"><span class="ic1-cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="ic1-lb">Filtro de habitáculo</span><span class="ic1-pr">18,00 €</span></div><div class="ic1-row ic1-x"><span class="ic1-cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="ic1-lb"><span>Escovas limpa-vidros</span><span class="ic1-tag">Extra</span></span><span class="ic1-pr">24,00 €</span></div><div class="ic1-tot"><span class="ic1-tl"><span>Total com IVA</span><small>IVA 23% incluído</small></span><span class="ic1-tv"><span class="ic1-dl">+24,00 €</span><span class="ic1-num">167,00 €</span></span></div></div><svg class="ic1-cur" width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l14 8.500-6.200 1.300L9.500 19z" fill="#0b1d36" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"></path></svg></div></div><!-- IC simulador END -->
+<!-- IC passos START --><div data-card="passos" style="grid-column:span 3"><span class="bico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M3 9h18M8 2v4M16 2v4"></path></svg></span><h3>Marcação em 5 passos</h3><p>Carro, serviços, dia e hora, dados e confirmação.</p><div class="mock" aria-hidden="true"><div class="ic2-m" data-ic2="passos"><div class="ic2-in"><div class="ic2-seg"><span><i class="ic2-fill" data-at="1"></i><i class="ic2-done" data-at="5"></i></span><span><i class="ic2-fill" data-at="2"></i><i class="ic2-done" data-at="5"></i></span><span><i class="ic2-fill" data-at="3"></i><i class="ic2-done" data-at="5"></i></span><span><i class="ic2-fill" data-at="4"></i><i class="ic2-done" data-at="5"></i></span><span><i class="ic2-fill" data-at="5"></i><i class="ic2-done" data-at="5"></i></span></div><div class="ic2-stack ic2-scrs"><div class="ic2-scr" data-off="2"><span class="ic2-eb">Passo 1 de 5</span><b class="ic2-t">Carro</b><span class="ic2-chip">12-AB-34 · Renault Clio</span></div><div class="ic2-scr" data-at="2" data-off="3"><span class="ic2-eb">Passo 2 de 5</span><b class="ic2-t">Serviços</b><span class="ic2-chip">Revisão intermédia</span></div><div class="ic2-scr" data-at="3" data-off="4"><span class="ic2-eb">Passo 3 de 5</span><b class="ic2-t">Dia e hora</b><span class="ic2-chip">Sexta, 09:00</span></div><div class="ic2-scr" data-at="4" data-off="5"><span class="ic2-eb">Passo 4 de 5</span><b class="ic2-t">Dados</b><span class="ic2-chip">Ana Silva · 912 ••• •••</span></div><div class="ic2-scr" data-at="5"><span class="ic2-eb">Passo 5 de 5</span><b class="ic2-t"><span class="ic2-tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>Confirmado</b><span class="ic2-chip ic2-chip-ok">Sexta, 09:00 · Revisão</span></div></div><div class="ic2-stack ic2-foot"><span class="ic2-btn ic2-press-me" data-off="5"><span class="ic2-stack"><span data-off="4">Seguinte</span><span data-at="4" data-off="5">Confirmar marcação</span></span></span><span class="ic2-sent" data-at="5"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Confirmação enviada</span></div></div></div></div></div><!-- IC passos END -->
+<!-- IC mensagens START --><div data-card="mensagens" style="grid-column:span 3"><span class="bico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.7A8 8 0 1 1 21 12z"></path></svg></span><h3>Email e WhatsApp</h3><p>Confirmação ao cliente e aviso à oficina a cada marcação.</p><div class="mock" aria-hidden="true"><div class="ic2-m" data-ic2="mensagens"><div class="ic2-in ic2-msgs"><div class="ic2-ntf" data-at="1"><span class="ic2-app"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><span class="ic2-nt"><b>Marcação confirmada</b><span>Email · sexta, 09:00</span></span><span class="ic2-now">agora</span></div><div class="ic2-wa" data-at="2"><span class="ic2-app ic2-app-wa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.7A8 8 0 1 1 21 12z"></path></svg></span><span class="ic2-bub"><span class="ic2-bub-bg"></span><span class="ic2-dots" data-at="2" data-off="3"><i></i><i></i><i></i></span><span class="ic2-bub-t" data-at="3">Olá! Fica marcado para sexta às 09:00.</span></span></div><div class="ic2-ping" data-at="4"><span class="ic2-pdot"></span><b>Oficina</b><span>· Nova marcação</span></div></div></div></div></div><!-- IC mensagens END -->
+<!-- IC avaliacoes START --><div data-card="avaliacoes" style="grid-column:span 3"><span class="bico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"></path></svg></span><h3>Avaliações de clientes</h3><p>Deixadas depois do serviço e aprovadas pela oficina.</p><div class="mock" aria-hidden="true"><div class="ic2-m" data-ic2="avaliacoes"><div class="ic2-in ic2-rev"><div class="ic2-rh"><span class="ic2-av">JM</span><span class="ic2-nt"><b>João M.</b><span>Revisão · 12-AB-34</span></span></div><div class="ic2-stars"><span class="ic2-star" style="--i:0"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"></path></svg><svg class="ic2-sf" data-at="1" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"></path></svg></span><span class="ic2-star" style="--i:1"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"></path></svg><svg class="ic2-sf" data-at="1" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"></path></svg></span><span class="ic2-star" style="--i:2"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"></path></svg><svg class="ic2-sf" data-at="1" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"></path></svg></span><span class="ic2-star" style="--i:3"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"></path></svg><svg class="ic2-sf" data-at="1" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"></path></svg></span><span class="ic2-star" style="--i:4"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"></path></svg><svg class="ic2-sf" data-at="1" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"></path></svg></span></div><div class="ic2-quote" data-at="2">Rápidos e explicaram tudo antes de avançar.</div><div class="ic2-rf"><span class="ic2-stack ic2-stat"><span class="ic2-pill ic2-pend" data-off="3"><i></i>A aguardar aprovação</span><span class="ic2-pill ic2-pub" data-at="3"><i></i>Publicada no site</span></span><span class="ic2-btn ic2-sq ic2-press-me" data-off="3" title="Aprovar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></div></div></div></div></div><!-- IC avaliacoes END -->
+<!-- IC relatorios START --><div data-card="relatorios" style="grid-column:span 3"><span class="bico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg></span><h3>Relatórios e exportação</h3><p>Relatórios da faturação e exportação dos dados em CSV.</p><div class="mock" aria-hidden="true"><div class="ic2-m" data-ic2="relatorios"><div class="ic2-in ic2-rep"><div class="ic2-hd"><b>Faturação</b><span class="ic2-btn ic2-sm ic2-press-me"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg><span>Exportar</span> CSV</span></div><div class="ic2-bars"><span style="--i:0;--h:.42"><i data-at="1"></i></span><span style="--i:1;--h:.58"><i data-at="1"></i></span><span style="--i:2;--h:.5"><i data-at="1"></i></span><span style="--i:3;--h:.72"><i data-at="1"></i></span><span style="--i:4;--h:.64"><i data-at="1"></i></span><span class="ic2-cur" style="--i:5;--h:.94"><i data-at="1"></i></span></div><div class="ic2-ax"><span>Jul</span><span>Ago</span><span>Set</span><span>Out</span><span>Nov</span><span class="ic2-cur">Dez</span></div><div class="ic2-file" data-at="2"><span class="ic2-fi">CSV</span><span class="ic2-fn">faturacao-dez.csv</span><span class="ic2-fok" data-at="3"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></div></div></div></div></div><!-- IC relatorios END -->
+</div></div></section>
 
 <!-- COMO FUNCIONA -->
 <section id="como" style="background:#f4f6f9">
@@ -431,7 +753,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()
 </script>
 <script>
 (function(){
-var EN={"Software para oficinas automóveis": "Software for car repair shops", "Avaliações de clientes": "Customer reviews", "Desde 39 €/mês + instalação · Valores sem IVA ·": "From €39/month + setup · Prices exclude VAT ·", "Desde 39 €/mês + instalação · Valores sem IVA": "From €39/month + setup · Prices exclude VAT", "Comparação geral por tipo de solução. Cada fornecedor tem funcionalidades diferentes.": "General comparison by type of solution. Each provider has different features.", "Produto": "Product", "Como funciona": "How it works", "Comparar": "Compare", "Preços": "Pricing", "Perguntas": "FAQ", "Entrar": "Sign in", "Pedir demonstração": "Book a demo", "Oficina Digital · Software para oficinas automóveis": "Oficina Digital · Software for car repair shops", "Site, marcações e agenda para a sua oficina.": "Website, bookings and scheduling for your garage.", "A Oficina Digital dá à sua oficina um site com a sua marca, onde o cliente escreve a matrícula, vê o preço e marca a hora. No painel, gere a agenda, a equipa e os clientes.": "Oficina Digital gives your garage a branded website where customers enter their plate, see the price and book a time. In the dashboard you manage the schedule, the team and your customers.", "Site com a marca da oficina": "Website with your garage's brand", "Simulador de preços com IVA": "Price simulator with VAT", "Marcação online": "Online booking", "Painel com agenda e equipa": "Dashboard with schedule and team", "Ver o produto": "See the product", "Desde 39 € por mês · Valores sem IVA ·": "From €39 a month · Prices exclude VAT ·", "Desde 39 € por mês · Valores sem IVA": "From €39 a month · Prices exclude VAT", "Explorar a demonstração →": "Explore the demo →", "Nova marcação · Revisão": "New booking · Service", "Amanhã, 09:00 · marcada às 23:14": "Tomorrow, 09:00 · booked at 23:14", "Agora": "Now", "Dados na União Europeia": "Data stored in the EU", "Cada oficina vê só os seus dados": "Each garage sees only its own data", "Feito para telemóvel": "Built for mobile", "Onde os clientes procuram": "Where customers search", "4 línguas": "4 languages", "Português, inglês, francês, alemão": "Portuguese, English, French, German", "Acessos por papel": "Role-based access", "Dono, receção e mecânico": "Owner, front desk and mechanic", "A Oficina Digital": "Oficina Digital", "Um site que atende,": "A website that answers,", "mostra o preço e marca por si.": "shows the price and books for you.", "Três coisas que a plataforma faz por si enquanto a equipa trabalha nos carros.": "Three things the platform does for you while your team works on the cars.", "Ver como funciona": "See how it works", "Marcações a qualquer hora": "Bookings at any time", "O cliente escolhe o serviço e a hora no site da oficina, sem telefonar. A marcação chega ao painel com o carro e o contacto.": "Customers pick the service and the time on your website, without calling. The booking reaches your dashboard with the car and contact details.", "Aberto 24 horas, também ao fim de semana": "Open 24 hours, weekends too", "Preço antes de marcar": "Price before booking", "O simulador calcula a revisão e os pneus pela matrícula, com IVA e com os preços que a oficina define.": "The simulator prices the service and tyres from the plate, with VAT and the prices your garage sets.", "O cliente decide sem pedir orçamento": "Customers decide without asking for a quote", "Uma agenda para toda a equipa": "One schedule for the whole team", "A receção e os mecânicos veem o mesmo dia, hora a hora. Para remarcar, basta arrastar.": "Front desk and mechanics see the same day, hour by hour. To reschedule, just drag.", "Cada mecânico sabe que carro vem a seguir": "Every mechanic knows which car is next", "O produto": "The product", "Veja a plataforma pelos olhos de quem a usa.": "See the platform through the eyes of those who use it.", "O cliente marca, o dono gere e a equipa sabe que carro vem a seguir.": "The customer books, the owner manages and the team knows which car is next.", "Para o cliente": "For customers", "Para o dono": "For the owner", "Para a equipa": "For the team", "O cliente vê o preço e escolhe a hora sem telefonar.": "Customers see the price and pick a time without calling.", "Escreve a matrícula, escolhe os serviços e vê o orçamento a mudar a cada escolha.": "They enter the plate, choose services and watch the quote update with each choice.", "Carro identificado pela matrícula": "Car identified from the plate", "Revisão oficial, intermédia ou completa, com IVA": "Manufacturer, interim or full service, with VAT", "Só aparecem as horas livres da oficina": "Only your free time slots are shown", "O dono muda preços, horário e fotos sem pedir a ninguém.": "The owner changes prices, hours and photos without asking anyone.", "Logótipo, cores, textos, fotos ou vídeo do topo, preços, horário e equipa: tudo no painel.": "Logo, colours, text, header photos or video, prices, hours and team: all in the dashboard.", "Resumo do dia e faturação do mês": "Daily summary and monthly revenue", "Agenda semanal: arrastar para remarcar": "Weekly schedule: drag to reschedule", "Clientes, viaturas, relatórios e exportação": "Customers, vehicles, reports and export", "A equipa vê só o que precisa.": "The team sees only what it needs.", "O dono escolhe o que a receção e os mecânicos podem ver e fazer.": "The owner decides what the front desk and mechanics can see and do.", "Receção:": "Front desk:", "confirma, remarca e atribui mecânicos": "confirms, reschedules and assigns mechanics", "Mecânico:": "Mechanic:", "“O meu dia”, com os carros por hora": "“My day”, with cars by the hour", "Cliente:": "Customer:", "a sua conta, com carros e marcações": "their account, with cars and bookings", "Tudo incluído": "All included", "O que vem com a plataforma.": "What comes with the platform.", "Seis ferramentas num só painel, prontas no primeiro dia.": "Six tools in one dashboard, ready on day one.", "Pesquisa por matrícula": "Plate lookup", "Marca, modelo, motor e medida dos pneus, a partir da matrícula.": "Make, model, engine and tyre size, from the plate.", "Procurar": "Search", "Pneus 185/65 R15": "Tyres 185/65 R15", "Simulador de revisão e pneus": "Service and tyre simulator", "Com IVA e os preços da oficina. Extras nunca pré-selecionados.": "With VAT and your garage's prices. Extras are never pre-selected.", "Revisão intermédia": "Interim service", "Filtro de habitáculo": "Cabin filter", "Escovas limpa-vidros": "Wiper blades", "Total com IVA": "Total incl. VAT", "Marcação em 5 passos": "Booking in 5 steps", "Carro, serviços, dia e hora, dados e confirmação.": "Car, services, date and time, details and confirmation.", "Passo 3 de 5 · Dia e hora": "Step 3 of 5 · Date and time", "Email e WhatsApp": "Email and WhatsApp", "Confirmação ao cliente e aviso à oficina a cada marcação.": "Confirmation to the customer and an alert to the garage for every booking.", "Marcação confirmada para sexta às 09:00.": "Booking confirmed for Friday at 09:00.", "Avaliações verificadas": "Verified reviews", "Deixadas depois do serviço e aprovadas pela oficina.": "Left after the service and approved by the garage.", "A aguardar aprovação": "Awaiting approval", "Relatórios e exportação": "Reports and export", "Relatórios da faturação e exportação dos dados em CSV.": "Revenue reports and CSV data export.", "No ar no mesmo dia.": "Live the same day.", "O dono entra com o seu email, preenche um guia de três passos e o site passa a mostrar o nome, os contactos e o logótipo da oficina.": "The owner signs in with their email, completes a three-step guide and the website shows the garage's name, contacts and logo.", "Criamos a sua oficina": "We set up your garage", "Recebe o endereço do site e entra com o seu email.": "You get the website address and sign in with your email.", "Preenche o guia de início": "Complete the setup guide", "Nome, contactos, morada, logótipo e cor dos botões. Cerca de dois minutos.": "Name, contacts, address, logo and button colour. About two minutes.", "Começa a receber marcações": "Start receiving bookings", "Ajuste preços, horário, equipa e fotos quando quiser.": "Adjust prices, hours, team and photos whenever you like.", "Marcar uma demonstração": "Book a demo", "Compare com as alternativas.": "Compare with the alternatives.", "O que a oficina recebe em cada tipo de solução.": "What your garage gets with each type of solution.", "Comparação entre a Oficina Digital, ferramentas só de marcações e software de gestão de oficina": "Comparison between Oficina Digital, booking-only tools and garage management software", "Funcionalidade": "Feature", "Só marcações": "Booking only", "Software de oficina": "Garage software", "Sim": "Yes", "Não": "No", "Preço da revisão antes de marcar": "Service price before booking", "Raramente": "Rarely", "Marcação online pelo cliente": "Online booking by customers", "Às vezes": "Sometimes", "Agenda e equipa com papéis": "Schedule and team roles", "Básico": "Basic", "Mensalidade de referência": "Typical monthly fee", "desde 39 €": "from €39", "cerca de 15 a 90 €": "about €15 to €90", "desde cerca de 169 €": "from about €169", "Valores de referência do mercado, sem IVA. Variam por fornecedor.": "Typical market prices, excluding VAT. They vary by provider.", "Escolha o plano pelo tamanho da oficina.": "Choose the plan that fits your garage.", "Paga a instalação uma vez e depois uma mensalidade. Valores sem IVA.": "A one-off setup fee, then a monthly fee. Prices exclude VAT.", "Essencial": "Essential", "Para começar a receber marcações online.": "To start taking bookings online.", "/mês": "/month", "+ 490 € de instalação": "+ €490 setup", "Escolher Essencial": "Choose Essential", "Simulador e marcações online": "Simulator and online bookings", "Emails e WhatsApp": "Emails and WhatsApp", "Painel com agenda": "Dashboard with schedule", "Profissional": "Professional", "Recomendado": "Recommended", "Para a oficina que quer o pacote completo.": "For the garage that wants the full package.", "+ 990 € de instalação": "+ €990 setup", "Escolher Profissional": "Choose Professional", "Tudo do Essencial": "Everything in Essential", "Relatórios e avaliações": "Reports and reviews", "Equipa com papéis": "Team roles", "Design personalizado e domínio próprio": "Custom design and your own domain", "À medida": "Custom", "Para grupos e necessidades próprias.": "For groups and specific needs.", "+ desde 2 500 € de instalação": "+ setup from €2,500", "Falar connosco": "Talk to us", "Tudo do Profissional": "Everything in Professional", "Várias oficinas": "Multiple garages", "Integrações com faturação e peças": "Invoicing and parts integrations", "Funcionalidades novas": "New features", "Perguntas frequentes": "Frequently asked questions", "O que os donos de oficinas mais perguntam antes de começar.": "What garage owners ask most before getting started.", "Não encontra a resposta?": "Can't find the answer?", "Respondemos a qualquer dúvida.": "We'll answer any question.", "Fale connosco": "Contact us", "Preciso de saber programar?": "Do I need to know how to code?", "Não. Muda o logótipo, as cores, os textos, as fotos, os preços e o horário no painel.": "No. You change the logo, colours, text, photos, prices and hours in the dashboard.", "Posso usar o domínio da minha oficina?": "Can I use my garage's domain?", "Sim, a partir do plano Profissional.": "Yes, from the Professional plan.", "Onde ficam os dados dos meus clientes?": "Where is my customers' data stored?", "Numa base de dados em servidores na União Europeia. Cada oficina vê só os seus dados, e cada pessoa da equipa só vê o que o seu papel permite.": "In a database on servers in the European Union. Each garage sees only its own data, and each team member sees only what their role allows.", "Os preços do simulador são os da minha oficina?": "Are the simulator prices my garage's prices?", "Sim. Cada serviço tem o valor que a oficina define em Serviços e preços, e pode ser desligado se não o faz.": "Yes. Each service has the price your garage sets in Services and prices, and you can switch off any you don't offer.", "E se tiver mais do que uma oficina?": "What if I have more than one garage?", "O plano À medida junta várias oficinas, cada uma com o seu site e a sua agenda.": "The Custom plan brings several garages together, each with its own website and schedule.", "Demonstração": "Demo", "Veja o site com o nome da sua oficina.": "See the website with your garage's name.", "Na demonstração preparamos o site e o painel com o nome da sua oficina, para ver como fica antes de decidir.": "For the demo we set up the website and dashboard with your garage's name, so you can see it before you decide.", "O site com o seu logótipo e as suas cores": "The website with your logo and colours", "O simulador com os seus preços": "The simulator with your prices", "O painel que a sua equipa vai usar": "The dashboard your team will use", "Prefere WhatsApp? Fale connosco": "Prefer WhatsApp? Message us", "Nome": "Name", "Nome da oficina": "Garage name", "Telefone": "Phone", "Email": "Email", "Site, simulador e marcações para oficinas automóveis.": "Website, simulator and bookings for car repair shops.", "Funcionalidades": "Features", "Contacto": "Contact", "[EMAIL DE CONTACTO]": "[CONTACT EMAIL]", "[TELEFONE]": "[PHONE]", "[Política de privacidade] · [Termos]": "[Privacy policy] · [Terms]", "Para donos e equipas das oficinas. Abrimos o painel certo para a sua conta.": "For garage owners and staff. We open the right dashboard for your account.", "Palavra-passe": "Password", "Esqueci-me da palavra-passe": "I forgot my password", "Voltar": "Back", "É cliente de uma oficina? Entre no site da sua oficina.": "Are you a garage customer? Sign in on your garage's website.", "Língua: português": "Language: English", "Mudar para modo escuro": "Switch to dark mode", "Mudar para modo claro": "Switch to light mode", "Página inicial do site de uma oficina, com o simulador de marcação": "A garage website's home page, with the booking simulator", "O mesmo site num telemóvel": "The same website on a phone", "Notificação: nova marcação de revisão para amanhã às 09:00, marcada às 23:14": "Notification: new service booking for tomorrow at 09:00, booked at 23:14", "Partes do produto": "Product areas", "Simulador: escolha de serviços com orçamento da revisão": "Simulator: choosing services with a service quote", "Painel da oficina: separador Design com o logótipo": "Garage dashboard: Design tab with the logo", "O site da oficina num telemóvel": "The garage website on a phone", "Guia de início: passo do logótipo e da cor dos botões": "Setup guide: logo and button colour step", "Fechar": "Close", "Oficina Digital — site e marcações para oficinas": "Oficina Digital — website and bookings for garages"};
+var EN={"Encontrado": "Found", "Motor": "Engine", "Ano": "Year", "Pneus": "Tyres", "IVA 23% incluído": "23% VAT included", "Passo 1 de 5": "Step 1 of 5", "Passo 2 de 5": "Step 2 of 5", "Passo 3 de 5": "Step 3 of 5", "Passo 4 de 5": "Step 4 of 5", "Passo 5 de 5": "Step 5 of 5", "Carro": "Car", "Serviços": "Services", "Dia e hora": "Date and time", "Sexta, 09:00": "Friday, 09:00", "Dados": "Details", "Confirmado": "Confirmed", "Sexta, 09:00 · Revisão": "Friday, 09:00 · Service", "Seguinte": "Next", "Confirmar marcação": "Confirm booking", "Confirmação enviada": "Confirmation sent", "Marcação confirmada": "Booking confirmed", "Email · sexta, 09:00": "Email · Friday, 09:00", "agora": "now", "Olá! Fica marcado para sexta às 09:00.": "Hi! You're booked for Friday at 09:00.", "Oficina": "Garage", "· Nova marcação": "· New booking", "Revisão · 12-AB-34": "Service · 12-AB-34", "Rápidos e explicaram tudo antes de avançar.": "Quick, and they explained everything first.", "Publicada no site": "Published on site", "Aprovar": "Approve", "Faturação": "Revenue", "Exportar": "Export", "Ago": "Aug", "Set": "Sep", "Out": "Oct", "Dez": "Dec", "Software para oficinas automóveis": "Software for car repair shops", "Avaliações de clientes": "Customer reviews", "Desde 39 €/mês + instalação · Valores sem IVA ·": "From €39/month + setup · Prices exclude VAT ·", "Desde 39 €/mês + instalação · Valores sem IVA": "From €39/month + setup · Prices exclude VAT", "Comparação geral por tipo de solução. Cada fornecedor tem funcionalidades diferentes.": "General comparison by type of solution. Each provider has different features.", "Produto": "Product", "Como funciona": "How it works", "Comparar": "Compare", "Preços": "Pricing", "Perguntas": "FAQ", "Entrar": "Sign in", "Pedir demonstração": "Book a demo", "Oficina Digital · Software para oficinas automóveis": "Oficina Digital · Software for car repair shops", "Site, marcações e agenda para a sua oficina.": "Website, bookings and scheduling for your garage.", "A Oficina Digital dá à sua oficina um site com a sua marca, onde o cliente escreve a matrícula, vê o preço e marca a hora. No painel, gere a agenda, a equipa e os clientes.": "Oficina Digital gives your garage a branded website where customers enter their plate, see the price and book a time. In the dashboard you manage the schedule, the team and your customers.", "Site com a marca da oficina": "Website with your garage's brand", "Simulador de preços com IVA": "Price simulator with VAT", "Marcação online": "Online booking", "Painel com agenda e equipa": "Dashboard with schedule and team", "Ver o produto": "See the product", "Desde 39 € por mês · Valores sem IVA ·": "From €39 a month · Prices exclude VAT ·", "Desde 39 € por mês · Valores sem IVA": "From €39 a month · Prices exclude VAT", "Explorar a demonstração →": "Explore the demo →", "Nova marcação · Revisão": "New booking · Service", "Amanhã, 09:00 · marcada às 23:14": "Tomorrow, 09:00 · booked at 23:14", "Agora": "Now", "Dados na União Europeia": "Data stored in the EU", "Cada oficina vê só os seus dados": "Each garage sees only its own data", "Feito para telemóvel": "Built for mobile", "Onde os clientes procuram": "Where customers search", "4 línguas": "4 languages", "Português, inglês, francês, alemão": "Portuguese, English, French, German", "Acessos por papel": "Role-based access", "Dono, receção e mecânico": "Owner, front desk and mechanic", "A Oficina Digital": "Oficina Digital", "Um site que atende,": "A website that answers,", "mostra o preço e marca por si.": "shows the price and books for you.", "Três coisas que a plataforma faz por si enquanto a equipa trabalha nos carros.": "Three things the platform does for you while your team works on the cars.", "Ver como funciona": "See how it works", "Marcações a qualquer hora": "Bookings at any time", "O cliente escolhe o serviço e a hora no site da oficina, sem telefonar. A marcação chega ao painel com o carro e o contacto.": "Customers pick the service and the time on your website, without calling. The booking reaches your dashboard with the car and contact details.", "Aberto 24 horas, também ao fim de semana": "Open 24 hours, weekends too", "Preço antes de marcar": "Price before booking", "O simulador calcula a revisão e os pneus pela matrícula, com IVA e com os preços que a oficina define.": "The simulator prices the service and tyres from the plate, with VAT and the prices your garage sets.", "O cliente decide sem pedir orçamento": "Customers decide without asking for a quote", "Uma agenda para toda a equipa": "One schedule for the whole team", "A receção e os mecânicos veem o mesmo dia, hora a hora. Para remarcar, basta arrastar.": "Front desk and mechanics see the same day, hour by hour. To reschedule, just drag.", "Cada mecânico sabe que carro vem a seguir": "Every mechanic knows which car is next", "O produto": "The product", "Veja a plataforma pelos olhos de quem a usa.": "See the platform through the eyes of those who use it.", "O cliente marca, o dono gere e a equipa sabe que carro vem a seguir.": "The customer books, the owner manages and the team knows which car is next.", "Para o cliente": "For customers", "Para o dono": "For the owner", "Para a equipa": "For the team", "O cliente vê o preço e escolhe a hora sem telefonar.": "Customers see the price and pick a time without calling.", "Escreve a matrícula, escolhe os serviços e vê o orçamento a mudar a cada escolha.": "They enter the plate, choose services and watch the quote update with each choice.", "Carro identificado pela matrícula": "Car identified from the plate", "Revisão oficial, intermédia ou completa, com IVA": "Manufacturer, interim or full service, with VAT", "Só aparecem as horas livres da oficina": "Only your free time slots are shown", "O dono muda preços, horário e fotos sem pedir a ninguém.": "The owner changes prices, hours and photos without asking anyone.", "Logótipo, cores, textos, fotos ou vídeo do topo, preços, horário e equipa: tudo no painel.": "Logo, colours, text, header photos or video, prices, hours and team: all in the dashboard.", "Resumo do dia e faturação do mês": "Daily summary and monthly revenue", "Agenda semanal: arrastar para remarcar": "Weekly schedule: drag to reschedule", "Clientes, viaturas, relatórios e exportação": "Customers, vehicles, reports and export", "A equipa vê só o que precisa.": "The team sees only what it needs.", "O dono escolhe o que a receção e os mecânicos podem ver e fazer.": "The owner decides what the front desk and mechanics can see and do.", "Receção:": "Front desk:", "confirma, remarca e atribui mecânicos": "confirms, reschedules and assigns mechanics", "Mecânico:": "Mechanic:", "“O meu dia”, com os carros por hora": "“My day”, with cars by the hour", "Cliente:": "Customer:", "a sua conta, com carros e marcações": "their account, with cars and bookings", "Tudo incluído": "All included", "O que vem com a plataforma.": "What comes with the platform.", "Seis ferramentas num só painel, prontas no primeiro dia.": "Six tools in one dashboard, ready on day one.", "Pesquisa por matrícula": "Plate lookup", "Marca, modelo, motor e medida dos pneus, a partir da matrícula.": "Make, model, engine and tyre size, from the plate.", "Procurar": "Search", "Pneus 185/65 R15": "Tyres 185/65 R15", "Simulador de revisão e pneus": "Service and tyre simulator", "Com IVA e os preços da oficina. Extras nunca pré-selecionados.": "With VAT and your garage's prices. Extras are never pre-selected.", "Revisão intermédia": "Interim service", "Filtro de habitáculo": "Cabin filter", "Escovas limpa-vidros": "Wiper blades", "Total com IVA": "Total incl. VAT", "Marcação em 5 passos": "Booking in 5 steps", "Carro, serviços, dia e hora, dados e confirmação.": "Car, services, date and time, details and confirmation.", "Passo 3 de 5 · Dia e hora": "Step 3 of 5 · Date and time", "Email e WhatsApp": "Email and WhatsApp", "Confirmação ao cliente e aviso à oficina a cada marcação.": "Confirmation to the customer and an alert to the garage for every booking.", "Marcação confirmada para sexta às 09:00.": "Booking confirmed for Friday at 09:00.", "Avaliações verificadas": "Verified reviews", "Deixadas depois do serviço e aprovadas pela oficina.": "Left after the service and approved by the garage.", "A aguardar aprovação": "Awaiting approval", "Relatórios e exportação": "Reports and export", "Relatórios da faturação e exportação dos dados em CSV.": "Revenue reports and CSV data export.", "No ar no mesmo dia.": "Live the same day.", "O dono entra com o seu email, preenche um guia de três passos e o site passa a mostrar o nome, os contactos e o logótipo da oficina.": "The owner signs in with their email, completes a three-step guide and the website shows the garage's name, contacts and logo.", "Criamos a sua oficina": "We set up your garage", "Recebe o endereço do site e entra com o seu email.": "You get the website address and sign in with your email.", "Preenche o guia de início": "Complete the setup guide", "Nome, contactos, morada, logótipo e cor dos botões. Cerca de dois minutos.": "Name, contacts, address, logo and button colour. About two minutes.", "Começa a receber marcações": "Start receiving bookings", "Ajuste preços, horário, equipa e fotos quando quiser.": "Adjust prices, hours, team and photos whenever you like.", "Marcar uma demonstração": "Book a demo", "Compare com as alternativas.": "Compare with the alternatives.", "O que a oficina recebe em cada tipo de solução.": "What your garage gets with each type of solution.", "Comparação entre a Oficina Digital, ferramentas só de marcações e software de gestão de oficina": "Comparison between Oficina Digital, booking-only tools and garage management software", "Funcionalidade": "Feature", "Só marcações": "Booking only", "Software de oficina": "Garage software", "Sim": "Yes", "Não": "No", "Preço da revisão antes de marcar": "Service price before booking", "Raramente": "Rarely", "Marcação online pelo cliente": "Online booking by customers", "Às vezes": "Sometimes", "Agenda e equipa com papéis": "Schedule and team roles", "Básico": "Basic", "Mensalidade de referência": "Typical monthly fee", "desde 39 €": "from €39", "cerca de 15 a 90 €": "about €15 to €90", "desde cerca de 169 €": "from about €169", "Valores de referência do mercado, sem IVA. Variam por fornecedor.": "Typical market prices, excluding VAT. They vary by provider.", "Escolha o plano pelo tamanho da oficina.": "Choose the plan that fits your garage.", "Paga a instalação uma vez e depois uma mensalidade. Valores sem IVA.": "A one-off setup fee, then a monthly fee. Prices exclude VAT.", "Essencial": "Essential", "Para começar a receber marcações online.": "To start taking bookings online.", "/mês": "/month", "+ 490 € de instalação": "+ €490 setup", "Escolher Essencial": "Choose Essential", "Simulador e marcações online": "Simulator and online bookings", "Emails e WhatsApp": "Emails and WhatsApp", "Painel com agenda": "Dashboard with schedule", "Profissional": "Professional", "Recomendado": "Recommended", "Para a oficina que quer o pacote completo.": "For the garage that wants the full package.", "+ 990 € de instalação": "+ €990 setup", "Escolher Profissional": "Choose Professional", "Tudo do Essencial": "Everything in Essential", "Relatórios e avaliações": "Reports and reviews", "Equipa com papéis": "Team roles", "Design personalizado e domínio próprio": "Custom design and your own domain", "À medida": "Custom", "Para grupos e necessidades próprias.": "For groups and specific needs.", "+ desde 2 500 € de instalação": "+ setup from €2,500", "Falar connosco": "Talk to us", "Tudo do Profissional": "Everything in Professional", "Várias oficinas": "Multiple garages", "Integrações com faturação e peças": "Invoicing and parts integrations", "Funcionalidades novas": "New features", "Perguntas frequentes": "Frequently asked questions", "O que os donos de oficinas mais perguntam antes de começar.": "What garage owners ask most before getting started.", "Não encontra a resposta?": "Can't find the answer?", "Respondemos a qualquer dúvida.": "We'll answer any question.", "Fale connosco": "Contact us", "Preciso de saber programar?": "Do I need to know how to code?", "Não. Muda o logótipo, as cores, os textos, as fotos, os preços e o horário no painel.": "No. You change the logo, colours, text, photos, prices and hours in the dashboard.", "Posso usar o domínio da minha oficina?": "Can I use my garage's domain?", "Sim, a partir do plano Profissional.": "Yes, from the Professional plan.", "Onde ficam os dados dos meus clientes?": "Where is my customers' data stored?", "Numa base de dados em servidores na União Europeia. Cada oficina vê só os seus dados, e cada pessoa da equipa só vê o que o seu papel permite.": "In a database on servers in the European Union. Each garage sees only its own data, and each team member sees only what their role allows.", "Os preços do simulador são os da minha oficina?": "Are the simulator prices my garage's prices?", "Sim. Cada serviço tem o valor que a oficina define em Serviços e preços, e pode ser desligado se não o faz.": "Yes. Each service has the price your garage sets in Services and prices, and you can switch off any you don't offer.", "E se tiver mais do que uma oficina?": "What if I have more than one garage?", "O plano À medida junta várias oficinas, cada uma com o seu site e a sua agenda.": "The Custom plan brings several garages together, each with its own website and schedule.", "Demonstração": "Demo", "Veja o site com o nome da sua oficina.": "See the website with your garage's name.", "Na demonstração preparamos o site e o painel com o nome da sua oficina, para ver como fica antes de decidir.": "For the demo we set up the website and dashboard with your garage's name, so you can see it before you decide.", "O site com o seu logótipo e as suas cores": "The website with your logo and colours", "O simulador com os seus preços": "The simulator with your prices", "O painel que a sua equipa vai usar": "The dashboard your team will use", "Prefere WhatsApp? Fale connosco": "Prefer WhatsApp? Message us", "Nome": "Name", "Nome da oficina": "Garage name", "Telefone": "Phone", "Email": "Email", "Site, simulador e marcações para oficinas automóveis.": "Website, simulator and bookings for car repair shops.", "Funcionalidades": "Features", "Contacto": "Contact", "[EMAIL DE CONTACTO]": "[CONTACT EMAIL]", "[TELEFONE]": "[PHONE]", "[Política de privacidade] · [Termos]": "[Privacy policy] · [Terms]", "Para donos e equipas das oficinas. Abrimos o painel certo para a sua conta.": "For garage owners and staff. We open the right dashboard for your account.", "Palavra-passe": "Password", "Esqueci-me da palavra-passe": "I forgot my password", "Voltar": "Back", "É cliente de uma oficina? Entre no site da sua oficina.": "Are you a garage customer? Sign in on your garage's website.", "Língua: português": "Language: English", "Mudar para modo escuro": "Switch to dark mode", "Mudar para modo claro": "Switch to light mode", "Página inicial do site de uma oficina, com o simulador de marcação": "A garage website's home page, with the booking simulator", "O mesmo site num telemóvel": "The same website on a phone", "Notificação: nova marcação de revisão para amanhã às 09:00, marcada às 23:14": "Notification: new service booking for tomorrow at 09:00, booked at 23:14", "Partes do produto": "Product areas", "Simulador: escolha de serviços com orçamento da revisão": "Simulator: choosing services with a service quote", "Painel da oficina: separador Design com o logótipo": "Garage dashboard: Design tab with the logo", "O site da oficina num telemóvel": "The garage website on a phone", "Guia de início: passo do logótipo e da cor dos botões": "Setup guide: logo and button colour step", "Fechar": "Close", "Oficina Digital — site e marcações para oficinas": "Oficina Digital — website and bookings for garages"};
 var r=document.documentElement,L='pt',TXT=new WeakMap(),ATT=new WeakMap(),T0=document.title,AT=['aria-label','alt','placeholder','title','data-label'];
 try{L=localStorage.getItem('dp_lang')||'pt'}catch(e){}if(L!=='en')L='pt';
 function tr(v){if(L==='pt'||v==null)return v;var k=v.trim(),t=EN[k];return t?v.replace(k,t):v}
@@ -512,6 +834,161 @@ $('lgf').onsubmit=async function(e){e.preventDefault();if(!SB)return;var em=$('l
 if(SB)SB.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY')open('new')});
 if(location.hash==='#entrar')setTimeout(function(){$('loginBtn').click()},0);
 })();
+</script>
+<script>
+/* IC-AG1 JS START */
+(function(){
+  var sec=document.getElementById('incluido');if(!sec)return;
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO='IntersectionObserver' in window;
+
+  /* section entrance (container opacity/transform only) */
+  if(!RM&&hasIO&&sec.getBoundingClientRect().top>innerHeight*.9){
+    sec.classList.add('ic-pre');
+    var eo=new IntersectionObserver(function(es){if(es[0].isIntersecting){sec.classList.add('ic-on');eo.disconnect()}},{rootMargin:'0px 0px -12% 0px'});
+    eo.observe(sec);
+  }
+
+  /* tiny cancellable timeline: each run gets a token; stop() invalidates it */
+  function Loop(el,start,reset){
+    var tok=0,timers=[],on=false;
+    function wait(ms,t){return new Promise(function(r){timers.push(setTimeout(function(){if(t===tok)r()},ms))})}
+    function stop(){tok++;timers.forEach(clearTimeout);timers=[];on=false;reset()}
+    function go(){if(on)return;on=true;var t=++tok;start(function(ms){return wait(ms,t)},function(){return t===tok})}
+    var io=new IntersectionObserver(function(es){es[0].isIntersecting?go():stop()},{threshold:.45});
+    io.observe(el);
+    document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else{var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)go()}});
+  }
+  /* move fake cursor so its tip lands on the centre-ish of target */
+  function aim(cur,box,target,dx,dy){
+    var b=box.getBoundingClientRect(),r=target.getBoundingClientRect();
+    cur.style.transform='translate('+Math.round(r.left-b.left+r.width*(dx||.5)-5)+'px,'+Math.round(r.top-b.top+r.height*(dy||.5)-3)+'px)';
+  }
+  function park(cur,box){cur.style.transition='none';cur.style.transform='translate('+(box.clientWidth-30)+'px,'+(box.clientHeight-10)+'px)';cur.offsetWidth;cur.style.transition=''}
+
+  /* ---------- matricula: type plate -> press Procurar -> shimmer -> chips ---------- */
+  (function(){
+    var card=sec.querySelector('[data-card="matricula"]');if(!card)return;
+    var box=card.querySelector('.ic1-mm'),lk=box.querySelector('.ic1-lk'),txt=box.querySelector('.ic1-txt'),
+        btn=box.querySelector('.ic1-btn'),cur=box.querySelector('.ic1-cur'),PLATE='12-AB-34';
+    function settle(){lk.setAttribute('data-st','done');txt.textContent=PLATE;cur.classList.remove('is-vis','is-tap');btn.classList.remove('is-press')}
+    if(RM||!hasIO){settle();return}
+    function idle(){lk.setAttribute('data-st','idle');txt.textContent='';cur.classList.remove('is-vis','is-tap');btn.classList.remove('is-press')}
+    idle();
+    Loop(card,async function(w,alive){
+      await w(500);
+      while(alive()){
+        idle();park(cur,box);await w(900);
+        lk.setAttribute('data-st','typing');
+        for(var i=1;i<=PLATE.length;i++){txt.textContent=PLATE.slice(0,i);await w(PLATE[i-1]==='-'?60:95+Math.random()*40)}
+        await w(220);
+        cur.classList.add('is-vis');await w(30);aim(cur,box,btn,.62,.62);await w(560);
+        cur.classList.add('is-tap');btn.classList.add('is-press');await w(130);
+        cur.classList.remove('is-tap');btn.classList.remove('is-press');
+        lk.setAttribute('data-st','loading');await w(820);
+        lk.setAttribute('data-st','done');await w(500);
+        cur.classList.remove('is-vis');
+        await w(5600);            /* calm rest on the result */
+        lk.setAttribute('data-st','idle');await w(220);
+      }
+    },idle);
+  })();
+
+  /* ---------- simulador: tick extra -> total counts up; untick -> back ---------- */
+  (function(){
+    var card=sec.querySelector('[data-card="simulador"]');if(!card)return;
+    var box=card.querySelector('.ic1-sm'),row=box.querySelector('.ic1-x'),cb=row.querySelector('.ic1-cb'),
+        num=box.querySelector('.ic1-num'),dl=box.querySelector('.ic1-dl'),cur=box.querySelector('.ic1-cur');
+    var BASE=167,EXTRA=24,val=BASE,raf=0;
+    function fmt(v){return v.toFixed(2).replace('.',',')+' €'}
+    function set(v){val=v;num.textContent=fmt(v)}
+    function count(to,ms){cancelAnimationFrame(raf);var from=val,t0=performance.now();
+      (function f(now){var p=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-p,3);set(from+(to-from)*e);if(p<1)raf=requestAnimationFrame(f);else set(to)})(t0)}
+    function reset(){cancelAnimationFrame(raf);row.classList.remove('is-on','is-hl');dl.classList.remove('is-vis');cur.classList.remove('is-vis','is-tap');set(BASE)}
+    reset();
+    if(RM||!hasIO)return;               /* final state = extra NOT selected, 167,00 € */
+    async function click(w,on){
+      cur.classList.add('is-tap');await w(120);cur.classList.remove('is-tap');
+      row.classList.toggle('is-on',on);
+      dl.textContent=(on?'+':'−')+fmt(EXTRA);dl.classList.toggle('is-minus',!on);dl.classList.add('is-vis');
+      count(on?BASE+EXTRA:BASE,460);
+      await w(1300);dl.classList.remove('is-vis');
+    }
+    Loop(card,async function(w,alive){
+      await w(1100);
+      while(alive()){
+        park(cur,box);await w(30);cur.classList.add('is-vis');
+        aim(cur,box,cb,.55,.6);row.classList.add('is-hl');await w(620);
+        await click(w,true);
+        await w(900);
+        await click(w,false);
+        row.classList.remove('is-hl');cur.classList.remove('is-vis');
+        await w(6000);            /* calm rest: extras stay unticked */
+      }
+    },reset);
+  })();
+})();
+/* IC-AG1 JS END */
+/* IC-AG2 JS START */
+(function(){
+  var root=document.getElementById('incluido');if(!root||!('IntersectionObserver' in window))return;
+  var rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+  /* [delay before op (ms), op]  op = step number | 'p' (button press). rest = hold on final state before the calm loop restarts */
+  var TL={
+    passos:{ops:[[500,1],[1150,'p'],[170,2],[1150,'p'],[170,3],[1150,'p'],[170,4],[1250,'p'],[170,5]],rest:4800},
+    mensagens:{ops:[[500,1],[900,2],[1300,3],[1000,4]],rest:5200},
+    avaliacoes:{ops:[[500,1],[900,2],[1500,'p'],[170,3]],rest:5200},
+    relatorios:{ops:[[400,1],[1400,'p'],[170,2],[550,3]],rest:5200}
+  };
+  var cards=[];
+  [].forEach.call(root.querySelectorAll('.ic2-m[data-ic2]'),function(m,idx){
+    var tl=TL[m.getAttribute('data-ic2')];if(!tl)return;
+    var els=[].slice.call(m.querySelectorAll('[data-at],[data-off]'));
+    var c={m:m,i:0,t:0,pt:0,run:false,first:true,lead:idx*180};
+    c.set=function(s){
+      m.setAttribute('data-s',s);
+      els.forEach(function(e){
+        var a=+(e.getAttribute('data-at')||0),o=e.getAttribute('data-off');
+        e.classList.toggle('on',s>=a&&(o===null||s<+o));
+        e.classList.toggle('past',o!==null&&s>=+o);
+      });
+    };
+    c.snap0=function(){m.classList.add('ic2-snap');c.set(0);void m.offsetWidth;m.classList.remove('ic2-snap');c.i=0};
+    c.press=function(){m.classList.add('ic2-press');clearTimeout(c.pt);c.pt=setTimeout(function(){m.classList.remove('ic2-press')},170)};
+    c.next=function(){
+      if(!c.run)return;
+      if(c.i<tl.ops.length){
+        var op=tl.ops[c.i],d=op[0]+(c.first&&c.i===0?c.lead:0);
+        c.t=setTimeout(function(){c.i++;c.first=false;if(op[1]==='p')c.press();else c.set(op[1]);c.next()},d);
+      }else{
+        c.t=setTimeout(function(){
+          m.classList.add('ic2-fade');
+          c.t=setTimeout(function(){c.snap0();m.classList.remove('ic2-fade');c.next()},300);
+        },tl.rest);
+      }
+    };
+    c.start=function(){if(c.run||rm.matches)return;c.run=true;c.next()};
+    c.stop=function(){
+      c.run=false;clearTimeout(c.t);
+      if(m.classList.contains('ic2-fade')){c.snap0();m.classList.remove('ic2-fade')}
+    };
+    c.enable=function(){m.classList.add('ic2-js');c.snap0()};
+    c.disable=function(){c.stop();m.classList.remove('ic2-js','ic2-press','ic2-fade');m.removeAttribute('data-s')};
+    if(!rm.matches)c.enable();
+    cards.push(c);
+  });
+  var vis=new WeakMap();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var c=cards.filter(function(x){return x.m===e.target})[0];if(!c)return;
+    vis.set(c,e.isIntersecting);
+    if(e.isIntersecting&&!document.hidden)c.start();else c.stop();
+  })},{threshold:.45});
+  cards.forEach(function(c){io.observe(c.m)});
+  document.addEventListener('visibilitychange',function(){cards.forEach(function(c){if(document.hidden)c.stop();else if(vis.get(c))c.start()})});
+  var onRm=function(){cards.forEach(function(c){if(rm.matches)c.disable();else{c.enable();if(vis.get(c))c.start()}})};
+  if(rm.addEventListener)rm.addEventListener('change',onRm);else if(rm.addListener)rm.addListener(onRm);
+})();
+/* IC-AG2 JS END */
 </script>
 </body>
 </html>
