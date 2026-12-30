@@ -2315,7 +2315,7 @@ html.dmo-lock{overflow:hidden}
 .dmo-eye{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
 .dmo-dlg h2{margin:0;font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.01em;max-width:22ch}
 .dmo-sub{margin:10px 0 24px;color:var(--mut);font-size:16px;max-width:62ch;line-height:1.5}
-.dmo-roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.dmo-roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .dmo-role{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px 16px;cursor:pointer;font:inherit;min-height:44px;transition:border-color .16s ease,box-shadow .2s ease,transform .16s cubic-bezier(.23,1,.32,1)}
 .dmo-role:hover{border-color:var(--acc);box-shadow:0 8px 24px -16px rgba(29,78,137,.6)}
 .dmo-role:active{transform:scale(.98)}
@@ -2376,7 +2376,7 @@ html.dmo-lock{overflow:hidden}
 .dmo-entry svg{color:var(--blue);flex:none}.dmo-entry span{display:flex;flex-direction:column;gap:2px}.dmo-entry b{font-size:15px}.dmo-entry small{font-size:13px;color:var(--mut)}
 .dmo-entry:hover{background:var(--bg)}
 :root.dk #dmo-chip{background:#13315c;border-color:#2b4f80}
-@media (max-width:1100px){.dmo-roles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.dmo-roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.dmo-ovl{padding:0;place-items:end stretch}.dmo-dlg{border-radius:16px 16px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;width:100%}
  .dmo-roles{grid-template-columns:1fr;gap:8px}.dmo-role{flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px}.dmo-role ul{display:none}.dmo-rn{flex:1}.dmo-go{width:100%;margin:0}
  .dmo-story{flex-direction:column;align-items:stretch;gap:14px}.dmo-story .btn{width:100%}
@@ -5491,7 +5491,7 @@ function dmoOpen(){let m=$('#dmo-l');if(!m){m=document.createElement('div');m.id
  m.innerHTML=`<div class="dmo-dlg" role="dialog" aria-modal="true" aria-labelledby="dmo-lt"><button type="button" class="dmo-x" id="dmo-lx" aria-label="Fechar">${svg('x')}</button>
   <span class="dmo-logo">${window.ODLOGO}</span><p class="dmo-eye">Demonstração</p><h2 id="dmo-lt">Explore a Oficina Digital por dentro</h2>
   <p class="dmo-sub">Escolha um papel. Entra sem palavra-passe e uma visita curta mostra o essencial. Os dados são de exemplo e ficam só neste browser.</p>
-  <div class="dmo-roles">${DMO_ROLES.map(x=>`<button type="button" class="dmo-role${cur&&cur.em===x.em?' on':''}" data-dmo-em="${x.em}"><span class="dmo-ri">${svg(x.ic,22)}</span><span class="dmo-rn"><b>${x.n}</b><small>${x.who}</small></span><ul>${x.try.map(t=>`<li>${t}</li>`).join('')}</ul><span class="dmo-go">${cur&&cur.em===x.em?'Está neste papel':'Entrar como '+x.n.toLowerCase()} →</span></button>`).join('')}</div>
+  <div class="dmo-roles">${DMO_ROLES.filter(x=>x.r!=='super').map(x=>`<button type="button" class="dmo-role${cur&&cur.em===x.em?' on':''}" data-dmo-em="${x.em}"><span class="dmo-ri">${svg(x.ic,22)}</span><span class="dmo-rn"><b>${x.n}</b><small>${x.who}</small></span><ul>${x.try.map(t=>`<li>${t}</li>`).join('')}</ul><span class="dmo-go">${cur&&cur.em===x.em?'Está neste papel':'Entrar como '+x.n.toLowerCase()} →</span></button>`).join('')}</div>
   <div class="dmo-story"><div><b>Percurso completo · ${st.done} de ${STORY.length}</b><p>Siga uma marcação do início ao fim: o cliente marca, a receção confirma, o mecânico conclui, a receção recebe, o dono vê o resultado e o cliente avalia.</p><div class="bar"><i style="width:${Math.round(st.done/STORY.length*100)}%"></i></div></div><button type="button" class="btn" id="dmo-lstory">${st.done?'Continuar o percurso':'Começar o percurso'}</button></div>
   <p class="dmo-foot">${isLocalDemo()?'<button type="button" class="lnk" id="dmo-lreset">Repor os dados de demonstração</button> · ':''}Palavra-passe de todas as contas: <b>${esc(DEMOPW)}</b></p></div>`;
  m.hidden=false;document.documentElement.classList.add('dmo-lock');setTimeout(()=>m.querySelector('.dmo-role')?.focus(),30)}
@@ -5523,7 +5523,7 @@ function dmoPanel(toggle=true){let p=$('#dmo-pan');if(!p){p=document.createEleme
  if(toggle&&!p.hidden){p.hidden=true;return}if(!toggle){p.hidden=true;return}
  const r=dRole(),st=storyState(),started=!!dLS.g('dmo_story',{}).start;
  p.innerHTML=`<div class="dmo-ph"><b>Demonstração</b><button type="button" class="dmo-x" id="dmo-px" aria-label="Fechar">${svg('x',18)}</button></div>
-  <p class="dmo-pl">Mudar de papel</p><div class="dmo-sw">${DMO_ROLES.map(x=>`<button type="button" data-dmo-sw="${x.em}" ${r&&r.em===x.em?'aria-current="true"':''}>${svg(x.ic,18)}<span>${x.n}</span></button>`).join('')}</div>
+  <p class="dmo-pl">Mudar de papel</p><div class="dmo-sw">${DMO_ROLES.filter(x=>x.r!=='super'||r===x).map(x=>`<button type="button" data-dmo-sw="${x.em}" ${r&&r.em===x.em?'aria-current="true"':''}>${svg(x.ic,18)}<span>${x.n}</span></button>`).join('')}</div>
   <p class="dmo-pl">Percurso completo · ${st.done} de ${STORY.length}</p><ol class="dmo-steps">${STORY.map((s,i)=>{let ok=false;try{ok=s.done()}catch{}return `<li class="${ok?'ok':i===st.next?'nx':''}"><button type="button" data-dmo-step="${i}"><span class="dmo-ck">${ok?svg('ok',14):i+1}</span><span>${s.t}</span></button></li>`}).join('')}</ol>
   ${started?'':'<p class="note" style="margin:6px 0 0">Comece pelo passo 1. Cada passo leva-o ao papel certo.</p>'}
   <div class="dmo-pa"><button type="button" class="lnk" id="dmo-ptour">${svg('play',16)} Rever a visita guiada</button><button type="button" class="lnk" id="dmo-pall">Ver todos os papéis</button>${isLocalDemo()?`<button type="button" class="lnk" id="dmo-preset">${svg('reset',16)} Repor dados</button>`:''}</div>`;
@@ -5538,7 +5538,7 @@ const TOURS={
   [()=>vis('#anav [data-s="financas"]'),'Finanças e faturas','Pagamentos por método (Numerário, Cartão, MB WAY), valores por receber e rascunhos de fatura para o programa certificado.'],
   [()=>vis('#anav [data-s="equipa"]'),'Quem vê o quê','Em Equipa decide o que a receção e o mecânico podem ver: valores, contactos e áreas do painel.'],
   [()=>vis('#anav [data-s="design"]'),'O site da oficina','Cores, secções, promoções, perguntas frequentes e galeria, com pré-visualização enquanto edita.'],
-  [()=>vis('#dmo-chip'),'Experimente os outros papéis','Aqui muda para receção, mecânico, cliente ou fornecedor. O percurso completo mostra como tudo se liga.']],
+  [()=>vis('#dmo-chip'),'Experimente os outros papéis','Aqui muda para receção, mecânico ou cliente. O percurso completo mostra como tudo se liga.']],
  rec:[[()=>vis('#a-resumo .kpis'),'O balcão do dia','Chegadas de hoje, marcações por confirmar, carros prontos a levantar e o que falta receber.',()=>aGo('resumo')],
   [()=>byText('#a-resumo h3','A tratar','.card'),'O que tratar agora','Toque numa linha para confirmar, receber ou emitir a fatura.'],
   [()=>vis('#anav [data-s="marcacoes"]'),'Marcações','Na ficha de cada marcação confirma, remarca, atribui ao mecânico e regista o pagamento.'],
