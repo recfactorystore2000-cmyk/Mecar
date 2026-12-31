@@ -213,6 +213,15 @@ footer>div:last-child{justify-content:center!important;text-align:center}.tbar>d
 /* OD-FAIXA */
 @media(min-width:1200px){.tbar>div{grid-template-columns:repeat(4,auto)!important;justify-content:space-between}.tbar>div>div>span{white-space:nowrap}}
 @media(min-width:861px) and (max-width:1199px){.tbar>div{grid-template-columns:repeat(2,auto)!important;justify-content:space-evenly}}
+/* primeiro ecrã: topo 80%, faixa 20% do espaço por baixo do menu */
+@media(min-width:861px){#topo{min-height:min(calc((100svh - 69px)*.8),calc(100svh - 69px - var(--fx,99px)))!important}.tbar{min-height:calc((100svh - 69px)*.2);display:flex;align-items:center}.tbar>div{width:100%;box-sizing:border-box}}
+@media(min-width:861px) and (max-width:1199px){#topo{--fx:163px}}
+@media(min-width:861px) and (max-height:880px){#topo .herog{padding-top:32px!important}#topo .herog>div:first-child{padding-bottom:32px!important}}
+@media(min-width:861px) and (max-height:820px){#topo .herog{padding-top:24px!important}#topo .herog>div:first-child{padding-bottom:24px!important}#topo .herog>div:first-child>*{margin-bottom:16px!important}#topo .herog>div:first-child>:last-child{margin-bottom:0!important}#topo .h1{font-size:46px!important}#topo .h1+p{font-size:17px!important}}
+@media(min-width:861px) and (max-height:715px){#topo .herog{padding-top:16px!important}#topo .herog>div:first-child{padding-bottom:16px!important}#topo .herog>div:first-child>*{margin-bottom:12px!important}#topo .herog>div:first-child>:last-child{margin-bottom:0!important}#topo .h1{font-size:40px!important}#topo .h1+p{font-size:16px!important}}
+@media(min-width:861px) and (max-height:640px){#topo .herog{padding-top:8px!important}#topo .herog>div:first-child{padding-bottom:8px!important}}
+@media(min-width:861px) and (max-width:1199px) and (max-height:820px){#topo .h1{font-size:36px!important}#topo .h1+p{font-size:16px!important}#topo .herog{padding-top:16px!important}#topo .herog>div:first-child{padding-bottom:16px!important}}
+@media(min-width:1200px) and (max-height:1000px){#topo .herog{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr)!important;gap:40px!important}}
 /* /OD-FAIXA */
 /* OD-LOGO */.odlogo{display:block;width:auto;color:#0b1d36}.odhdr{height:38px}.odftr{height:87px;display:inline-block;vertical-align:top}
 html:not(.dk) .odftr{color:#000}.dk .odlogo{color:#fff;--odb:#5FA8E0}@media(max-width:600px){.odhdr{height:32.3px}}
