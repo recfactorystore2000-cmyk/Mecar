@@ -2392,6 +2392,20 @@ html.dmo-lock{overflow:hidden}
 #cptelw input{font-size:16px}#cptelw{margin-bottom:12px}#cperr:empty{display:none}.cpdemo{text-align:center;font-size:13px;margin:10px 0 0}
 @media (max-width:480px){.cpm{grid-template-columns:1fr}}
 /* OD-LOGO */.wbar a.logo .odlogo{height:36.1px;width:auto;color:var(--ink);flex:none}:root.dk .wbar a.logo .odlogo,:root.dk .dmo-logo .odlogo{color:#fff;--odb:#5FA8E0}.pv1-lgs{display:inline-block;margin-left:12px;padding-left:12px;border-left:1px solid var(--line);color:var(--mut);font-size:13px;line-height:1.2;white-space:nowrap}@media(max-width:720px){.pv1-lgs{display:none}.wbar a.logo .odlogo{height:30.4px}}.dmo-logo{display:block;margin:0 0 18px}.dmo-logo .odlogo{height:32.3px;width:auto;color:var(--ink)}</style>
+<style>/* OD-ECRA-CSS */.chk em{white-space:normal!important;min-width:0;flex:0 1 auto;text-align:right;overflow-wrap:break-word}</style>
+<script>
+/* OD-ECRA */
+(()=>{let dentro=window.name==='od-ecra';try{dentro=dentro||(parent!==window&&parent.OD_ECRA===true)}catch{}if(!dentro)return;
+window.OD_ECRA=true;const P=Storage.prototype,g=P.getItem,s=P.setItem,d=P.removeItem,X='od_ecra:',M=new Map();let ls=null,ss=null,l='pt';
+try{ls=localStorage;l=g.call(ls,'dp_lang')||'pt'}catch{}try{ss=sessionStorage}catch{}
+const G=k=>{try{return ss?g.call(ss,X+k):(M.has(k)?M.get(k):null)}catch{return M.has(k)?M.get(k):null}},S=(k,v)=>{try{if(ss){s.call(ss,X+k,v);return}}catch{}M.set(k,String(v))},D=k=>{try{ss&&d.call(ss,X+k)}catch{}M.delete(k)};
+P.getItem=function(k){return this===ls?G(k):g.call(this,k)};P.setItem=function(k,v){return this===ls?S(k,v):s.call(this,k,v)};P.removeItem=function(k){return this===ls?D(k):d.call(this,k)};
+if(G('dp_theme')===null)S('dp_theme','dark');S('dp_lang',l);
+const diz=m=>{if(window.name==='od-ecra')parent.postMessage(m,'*')};window.odEcraPronto=()=>diz('od-ecra-pronto');
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&![...document.querySelectorAll('.modal,.dmo-ovl,[role=dialog]')].some(x=>x.getClientRects().length))diz('od-ecra-fechar')},true);
+})();
+/* /OD-ECRA */
+</script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>window.OD_DEMO=new URLSearchParams(location.search).get('demo')==='1';</script>
@@ -2735,7 +2749,7 @@ function afterLogin(){const adm=SB?IS_ADMIN:isAdminEmail(ME?.email);const t=adm?
 function login(em){const u=users()[em];if(!u){LS.del('dp_session');ME=null;paintAcc();return}ME=u;paintAcc();
  if(!$('#bn').value)$('#bn').value=u.name;if(!$('#bp').value)$('#bp').value=u.phone||'';if(!$('#be').value)$('#be').value=u.email;
  if(!S.car&&u.cars?.[0])setCar(u.cars[0]);summary()}
-const LANDING=()=>location.pathname.replace(/[^/]*$/,'');
+const LANDING=()=>window.OD_ECRA?location.pathname+location.search:location.pathname.replace(/[^/]*$/,'');
 async function logout(){const wasStaff=SB?IS_ADMIN:!!(ME&&isAdminEmail(ME.email));if(SB){await SB.auth.signOut();ME=null;SBROLE=null;IS_ADMIN=false;if(wasStaff){location.href=LANDING();return}paintAcc();if(['#oficina','#conta'].includes(location.hash))location.hash='';await SB.auth.signInAnonymously();return}if(wasStaff){LS.del('dp_session');location.href=LANDING();return}if(location.hash==='#oficina')location.hash='';LS.del('dp_session');ME=null;['#bn','#bp','#be'].forEach(s=>$(s).value='');paintAcc();$$('.amenu').forEach(m=>m.remove());if(location.hash==='#conta')location.hash=''}
 function saveMe(){if(SB){SB.auth.updateUser({data:{name:ME.name,phone:ME.phone,cars:ME.cars,photo:ME.photo||'',carCredits:+ME.carCredits||0,carPays:ME.carPays||[]}});return}const U=users();U[ME.email]=ME;LS.set('dp_users',U)}
 function paintAcc(){$$('.acb').forEach(b=>{b.classList.toggle('on',!!ME);b.innerHTML=ME?(ME.photo&&/^data:image\//.test(ME.photo)?`<img src="${esc(ME.photo)}" alt="">`:esc(ME.name.trim()[0].toUpperCase())):(b.dataset.ic||b.innerHTML);b.classList.toggle('ph',!!(ME&&ME.photo));b.setAttribute('aria-label',ME?'A minha conta: '+ME.name:'Entrar na conta')})}
@@ -5657,7 +5671,7 @@ addEventListener('hashchange',()=>{setTimeout(()=>{dmoChip();if(location.hash===
 {const d=document.querySelector('#auth details.demo');if(d){const b=document.createElement('button');b.type='button';b.className='dmo-entry';b.innerHTML=`${svg('play',18)}<span><b>Explorar a demonstração</b><small>Entre num papel sem palavra-passe, com visita guiada</small></span>`;b.onclick=()=>{closeAuth();dmoOpen()};d.before(b);d.querySelector('summary').textContent='Entrar com uma conta de demonstração'}}
 window.dmoOpen=dmoOpen;window.dmoEnter=dmoEnter;window.dmoTour=dmoTour;window.dmoReset=dmoReset;window.dmoStoryState=storyState;
 /* boot: continue a role switch, or open the launcher on #demo */
-setTimeout(()=>{let nx=null;try{nx=sessionStorage.getItem('dmo_next')}catch{}if(nx){dmoLogin(nx);return}if(location.hash==='#demo'||/[?&]demo\b/.test(location.search)){if(dmoSeedIfEmpty()){location.reload();return}if(location.hash==='#demo'||!ME)dmoOpen()}dmoChip();dmoMaybeTour()},450);
+setTimeout(()=>{let nx=null;try{nx=sessionStorage.getItem('dmo_next')}catch{}if(nx){dmoLogin(nx);return}if(location.hash==='#demo'||/[?&]demo\b/.test(location.search)){if(dmoSeedIfEmpty()){location.reload();return}if(location.hash==='#demo'||(!ME&&!window.OD_ECRA))dmoOpen()}dmoChip();dmoMaybeTour();window.odEcraPronto&&window.odEcraPronto()},450);
 }
 /* DEMO-ONB END */
 
