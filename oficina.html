@@ -2400,7 +2400,7 @@ window.OD_ECRA=true;const P=Storage.prototype,g=P.getItem,s=P.setItem,d=P.remove
 try{ls=localStorage;l=g.call(ls,'dp_lang')||'pt'}catch{}try{ss=sessionStorage}catch{}
 const G=k=>{try{return ss?g.call(ss,X+k):(M.has(k)?M.get(k):null)}catch{return M.has(k)?M.get(k):null}},S=(k,v)=>{try{if(ss){s.call(ss,X+k,v);return}}catch{}M.set(k,String(v))},D=k=>{try{ss&&d.call(ss,X+k)}catch{}M.delete(k)};
 P.getItem=function(k){return this===ls?G(k):g.call(this,k)};P.setItem=function(k,v){return this===ls?S(k,v):s.call(this,k,v)};P.removeItem=function(k){return this===ls?D(k):d.call(this,k)};
-if(G('dp_theme')===null)S('dp_theme','dark');S('dp_lang',l);
+if(G('dp_theme')===null){let e=true;try{e=parent===window||parent.document.documentElement.classList.contains('dk')}catch{}S('dp_theme',e?'dark':'light')}S('dp_lang',l);
 /* a oficina de demonstração abre com o aspeto das imagens do topo (logótipo, foto e morada); as outras oficinas de exemplo guardam noutras chaves */
 if(G('dp_set_design')===null)S('dp_set_design',JSON.stringify({logo:'img/lp/ecra_logo.png',heroImg:'img/lp/ecra_foto.webp',heroDim:68}));
 if(G('dp_set_shop')===null)S('dp_set_shop',JSON.stringify({addr1:'Rua da Oficina, 00',addr2:'1990-375 Lisboa'}));
