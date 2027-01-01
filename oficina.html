@@ -4490,7 +4490,7 @@ function pipeView(D){const L=D.leads||[],open=L.filter(l=>['novo','demo','propos
 function leadCard(x,D){const i=P2STG.findIndex(s=>s[0]===x.estado),nx=['novo','demo','proposta'].includes(x.estado)?P2STG[i+1]:null,tn=x.tenantId&&D.tenants.find(t=>t.id===x.tenantId);
  return `<article class="pv2-lead${P2.flash===x.id?' pv2-fl':''}" draggable="true" data-lead="${esc(x.id)}"><b class="pv2-lt">${esc(x.oficina)}</b><span class="pv2-val">${eur(x.valor)}<small>/mês</small></span>
  <p class="note">${esc(x.cidade)} · ${esc(x.contacto||'')}${x.tel?` · <a class="lnk" href="tel:${esc(x.tel)}">${esc(x.tel)}</a>`:''}</p>
- <p class="pv2-lm"><span class="fnm">${esc(x.origem)}</span> <span class="note">${ago(x.criado)}</span></p>
+ ${x.hora?`<p class="note">${esc(x.hora)}</p>`:''}<p class="pv2-lm"><span class="fnm">${esc(x.origem)}</span> <span class="note">${ago(x.criado)}</span></p>
  ${x.estado==='ganho'?(tn?`<button type="button" class="lnk pv2-la" data-open="${esc(tn.id)}">Abrir oficina →</button>`:`<button type="button" class="btn sm pv2-la" data-conv="${esc(x.id)}">Converter em oficina</button>`):''}
  ${x.estado==='perdido'?`<label class="pv2-lr">Motivo<select data-lost="${esc(x.id)}"><option value="">Por indicar</option>${['Preço','Sem resposta','Escolheu outra solução','Ainda não é altura','Outro'].map(o=>`<option${x.motivo===o?' selected':''}>${o}</option>`).join('')}</select></label>`:''}
  <div class="pv2-lmv">${nx?`<button type="button" class="lnk" data-mv="${esc(x.id)}" data-to="${nx[0]}" aria-label="Passar ${esc(x.oficina)} a ${nx[1]}">Passar a ${nx[1]} →</button>`:''}<label class="sr" for="pv2-mv-${esc(x.id)}">Mover ${esc(x.oficina)} para</label><select id="pv2-mv-${esc(x.id)}" class="pv2-msel" data-msel="${esc(x.id)}"><option value="">Mover para…</option>${P2STG.filter(s=>s[0]!==x.estado).map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('')}</select></div></article>`}
@@ -6365,6 +6365,18 @@ BST=LS.get('dp_bst',{});applySettings();REVS=LS.get('dp_reviews',[]);PEND=LS.get
  if(UID)db.doc('bookings/'+UID).onSnapshot(s=>{if(s.exists)MINE=[...(s.data().list||[])];else if(!s.metadata?.fromCache)MINE=[]},()=>{});
  db.collection('bookings').onSnapshot(s=>renderAdm(s.docs.flatMap(d=>d.data().list||[])),()=>{$('#admc').textContent='Só a equipa da oficina pode ver as marcações.'});
 })();
+/* OD-PEDIDO: pedidos de contacto do site entram em Novas oficinas */
+(function(){
+if(typeof SB==='undefined'||!SB||typeof renderAdmin!=='function')return;var last=0,V={'Essencial':39,'Profissional':79,'À medida':149},H={manha:'Ligar de manhã',tarde:'Ligar de tarde',qualquer:'Ligar a qualquer hora'};
+async function buscar(){if(Date.now()-last<30000)return;last=Date.now();
+ var r=await SB.from('pedidos_contacto').select('*').order('criado_em',{ascending:false}).limit(200);if(r.error){console.error(r.error);return}
+ var D=PD(),n=0;D.leads=D.leads||[];r.data.forEach(function(p){var id='S'+p.id;if(D.leads.some(function(l){return l.id===id}))return;n++;
+  D.leads.push({id:id,oficina:p.oficina,cidade:'Cidade por saber',contacto:p.nome,tel:p.telefone,email:'',origem:'Pedido no site',plano:p.plano||'Essencial',valor:V[p.plano]||39,estado:'novo',criado:dkey(new Date(p.criado_em)),hora:H[p.hora]||''})});
+ if(n){PDsave(D);renderAdmin();toast(n===1?'1 pedido de contacto novo':n+' pedidos de contacto novos')}}
+var f=renderAdmin;renderAdmin=function(){var r=f.apply(this,arguments);try{if(isProv())buscar().catch(console.error)}catch(e){}return r};window.renderAdmin=renderAdmin;
+setInterval(function(){try{if(!document.hidden&&$('#anav')&&isProv()&&!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement||{}).tagName||''))buscar().catch(console.error)}catch(e){}},60000);
+})();
+/* /OD-PEDIDO */
 }
 </script>
 <script>
