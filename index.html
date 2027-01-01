@@ -1130,13 +1130,16 @@ function setMode(m){mode=m;$('lgfe').hidden=m==='new'||m==='pick';$('lgfp').hidd
 function open(m){$('lgo').hidden=false;document.body.style.overflow='hidden';setMode(m||'in');setTimeout(function(){(m==='new'?$('lgp'):$('lge')).focus()},30)}
 function close(){$('lgo').hidden=true;document.body.style.overflow='';if(location.hash==='#entrar')history.replaceState(null,'',location.pathname+location.search)}
 var base=location.pathname.replace(/[^/]*$/,'')+'oficina.html';
+/* tells the dashboard page to open with the loading screen */
+function carga(){try{sessionStorage.setItem('od_carga',String(Date.now()))}catch(x){}}
+$('lgl').addEventListener('click',function(e){if(e.target.closest('a'))carga()});
 async function route(user){
  var r=await Promise.all([SB.from('admins_plataforma').select('user_id').eq('user_id',user.id).maybeSingle(),SB.from('membros').select('oficina_id,papel').eq('user_id',user.id),SB.from('oficinas').select('id,nome').order('criado_em')]);
  var sup=!!(r[0].data),mem=r[1].data||[],ofs=r[2].data||[],nome=function(id){var o=ofs.filter(function(x){return x.id===id})[0];return o?o.nome:id};
  var L=mem.map(function(m){return {href:base+'?o='+encodeURIComponent(m.oficina_id)+'#oficina',t:nome(m.oficina_id),d:PAP[m.papel]||m.papel}});
  if(sup){var first=(ofs.filter(function(o){return o.id==='jpc'})[0]||ofs[0]||{id:'jpc'}).id;L.unshift({href:base+'?o='+encodeURIComponent(first)+'#oficina',t:'Plataforma',d:'Fornecedor'})}
  if(!L.length){await SB.auth.signOut();setMode('in');err('Esta conta não tem acesso a nenhum painel. Se é cliente, entre no site da sua oficina.');return}
- if(L.length===1){location.href=L[0].href;return}
+ if(L.length===1){carga();location.href=L[0].href;return}
  $('lgl').innerHTML=L.map(function(x){return '<a href="'+x.href+'"><span><b>'+x.t.replace(/</g,'&lt;')+'</b><br><small>'+x.d+'</small></span><span aria-hidden="true">→</span></a>'}).join('');setMode('pick')}
 $('loginBtn').addEventListener('click',async function(e){e.preventDefault();if(!SB){open('in');err('O início de sessão não está disponível neste momento.');return}
  var s=(await SB.auth.getSession()).data.session;if(s&&s.user&&!s.user.is_anonymous){open('in');err('A abrir o seu painel…',true);route(s.user);return}open('in')});
