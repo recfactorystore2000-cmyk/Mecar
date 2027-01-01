@@ -41,15 +41,14 @@ a:focus-visible{outline:3px solid #8ec1f0;outline-offset:2px}
 <h1 data-t="h">Obrigado por escolher a Oficina Digital.</h1>
 <p data-t="p">O seu pedido foi recebido.</p>
 <ol>
-<li><i>1</i><div><b data-t="a">Confirmação por email</b><span data-t="a2">A confirmação do pagamento segue para o email que indicou na Stripe.</span></div></li>
-<li><i>2</i><div><b data-t="b">Falamos consigo</b><span data-t="b2">Entramos em contacto para reunir o logótipo, os serviços e os preços da oficina.</span></div></li>
-<li><i>3</i><div><b data-t="c">Preparamos o site</b><span data-t="c2">Montamos tudo e mostramos-lhe antes de ficar online.</span></div></li>
+<li><i>1</i><div><b data-t="b">Falamos consigo</b><span data-t="b2">Entramos em contacto para reunir o logótipo, os serviços e os preços da oficina.</span></div></li>
+<li><i>2</i><div><b data-t="c">Preparamos o site</b><span data-t="c2">Montamos tudo e mostramos-lhe antes de ficar online.</span></div></li>
 </ol>
 <a class="btn" href="index.html" data-t="btn">Voltar ao site</a>
 </div></main>
 <script>
 (function(){
-var EN={h:'Thank you for choosing Oficina Digital.',p:'We have received your order.',a:'Confirmation by email',a2:'Your payment confirmation goes to the email address you gave Stripe.',b:'We get in touch',b2:"We contact you to collect your garage's logo, services and prices.",c:'We prepare your site',c2:'We set everything up and show it to you before it goes online.',btn:'Back to the site'};
+var EN={h:'Thank you for choosing Oficina Digital.',p:'We have received your order.',b:'We get in touch',b2:"We contact you to collect your garage's logo, services and prices.",c:'We prepare your site',c2:'We set everything up and show it to you before it goes online.',btn:'Back to the site'};
 var N={essencial:['Essencial','Essential'],profissional:['Profissional','Professional']},en=false,k='';
 try{en=localStorage.getItem('dp_lang')==='en'}catch(e){}
 try{k=new URLSearchParams(location.search).get('plano')||''}catch(e){}
