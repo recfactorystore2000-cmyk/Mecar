@@ -3038,8 +3038,8 @@ function openNew(){let m=$('#onew');if(!m){m=document.createElement('div');m.id=
 {const f=pzGeral;pzGeral=function(...a){f.apply(this,a);const b=$('#pznew');if(b&&SB)b.onclick=openNew;pzOf()}}
 
 function logoHTML(D,sub,nm0){const nm0v=nm0!=null?nm0:ID().short,nm=esc(nm0v||PH.short),nmH=nm0v?nm:`<span class="phd">${nm}</span>`;if(!D.logo)return `<i>${WRENCH}</i><span><b>${nmH}</b><small>${esc(sub)}</small></span>`;
- const lk=Math.min(160,Math.max(60,+D.logoSize||100))/100,img=`<img class="lgl" src="${esc(D.logo)}" alt="${nm}">`+(D.logoDark?`<img class="lgd" src="${esc(D.logoDark)}" alt="${nm}">`:'');return `<span class="lgfull${D.logoDark?' two':''}"${lk!==1?` style="--lk:${lk}"`:''}>${img}</span>`}
-function applyLogo(D){$$('a.logo').forEach(a=>{if(a.dataset.sub==null)a.dataset.sub=a.querySelector('small')?.textContent||'';a.innerHTML=logoHTML(D,a.dataset.sub==='Auto Mecânica'?(ID().tag||PH.tag):a.dataset.sub);a.setAttribute('aria-label',(ID().short||'Oficina')+' — início')});
+ const lk=Math.min(160,Math.max(60,+D.logoSize||100))/100,dkv=D.logoDark||(!D.logoEd&&window.LGD&&LGD.get(D.logo))||'',img=`<img class="lgl" src="${esc(D.logo)}" alt="${nm}">`+(dkv?`<img class="lgd" src="${esc(dkv)}" alt="${nm}">`:'');return `<span class="lgfull${dkv?' two':''}"${lk!==1?` style="--lk:${lk}"`:''}>${img}</span>`}
+function applyLogo(D){if(window.LGA)LGA(D);$$('a.logo').forEach(a=>{if(a.dataset.sub==null)a.dataset.sub=a.querySelector('small')?.textContent||'';a.innerHTML=logoHTML(D,a.dataset.sub==='Auto Mecânica'?(ID().tag||PH.tag):a.dataset.sub);a.setAttribute('aria-label',(ID().short||'Oficina')+' — início')});
  let l=document.querySelector('link[rel=icon]');if(D.logo){if(!l){l=document.createElement('link');l.rel='icon';document.head.append(l)}l.href=D.logo}}
 function applyDesign(){applyLogo(SET.design||{});const D=SET.design||{},on=k=>D[k]!==false,r=document.documentElement;
  const map={promo:'.promo',help:'.help',offers:'#ofertas',services:'#servicos',reviews:'#avaliacoes',about:'#porque'};
@@ -3714,11 +3714,21 @@ function lgUnits(s,L){if(L.length>400)return [];const vb=s.viewBox.baseVal,B=L.m
  const inn=(a,b)=>b.x>=a.x&&b.y>=a.y&&b.x+b.w<=a.x+a.w&&b.y+b.h<=a.y+a.h;
  U.forEach(u=>{u.t=!U.some(v=>v!==u&&inn(u.b,v.b)&&v.b.w>u.b.w*.25)&&(u.l.some(i=>wd[i])||u.l.length>=3&&u.b.w>u.b.h*1.5)});
  return U}
+const lgOk=v=>/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():'';
+/* só deixa passar cores e números válidos: as escolhas guardadas vêm da base de dados */
+function lgEd(e){e=e&&typeof e==='object'?e:{};const m=o=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k,v])=>lgOk(k)&&lgOk(v)).map(([k,v])=>[lgOk(k),lgOk(v)]));
+ return {c:m(e.c),d:m(e.d),t:Array.isArray(e.t)?e.t.filter(i=>Number.isInteger(i)&&i>=0):null,ts:Math.min(160,Math.max(40,+e.ts||100)),th:e.th===true,tc:lgOk(e.tc),td:lgOk(e.td)}}
+/* fundo escuro: preto e cinzento-escuro passam a branco, menos o que está desenhado por cima de uma forma clara ou de cor */
+const lgBlk=h=>{const a=h.slice(1).match(/../g).map(x=>parseInt(x,16));return Math.max(...a)<=90&&Math.max(...a)-Math.min(...a)<=32};
+function lgAuto(s){const P=lgPaint(s).filter(p=>p.p!=='stop-color').map(p=>({...p,b:lgBox(s,p.e)})),inn=(a,b)=>a&&b&&a!==b&&b.x>=a.x-.5&&b.y>=a.y-.5&&b.x+b.w<=a.x+a.w+.5&&b.y+b.h<=a.y+a.h+.5,o={},H=[...new Set(P.map(p=>p.h))];
+ H.filter(lgBlk).forEach(h=>{if(P.some(p=>p.h===h&&!P.some(q=>q.p==='fill'&&!lgBlk(q.h)&&q.e!==p.e&&inn(q.b,p.b))))o[h]='#ffffff'});
+ H.filter(h=>dzLum(h)>.6).forEach(h=>{const l=P.filter(p=>p.h===h);if(l.every(p=>P.some(q=>q.p==='fill'&&o[q.h]&&q.e!==p.e&&inn(q.b,p.b))))o[h]='#0a1524'});return o}
+const lgDk=(ed,A,h)=>ed.d[h]||(ed.c[h]?(lgBlk(ed.c[h])?'#ffffff':ed.c[h]):A[h]||h),lgTd=ed=>ed.td||(ed.tc&&lgBlk(ed.tc)?'#ffffff':ed.tc);
 const lgDef=e=>!e||!Object.keys(e.c||{}).length&&!Object.keys(e.d||{}).length&&!e.th&&(e.ts||100)===100&&!e.tc&&!e.td;
 /* aplica as escolhas ao original; dark = versão para fundo escuro */
-function lgMake(t,ed,dark){const h=document.createElement('div');h.style.cssText='position:fixed;left:-9999px;top:0;width:480px;height:240px;opacity:0;pointer-events:none';document.body.append(h);
- try{const s=lgMount(t,h),L=lgLeaves(s),T=new Set(ed.t||[]),sel=L.filter((_,i)=>T.has(i)),rest=L.filter((_,i)=>!T.has(i)),tc=dark?ed.td||ed.tc:ed.tc;
-  const C=dark?{...ed.c,...ed.d}:ed.c||{};lgPaint(s).forEach(p=>{const tx=sel.some(x=>x===p.e||x.contains(p.e)),n=tx&&tc?tc:C[p.h];if(n&&/^#[0-9a-f]{6}$/i.test(n))p.e.style.setProperty(p.p,p.a?'rgba('+n.slice(1).match(/../g).map(x=>parseInt(x,16)).join(',')+','+p.a+')':n,'important')});
+function lgMake(t,ed,dark){ed=lgEd(ed);const h=document.createElement('div');h.style.cssText='position:fixed;left:-9999px;top:0;width:480px;height:240px;opacity:0;pointer-events:none';document.body.append(h);
+ try{const s=lgMount(t,h),L=lgLeaves(s),T=new Set(ed.t||[]),sel=L.filter((_,i)=>T.has(i)),rest=L.filter((_,i)=>!T.has(i)),tc=dark?lgTd(ed):ed.tc;
+  const A=dark?lgAuto(s):null;lgPaint(s).forEach(p=>{const tx=sel.some(x=>x===p.e||x.contains(p.e)),n=tx&&tc?tc:dark?lgDk(ed,A,p.h):ed.c[p.h];if(n!==p.h&&n&&/^#[0-9a-f]{6}$/i.test(n))p.e.style.setProperty(p.p,p.a?'rgba('+n.slice(1).match(/../g).map(x=>parseInt(x,16)).join(',')+','+p.a+')':n,'important')});
   const k=(ed.ts||100)/100;if(sel.length&&rest.some(e=>lgBox(s,e))&&(ed.th||k!==1)){const v=s.viewBox.baseVal,V={x:v.x,y:v.y,w:v.width,h:v.height},O=lgU(L.map(e=>lgBox(s,e))),a=lgU(sel.map(e=>lgBox(s,e))),big=e=>{const b=lgBox(s,e);return b&&b.w*b.h>V.w*V.h*.85},r=lgU(rest.filter(e=>!big(e)).map(e=>lgBox(s,e)))||lgU(rest.map(e=>lgBox(s,e)));
    if(ed.th)sel.forEach(e=>e.remove());
    else if(a){const tol=.15;let x=a.x+a.w/2,y=a.y+a.h/2;if(a.x>=r.x+r.w-r.w*tol)x=a.x;else if(a.x+a.w<=r.x+r.w*tol)x=a.x+a.w;else if(a.y>=r.y+r.h-r.h*tol)y=a.y;else if(a.y+a.h<=r.y+r.h*tol)y=a.y+a.h;
@@ -3727,45 +3737,52 @@ function lgMake(t,ed,dark){const h=document.createElement('div');h.style.cssText
     sel.forEach((e,i)=>{const m=N[i];e.style.removeProperty('transform');e.setAttribute('transform','matrix('+[m.a,m.b,m.c,m.d,m.e,m.f].map(z=>+z.toFixed(5)).join(' ')+')')})}
    const n=lgU(lgLeaves(s).map(e=>lgBox(s,e)));if(n&&O){const l=Math.max(0,O.x-V.x),u=Math.max(0,O.y-V.y),d=Math.max(0,V.x+V.w-O.x-O.w),b=Math.max(0,V.y+V.h-O.y-O.h),f=z=>+z.toFixed(3),W=f(n.w+l+d),H=f(n.h+u+b);s.setAttribute('viewBox',[f(n.x-l),f(n.y-u),W,H].join(' '));s.setAttribute('width',W);s.setAttribute('height',H)}}
   return lgEnc(new XMLSerializer().serializeToString(s))}finally{h.remove()}}
+/* a versão escura só existe se for diferente da clara */
+function lgDarkOf(t,ed){const d=lgMake(t,ed,true);return d===lgMake(t,ed)?'':d}
+window.LGD=new Map();
+window.LGA=async D=>{const u=D&&D.logo;if(!lgSvg(u)||D.logoDark||D.logoEd||LGD.has(u))return;LGD.set(u,'');let d='';try{const k=JSON.parse(localStorage.getItem('dp_lgd')||'null');if(k&&k.u===u&&/^(data:image\/svg\+xml;base64,[\w+/=]+)?$/.test(k.d))d=k.d;else{d=lgDarkOf(await lgText(u),{});if(!/^data:/.test(u))try{localStorage.setItem('dp_lgd',JSON.stringify({u,d}))}catch{}}}catch(e){console.error(e)}
+ if(d){LGD.set(u,d);applyLogo(SET.design||{});dispatchEvent(new Event('lgd'));try{lgHead()}catch{}}};
+setTimeout(()=>LGA(SET.design||{}),0);
 let LGQ=0;
 /* o logótipo no topo do painel acompanha o que se escolhe, ainda antes de guardar; nas páginas do fornecedor fica o da Oficina Digital */
-function lgHead(){const a=document.querySelector('#adm .wbar a.logo');if(!a||a.dataset.pv1==='1')return;const h=logoHTML((DZD&&DZD.design)||SET.design||{},a.dataset.sub||'');if(a._lg!==h){a._lg=h;a.innerHTML=h}}
+function lgHead(){const a=document.querySelector('#adm .wbar a.logo');if(!a||a.dataset.pv1==='1')return;const h=logoHTML((DZD&&DZD.design)||SET.design||{},a.dataset.sub||'');if(a._lg!==h||!a.querySelector('.lgfull')===!!dzGet('logo','')){a._lg=h;a.innerHTML=h}}
 aDzMarca=function(){$('#dzp').innerHTML=`<div class="card dzc lgc"><div class="lgprev"><div class="lgp" data-t="light"><span id="lp1"></span></div><div class="lgp dk" data-t="dark"><span id="lp2"></span></div></div>
  <p class="note">Assim fica no fundo claro e no fundo escuro do site.</p>
  <div id="lgsz" hidden><h4 class="dzh4">Tamanho do logótipo</h4>${lgRange('lgs',60,160)}</div>
  <h4 class="dzh4">Ficheiro</h4><p class="note" style="margin-top:0">Ideal: <b>480 × 120 px</b> (horizontal), SVG ou PNG transparente, até 1 MB.</p>
  ${dzDrop('l','')}<button type="button" class="lnk" id="lrm">Voltar ao ícone e ao nome</button></div><div id="lged"></div>`;
  const pv=()=>{const logo=dzGet('logo',''),h=logoHTML({...DZD.design,logo,logoMode:'icon'},ID().tag||'Auto Mecânica',DZD.shop.short||DZD.shop.name||undefined);$('#lp1').innerHTML=h;$('#lp2').innerHTML=h;$('#ldl').innerHTML=logo?'Logótipo carregado. <u>Trocar</u>':'Arraste um SVG, PNG ou JPG, ou <u>escolha do computador</u>';$('#lrm').hidden=!logo;$('#lgsz').hidden=!logo};pv();
- const novo=v=>{dzSet('logoEd',null);dzSet('logoDark','');dzSet('logoSrc',lgSvg(v)?v:'');dzSet('logo',v);pv();lgPanel(pv)};
+ const novo=async v=>{let dk='';if(lgSvg(v))try{dk=lgDarkOf(await lgText(v),{})}catch(e){console.error(e)}dzSet('logoEd',null);dzSet('logoDark',dk);dzSet('logoSrc',lgSvg(v)?v:'');dzSet('logo',v);pv();lgPanel(pv)};
+ addEventListener('lgd',()=>{if($('#lp1'))pv()},{once:true});LGA({logo:dzGet('logo',''),logoDark:dzGet('logoDark',''),logoEd:dzGet('logoEd')});
  lgBind('lgs',+dzGet('logoSize')||100,v=>{dzSet('logoSize',v===100?null:v);pv()});
- dzBindDrop('l','.svg,image/svg+xml,image/png,image/jpeg,image/webp',async f=>{if(!isLogo(f)){toast('Escolha uma imagem SVG, PNG ou JPG');return}try{const v=await readLogo(f);dzSet('logoMode','icon');novo(v)}catch{toast('Use um SVG, PNG, JPG ou WebP válido. O SVG pode ter até 1 MB.')}});
+ dzBindDrop('l','.svg,image/svg+xml,image/png,image/jpeg,image/webp',async f=>{if(!isLogo(f)){toast('Escolha uma imagem SVG, PNG ou JPG');return}try{const v=await readLogo(f);dzSet('logoMode','icon');await novo(v)}catch{toast('Use um SVG, PNG, JPG ou WebP válido. O SVG pode ter até 1 MB.')}});
  $('#lrm').onclick=()=>{dzSet('logoSize',null);$('#lgs').value=100;$('#lgs').oninput();novo('')};lgPanel(pv)};
 function lgRange(id,a,b){return `<div class="lgr"><button type="button" data-s="-5" aria-label="Diminuir">−</button><input type="range" id="${id}" min="${a}" max="${b}" step="5"><button type="button" data-s="5" aria-label="Aumentar">+</button><output for="${id}"></output></div>`}
 function lgBind(id,v,cb){const i=$('#'+id),r=i.parentElement,o=r.querySelector('output');i.setAttribute('aria-label',r.previousElementSibling.textContent);const sh=()=>{o.textContent=i.value+'%';r.querySelector('[data-s="-5"]').disabled=+i.value<=+i.min;r.querySelector('[data-s="5"]').disabled=+i.value>=+i.max};i.value=v;sh();i.oninput=()=>{sh();cb(+i.value)};r.onclick=e=>{const b=e.target.closest('[data-s]');if(b){i.value=+i.value+ +b.dataset.s;i.oninput()}}}
 /* opções só para SVG */
 async function lgPanel(pv){const box=$('#lged'),me=++LGQ,src=dzGet('logoSrc','')||dzGet('logo','');box.innerHTML='';if(!lgSvg(src))return;let t;try{t=await lgText(src)}catch(e){console.error(e);if(me===LGQ)box.innerHTML='<p class="note">Não foi possível abrir o SVG para o editar. Carregue o ficheiro outra vez.</p>';return}
  if(me!==LGQ||!box.isConnected)return;
- const ed=Object.assign({c:{},d:{},t:null,ts:100,th:false,tc:'',td:''},structuredClone(dzGet('logoEd')||{}));
+ const ed=lgEd(dzGet('logoEd'));
  box.innerHTML=`<div class="card dzc lgc"><h4 class="dzh4" style="margin-top:0">Texto do logótipo</h4><p class="note" style="margin-top:0">Toque nas partes que são texto. Ficam com contorno azul.</p><div class="lgst"><div id="lgsv"></div><div id="lgov"></div></div>
  <div id="lgtx"><h4 class="dzh4">Tamanho do texto</h4>${lgRange('lgt',40,160)}<label class="lgck"><input type="checkbox" id="lgh"> Esconder o texto</label><div class="lgcl" id="lgtc"></div></div><p class="note" id="lgall" hidden>Está tudo escolhido como texto. Para mudar o tamanho de tudo, use o tamanho do logótipo.</p></div>
  <div class="card dzc lgc"><h4 class="dzh4" style="margin-top:0">Cores do logótipo</h4><div class="lgcl" id="lgco"></div><button type="button" class="lnk" id="lgw">Versão branca para fundo escuro</button></div>
  <button type="button" class="lnk" id="lgrs">Voltar ao SVG original</button>`;
  const s=lgMount(t,$('#lgsv')),vb=s.viewBox.baseVal,st=$('.lgst');st.style.aspectRatio=Math.max(1.6,Math.min(6,vb.width/vb.height));
- const L=lgLeaves(s),U=lgUnits(s,L),cnt={};if(!ed.t)ed.t=U.filter(u=>u.t).flatMap(u=>u.l);lgPaint(s).forEach(p=>cnt[p.h]=(cnt[p.h]||0)+1);const K=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]),K6=K.slice(0,6);
+ const L=lgLeaves(s),U=lgUnits(s,L),A=lgAuto(s),cnt={};if(!ed.t)ed.t=U.filter(u=>u.t).flatMap(u=>u.l);lgPaint(s).forEach(p=>cnt[p.h]=(cnt[p.h]||0)+1);const K=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]),K6=K.slice(0,6);
  if(!U.length)st.closest('.card').hidden=true;
- let q=0;const go=()=>{clearTimeout(q);q=setTimeout(()=>{if(me!==LGQ||!box.isConnected)return;try{const z=lgDef(ed),dk=!z&&(Object.keys(ed.d).length||ed.td);dzSet('logoSrc',src);dzSet('logoEd',z?null:structuredClone(ed));dzSet('logo',z?src:lgMake(t,ed));dzSet('logoDark',dk?lgMake(t,ed,true):'');pv()}catch(e){console.error(e);toast('Não foi possível mudar este SVG')}},80)};
- const row=(id,n,a,b)=>`<div class="lgcr"><span>${n}</span><input type="color" data-k="${id}" data-m="c" value="${a}"><input type="color" data-k="${id}" data-m="d" value="${b}"></div>`,hd='<div class="lgcr lgchd"><span></span><small>Fundo claro</small><small>Fundo escuro</small></div>';
- const cols=()=>{$('#lgco').innerHTML=K.length?hd+K6.map((h,i)=>row(h,`<i style="background:${h}"></i>`+'Cor '+(i+1),ed.c[h]||h,ed.d[h]||ed.c[h]||h)).join('')+(K.length>1?row('*','Todas as cores',ed.c[K[0]]||K[0],ed.d[K[0]]||ed.c[K[0]]||K[0]):''):'<p class="note" style="margin:0">Este SVG não tem cores que se possam mudar.</p>';$('#lgw').hidden=!K.length;
-    const e=ed.t.length&&L[ed.t[0]],p=e&&lgPaint(s).find(p=>p.e===e||e.contains(p.e)),h=p?p.h:'#000000';$('#lgtc').innerHTML=hd+row('t','Cor do texto',ed.tc||ed.c[h]||h,ed.td||ed.tc||ed.d[h]||ed.c[h]||h);box.querySelectorAll('.lgcr input').forEach(i=>i.setAttribute('aria-label',i.parentElement.querySelector('span').textContent+', '+(i.dataset.m==='c'?'fundo claro':'fundo escuro')))};
+ let q=0;const go=()=>{clearTimeout(q);q=setTimeout(()=>{if(me!==LGQ||!box.isConnected)return;try{const z=lgDef(ed);dzSet('logoSrc',src);dzSet('logoEd',z?null:structuredClone(ed));dzSet('logo',z?src:lgMake(t,ed));dzSet('logoDark',lgDarkOf(t,ed));pv()}catch(e){console.error(e);toast('Não foi possível mudar este SVG')}},80)};
+ const row=(id,n,a,b)=>`<div class="lgcr"><span>${n}</span><input type="color" data-k="${esc(id)}" data-m="c" value="${lgOk(a)||'#000000'}"><input type="color" data-k="${esc(id)}" data-m="d" value="${lgOk(b)||'#000000'}"></div>`,hd='<div class="lgcr lgchd"><span></span><small>Fundo claro</small><small>Fundo escuro</small></div>';
+ const cols=()=>{$('#lgco').innerHTML=K.length?hd+K6.map((h,i)=>row(h,`<i style="background:${h}"></i>`+'Cor '+(i+1),ed.c[h]||h,lgDk(ed,A,h))).join('')+(K.length>1?row('*','Todas as cores',ed.c[K[0]]||K[0],lgDk(ed,A,K[0])):''):'<p class="note" style="margin:0">Este SVG não tem cores que se possam mudar.</p>';$('#lgw').hidden=!K.length;
+    const e=ed.t.length&&L[ed.t[0]],p=e&&lgPaint(s).find(p=>p.e===e||e.contains(p.e)),h=p?p.h:'#000000';$('#lgtc').innerHTML=hd+row('t','Cor do texto',ed.tc||ed.c[h]||h,lgTd(ed)||lgDk(ed,A,h));box.querySelectorAll('.lgcr input').forEach(i=>i.setAttribute('aria-label',i.parentElement.querySelector('span').textContent+', '+(i.dataset.m==='c'?'fundo claro':'fundo escuro')))};
  const sel=()=>{const all=U.length&&ed.t.length>=U.reduce((n,u)=>n+u.l.length,0)&&!L.some((e,i)=>!ed.t.includes(i)&&lgBox(s,e));$('#lgtx').hidden=!ed.t.length||all;$('#lgall').hidden=!all;$('#lgov').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',b._u.l.every(x=>ed.t.includes(x))))};
  const W=st.clientWidth-24,H=st.clientHeight-24,k=Math.min(W/vb.width,H/vb.height),ox=12+(W-vb.width*k)/2,oy=12+(H-vb.height*k)/2;
  [...U].sort((a,b)=>b.b.w*b.b.h-a.b.w*a.b.h).forEach((u,i)=>{const b=document.createElement('button');b.type='button';b._u=u;b.setAttribute('aria-label','Parte '+(i+1));const x=ox+(u.b.x-vb.x)*k,y=oy+(u.b.y-vb.y)*k,w=Math.max(24,u.b.w*k+6),h=Math.max(24,u.b.h*k+6);b.style.cssText=`left:${100*(x+u.b.w*k/2-w/2)/st.clientWidth}%;top:${100*(y+u.b.h*k/2-h/2)/st.clientHeight}%;width:${100*w/st.clientWidth}%;height:${100*h/st.clientHeight}%`;
   b.onclick=()=>{const on=u.l.every(z=>ed.t.includes(z));ed.t=on?ed.t.filter(z=>!u.l.includes(z)):[...new Set([...ed.t,...u.l])];sel();cols();if(!lgDef(ed))go()};$('#lgov').append(b)});
  lgBind('lgt',ed.ts||100,v=>{ed.ts=v;go()});$('#lgh').checked=ed.th;$('#lgh').onchange=e=>{ed.th=e.target.checked;go()};cols();sel();
- box.oninput=e=>{const i=e.target.closest('input[type=color]');if(!i)return;const v=i.value,m=i.dataset.m,k0=i.dataset.k;if(k0==='t')ed[m==='c'?'tc':'td']=v;else (k0==='*'?K:[k0]).forEach(h=>{if(v===(m==='c'?h:ed.c[h]||h))delete ed[m][h];else ed[m][h]=v});
+ box.oninput=e=>{const i=e.target.closest('input[type=color]');if(!i)return;const v=i.value,m=i.dataset.m,k0=i.dataset.k;if(k0==='t')ed[m==='c'?'tc':'td']=v;else (k0==='*'?K:[k0]).forEach(h=>{delete ed[m][h];if(v!==(m==='c'?h:lgDk(ed,A,h)))ed[m][h]=v});
   if(k0==='*'&&ed[m==='c'?'tc':'td'])ed[m==='c'?'tc':'td']='';go()};box.onchange=e=>{if(e.target.type==='color')cols()};
  $('#lgw').onclick=()=>{const P=lgPaint(s).map(p=>({h:p.h,b:lgBox(s,p.e),l:dzLum(p.h)>.6})),in2=(a,b)=>a&&b&&a!==b&&b.x>=a.x-.5&&b.y>=a.y-.5&&b.x+b.w<=a.x+a.w+.5&&b.y+b.h<=a.y+a.h+.5;K.forEach(h=>{const q=P.filter(p=>p.h===h);ed.d[h]=q.length&&q.every(p=>p.l&&P.some(o=>!o.l&&in2(o.b,p.b)))?'#0a1524':'#ffffff'});ed.td='';if(ed.tc)ed.td='#ffffff';cols();go()};
- $('#lgrs').onclick=()=>{dzSet('logoEd',null);dzSet('logoDark','');dzSet('logoSrc',src);dzSet('logo',src);pv();lgPanel(pv)}}
+ $('#lgrs').onclick=()=>{dzSet('logoEd',null);dzSet('logoDark',lgDarkOf(t,{}));dzSet('logoSrc',src);dzSet('logo',src);pv();lgPanel(pv)}}
 /* /OD-MARCA */
 const dzLum=h=>{const c=h.replace('#','').match(/../g).map(x=>{x=parseInt(x,16)/255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const dzCon=h=>1.05/(dzLum(h)+.05);
