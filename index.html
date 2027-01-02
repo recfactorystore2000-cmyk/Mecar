@@ -1090,7 +1090,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()
 <button type="button" class="go" id="pedc">Fechar</button></div></dialog>
 <script>
 (function(){
-var I=function(x){return document.getElementById(x)},D=I('ped'),B=I('pedb'),F=I('pedf'),E=I('pede'),G=I('pedg'),V=I('pedv'),T=I('pedt'),busy=false,passo=1,dias=[],dia='',hora='',mail=false,volta=null;
+var I=function(x){return document.getElementById(x)},D=I('ped'),B=I('pedb'),F=I('pedf'),E=I('pede'),G=I('pedg'),V=I('pedv'),T=I('pedt'),busy=false,passo=1,dias=[],dia='',hora='',mail=false,sms=false,volta=null,conta=null;
 if(!D||!B)return;var C=window.JPC_CONFIG||{},on=!!(C.supabaseUrl&&C.supabaseAnonKey);
 var en=function(){return document.documentElement.lang==='en'},t=function(p,e){return en()?e:p};
 function f(d,o){o.timeZone='Europe/Lisbon';return new Intl.DateTimeFormat(en()?'en-GB':'pt-PT',o).format(new Date(d))}
@@ -1126,6 +1126,17 @@ function calendario(h,tf){var i=new Date(h),z=new Date(+i+18e5),c=function(d){re
  I('pedco').href='https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject='+u(ti)+'&startdt='+u(i.toISOString())+'&enddt='+u(z.toISOString())+'&body='+u(de);
  var x=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Oficina Digital//PT','METHOD:PUBLISH','BEGIN:VEVENT','UID:demo-'+c(i)+'@oficina-digital','DTSTAMP:'+c(new Date()),'DTSTART:'+c(i),'DTEND:'+c(z),'SUMMARY:'+ti,'DESCRIPTION:'+de.replace(/([,;\\])/g,'\\$1'),'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:'+ti,'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
  if(ics)URL.revokeObjectURL(ics);I('pedca').href=ics=URL.createObjectURL(new Blob([x],{type:'text/calendar;charset=utf-8'}))}
+/* quem já entrou na conta não repete os dados; o que faltar fica guardado na conta */
+function sessao(){try{var k='sb-'+new URL(C.supabaseUrl).hostname.split('.')[0]+'-auth-token',s=JSON.parse(localStorage.getItem(k)||'null');return s&&s.access_token&&s.user&&!s.user.is_anonymous?s:null}catch(x){return null}}
+function api(p,s,o){o=o||{};o.headers={apikey:C.supabaseAnonKey,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json'};return fetch(C.supabaseUrl+p,o).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+function poe(c,v){if(v&&!c.value){c.value=v;if(c===N)limpaTel()}}
+async function preenche(){conta=null;var s=on&&sessao();if(!s)return;var u=s.user,viva=(s.expires_at||0)*1000>Date.now()+5000;
+ var mete=function(u){var m=u.user_metadata||{};poe(F.nome,m.name);poe(F.email,u.email);poe(N,m.phone);poe(F.oficina,m.garage)};
+ if(!viva){mete(u);return}conta=s;
+ try{u=await api('/auth/v1/user',s);conta.user=u}catch(x){conta=null}
+ mete(u);
+ if(conta&&!F.oficina.value)try{var r=await api('/rest/v1/membros?select=oficinas(nome)&user_id=eq.'+u.id+'&limit=1',s);poe(F.oficina,r[0]&&r[0].oficinas&&r[0].oficinas.nome)}catch(x){}}
+function guarda(n,o,tel){var s=conta;if(!s)return;var m=s.user.user_metadata||{},d={};if(!m.name)d.name=n;if(!m.phone)d.phone=tel;if(!m.garage)d.garage=o;if(Object.keys(d).length)api('/auth/v1/user',s,{method:'PUT',body:JSON.stringify({data:d})}).catch(function(){})}
 function erro(m,c){E.textContent=m;if(c){c.setAttribute('aria-invalid','true');c.focus()}}
 function limpa(){E.textContent='';F.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid')})}
 function rpc(n,b){var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},15000);
@@ -1140,8 +1151,8 @@ function pinta(){var pd=I('pedd'),ph=I('pedh');pd.replaceChildren();ph.replaceCh
  dias.find(function(d){return d.k===dia}).h.forEach(function(h){var b=document.createElement('button');b.type='button';b.dataset.h=h;b.textContent=hhmm(h);b.setAttribute('aria-pressed',h===hora);ph.append(b)})}
 I('ped2').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;limpa();var sx=I('pedd').scrollLeft;
  if(b.dataset.d){dia=b.dataset.d;hora=''}else hora=b.dataset.h;var s=b.dataset.d?'[data-d="'+b.dataset.d+'"]':'[data-h="'+b.dataset.h+'"]';pinta();I('pedd').scrollLeft=sx;I('ped2').querySelector(s).focus({preventScroll:true})});
-function abrir(e){if(e)e.preventDefault();volta=document.activeElement;limpa();paises();if(passo!==2)ver(1);else ver(2);D.showModal();document.documentElement.style.overflow='hidden';if(passo===1)F.nome.focus();
- if(on)fetch(C.supabaseUrl+'/functions/v1/aviso-pedido').then(function(r){return r.json()}).then(function(r){mail=!!r.confirma}).catch(function(){})}
+function abrir(e){if(e)e.preventDefault();volta=document.activeElement;limpa();paises();if(passo!==2)ver(1);else ver(2);D.showModal();document.documentElement.style.overflow='hidden';if(passo===1){F.nome.focus();preenche()}
+ if(on)fetch(C.supabaseUrl+'/functions/v1/aviso-pedido').then(function(r){return r.json()}).then(function(r){mail=!!r.confirma;sms=!!r.sms}).catch(function(){})}
 B.addEventListener('click',abrir);
 document.querySelectorAll('a[href="#contacto"]').forEach(function(a){if(/^(Pedir demonstração|Marcar uma demonstração|Book a demo)$/.test(a.textContent.trim()))a.addEventListener('click',abrir)});
 D.addEventListener('close',function(){document.documentElement.style.overflow='';if(passo===3)ver(1);if(volta&&volta.focus)volta.focus({preventScroll:true})});
@@ -1168,7 +1179,8 @@ F.addEventListener('submit',async function(e){e.preventDefault();if(busy)return;
    else{var q=f(hora,{weekday:'long',day:'numeric',month:'long'}),h=hhmm(hora),tf='+'+PA[PS.value]+'\u00a0'+tel.slice(PA[PS.value].length+1).replace(/(\d{3})(?=\d{2,})/g,'$1\u00a0');
     I('pedm').textContent=t('Ligamos-lhe na '+q+', às '+h+'.','We will call you on '+q+' at '+h+'.');
     I('pedn').textContent=!on?t('Aqui é só para ver: nada foi enviado. No site verdadeiro, o pedido chega ao seu painel.','This is only a preview: nothing was sent. On the real website, the request reaches your dashboard.'):t('Vamos usar o número '+tf+'.','We will use the number '+tf+'.')+(mail?' '+t('Vai receber a confirmação em '+em+'.','You will get the confirmation at '+em+'.'):'');
-    calendario(hora,tf);F.reset();paises();dia=hora='';ver(3);T.focus()}}}
+    if(on&&sms&&/^\+3519/.test(tel))I('pedn').textContent+=' '+t('Enviamos também um SMS.','We will also send you an SMS.');
+    guarda(n,o,tel);calendario(hora,tf);F.reset();paises();dia=hora='';ver(3);T.focus()}}}
  catch(x){console.error(x);erro(falha())}
  finally{busy=false;if(passo!==2||dias.length)G.disabled=false;rot()}});
 })();
