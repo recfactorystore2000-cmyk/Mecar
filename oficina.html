@@ -6505,7 +6505,7 @@ let FX=null;const draw=()=>{const old=$('#dzp .mfila'),x0=old?old.scrollLeft:nul
 <fieldset><legend>Disposição</legend><div class="mr">${V[on].map(([l,d],i)=>`<label class="mo">${radio('dtplv','ab'[i],!!i===vb)}<span class="bx">${svg(d,60,100)}<span>${l}</span></span></label>`).join('')}</div></fieldset>
 <fieldset><legend>Espaço</legend><div class="mr">${[['normal','Normal'],['compacto','Compacto']].map(([v,l])=>`<label class="mo mt">${radio('dtpld',v,(v==='compacto')===c)}<span class="bx">${l}</span></label>`).join('')}</div></fieldset>
 ${vb||c?'<button type="button" class="mb" data-repor>Repor</button>':''}</div>
-<h3 class="mm">Mudar também</h3><div class="ml">${[['estilo','Cores'],['topo','Fotografia ou vídeo'],['seccoes','Secções']].map(([k,l])=>`<button type="button" class="mb" data-go-dz="${k}">${l}</button>`).join('')}</div></div>`;
+<h3 class="mm">Mudar também</h3><div class="ml">${[['estilo','Cores'],['topo','Topo da página'],['seccoes','Secções']].map(([k,l])=>`<button type="button" class="mb" data-go-dz="${k}">${l}</button>`).join('')}</div></div>`;
  /* a fila fica onde estava; o modelo escolhido está sempre à vista */
  {const g=$('#dzp .mfila'),B=[...$('#dzp .mfh').querySelectorAll('[data-fx]')],soft=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',st=()=>{B[0].disabled=g.scrollLeft<=2;B[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-2},c=g.querySelector('input:checked').closest('.mo'),l=c.offsetLeft-g.offsetLeft;
   if(x0!==null)g.scrollLeft=x0;const out=l<g.scrollLeft||l+c.offsetWidth>g.scrollLeft+g.clientWidth;if(out)g.scrollTo({left:Math.max(0,l-(g.clientWidth-c.offsetWidth)/2),behavior:x0===null?'auto':soft});
