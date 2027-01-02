@@ -2918,7 +2918,7 @@ const OFFERS0=[{tag:'Revisão',title:'Revisão oficial sem perder a garantia',te
  {tag:'Pneus',title:'4 pneus com montagem incluída',text:'Equilibragem, válvulas e ecovalor no preço.',from:'desde',price:'49,99 €',unit:'por pneu',svc:'pneus',img:'img/pneus.webp',btn:'Simular'},
  {tag:'Bateria',title:'Teste de bateria grátis',text:'Desconto na nova com a entrega da antiga.',from:'desde',price:'89 €',unit:'',svc:'bateria',img:'img/bateria.webp',btn:'Marcar'},
  {tag:'Inverno',title:'Check-up de 25 pontos',text:'Luzes, travões, escovas e líquidos antes da chuva.',from:'',price:'Grátis',unit:'',svc:'checkup',img:'img/checkup.webp',btn:'Marcar'}];
-const offersData=()=>{const D=(SET.design||{}).offers;return OFFERS0.map((o,i)=>({...o,...((D||[])[i]||{}),img:o.img,btn:o.btn}))};
+const offersData=()=>{const D=(SET.design||{}).offers;const P=SET.prices||{};return OFFERS0.map((o,i)=>({...o,...(['revisao','bateria'].includes(o.svc)&&+P[o.svc]>0?{price:String(+P[o.svc]).replace('.',',')+' €'}:{}),...((D||[])[i]||{}),img:o.img,btn:o.btn}))};
 function svcOn(id){return !((SET.shop||{}).svcOff||[]).includes(id)}
 function renderOffers(){const el=$('#offers');if(!el)return;const L=offersData().filter(o=>o.on!==false&&svcOn(o.svc));
  el.innerHTML=L.map(o=>`<article class="offer"><div class="oimg"><img src="${o.img}" alt="" loading="lazy"></div><small>${esc(o.tag)}</small><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p><div class="pr"><b>${o.from?`<span>${esc(o.from)}</span>`:''}${esc(o.price)}${o.unit?`<span>${esc(o.unit)}</span>`:''}</b><button data-go="${esc(o.svc)}">${o.btn}</button></div></article>`).join('');
