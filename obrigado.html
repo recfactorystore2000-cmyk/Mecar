@@ -32,7 +32,23 @@ li b{display:block;font-weight:600;line-height:32px}li span{display:block;color:
 a:focus-visible{outline:3px solid #8ec1f0;outline-offset:2px}
 @media(max-width:560px){main{padding:20px 16px;place-items:start center}.box{padding:28px 22px;border-radius:22px}h1{font-size:31px}}
 /* OD-SEM-SUBLINHADO */a,a:hover,a:focus,u{text-decoration:none!important}u:not(:empty){color:var(--blue,#1d4e89);font-weight:600}:is(.leg,.plb,.pln,.ped) a{font-weight:600}#paynote a{color:#1d4e89!important;font-weight:600}.dk #paynote a{color:#8ec1f0!important}/* /OD-SEM-SUBLINHADO */
-</style>
+/*ARR*/.box{width:min(640px,100%)}
+#arr{margin:28px 0 0;padding:28px 0 0;border-top:1px solid var(--line)}
+#arr h2{margin:0 0 8px;font:700 22px/1.25 'Manrope',system-ui,sans-serif;letter-spacing:-.02em}
+#arr .g{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+#arr label>span{display:block;margin:0 0 6px;font-size:15px;font-weight:600}
+#arr .w{grid-column:1/-1}
+#arr input:not([type=checkbox]){width:100%;min-height:48px;padding:0 12px;border:1px solid #8793a3;border-radius:8px;background:var(--card);color:var(--ink);font:400 16px 'Inter',system-ui,sans-serif}
+#arr input[aria-invalid=true]{border-color:#c0392b;box-shadow:0 0 0 1px #c0392b}
+#arr .ck{display:flex;align-items:center;gap:10px;min-height:44px}#arr .ck span{margin:0}#arr .ck input{width:20px;height:20px;accent-color:#2f6fb5}
+#arr [hidden]{display:none}
+#arr .btn{width:100%;border:0;cursor:pointer;font:600 17px 'Inter',system-ui,sans-serif}#arr .btn[disabled]{opacity:.6;cursor:default}
+#arr .er{margin:0 0 16px;color:#b3261e;font-weight:600}.dk #arr .er{color:#ffb4ab}
+.pq{margin-top:14px;font-size:15px}.pq a{color:var(--num);font-weight:600}
+#arr :focus-visible{outline:3px solid #8ec1f0;outline-offset:2px}#arrok:focus{outline:none}
+#arr~.btn,#arrok~.btn{background:none;color:var(--num);margin-top:10px}
+@media(max-width:560px){#arr .g{gap:14px 12px}}
+/*/ARR*/</style>
 <script>try{var t=localStorage.getItem('dp_theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dk')}catch(e){}</script>
 </head>
 <body>
@@ -41,10 +57,35 @@ a:focus-visible{outline:3px solid #8ec1f0;outline-offset:2px}
 <div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
 <h1 data-t="h">Obrigado por escolher a Oficina Digital.</h1>
 <p data-t="p">O seu pedido foi recebido.</p>
+<form id="arr" novalidate>
+<h2 data-t="fh">Falta um passo: os dados da oficina</h2>
+<p data-t="fp">São os dados que aparecem no seu site. Pode mudá-los mais tarde no seu painel.</p>
+<div class="g">
+<label class="w"><span data-t="f1">Nome da oficina</span><input name="oficina" required minlength="2" maxlength="100" autocomplete="organization"></label>
+<label><span data-t="f2">O seu nome</span><input name="nome" required minlength="2" maxlength="80" autocomplete="name"></label>
+<label><span data-t="f3">Telefone da oficina</span><input name="telefone" type="tel" required maxlength="20" autocomplete="tel"></label>
+<label class="w"><span data-t="f4">Email para entrar no painel</span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+<label class="w"><span data-t="f5">Rua e número</span><input name="morada" required minlength="3" maxlength="120" autocomplete="street-address"></label>
+<label class="w"><span data-t="f6">Código postal e localidade</span><input name="localidade" required minlength="3" maxlength="80"></label>
+<label><span data-t="f7">Abre às</span><input name="open" type="time" required value="09:00"></label>
+<label><span data-t="f8">Fecha às</span><input name="close" type="time" required value="18:30"></label>
+<label class="w ck"><input name="sat" type="checkbox"><span data-t="f9">Abre ao sábado</span></label>
+<label data-sab hidden><span data-t="f10">Sábado, abre às</span><input name="satOpen" type="time" value="09:00"></label>
+<label data-sab hidden><span data-t="f11">Sábado, fecha às</span><input name="satClose" type="time" value="13:00"></label>
+</div>
+<p class="er" role="alert" hidden></p>
+<button class="btn" data-t="fb">Enviar os dados da oficina</button>
+<p class="pq"><span data-t="fq">Usamos estes dados para criar o seu site.</span> <a href="privacidade.html" data-t="fr">Política de privacidade</a></p>
+</form>
+<div id="arrok" hidden tabindex="-1">
 <ol>
-<li><i>1</i><div><b data-t="b">Falamos consigo</b><span data-t="b2">Entramos em contacto para reunir o logótipo, os serviços e os preços da oficina.</span></div></li>
-<li><i>2</i><div><b data-t="c">Preparamos o site</b><span data-t="c2">Montamos tudo e mostramos-lhe antes de ficar online.</span></div></li>
+<li><i>1</i><div><b data-t="o1">Confirmamos o pagamento e criamos o site</b><span data-t="o2">Se o pagamento ainda estiver a ser processado, esperamos pela confirmação do banco.</span></div></li>
+<li><i>2</i><div><b data-t="o3">Recebe o endereço do site</b><span data-t="o4">Enviamos por WhatsApp ou email, com as instruções para entrar no painel.</span></div></li>
+<li><i>3</i><div><b data-t="o5">Junta o logótipo e os preços</b><span data-t="o6">O painel mostra-lhe o que falta. Se preferir, fazemos isso consigo ao telefone.</span></div></li>
 </ol>
+<p class="pq"><span data-t="o7">Precisa de falar connosco?</span> <a href="tel:+351927052770">+351 927 052 770</a> <span data-t="o8">(chamada para a rede móvel nacional)</span></p>
+</div>
+
 <a class="btn" href="index.html" data-t="btn">Voltar ao site</a>
 </div></main>
 <script>
@@ -55,6 +96,35 @@ try{en=localStorage.getItem('dp_lang')==='en'}catch(e){}
 try{k=new URLSearchParams(location.search).get('plano')||''}catch(e){}
 if(en){document.documentElement.lang='en';document.title='Thank you — Oficina Digital';document.querySelectorAll('[data-t]').forEach(function(x){x.textContent=EN[x.dataset.t]})}
 if(Object.prototype.hasOwnProperty.call(N,k))document.querySelector('[data-t=p]').textContent=en?'We have received your order for the '+N[k][1]+' plan.':'O seu pedido do plano '+N[k][0]+' foi recebido.';
+})();
+</script>
+<script src="config.js"></script>
+<script id="arrjs">
+(function(){
+var f=document.getElementById('arr'),ok=document.getElementById('arrok'),en=document.documentElement.lang==='en',E={fh:'One step left: your garage\'s details',fp:'These details appear on your website. You can change them later in your dashboard.',f1:'Garage name',f2:'Your name',f3:'Garage phone',f4:'Email to open the dashboard',f5:'Street and number',f6:'Postcode and town',f7:'Opens at',f8:'Closes at',f9:'Open on Saturday',f10:'Saturday, opens at',f11:'Saturday, closes at',fb:'Send the garage details',fq:'We use these details to create your website.',fr:'Privacy policy',o1:'We confirm the payment and create the website',o2:'If the payment is still being processed, we wait for the bank to confirm it.',o3:'You receive your website address',o4:'We send it by WhatsApp or email, with instructions to open the dashboard.',o5:'Add your logo and prices',o6:'The dashboard shows you what is missing. If you prefer, we do it with you on the phone.',o7:'Need to talk to us?',o8:'(Portuguese mobile number)'};
+var t=function(p,e){return en?e:p},$=function(n){return f.elements[n]},er=f.querySelector('.er'),k='';
+document.querySelectorAll('#arr [data-t],#arrok [data-t]').forEach(function(x){if(en&&E[x.dataset.t])x.textContent=E[x.dataset.t]});
+try{k=new URLSearchParams(location.search).get('plano')||''}catch(e){}
+$('sat').onchange=function(){f.querySelectorAll('[data-sab]').forEach(function(x){x.hidden=!$('sat').checked})};
+function erro(n,m){er.textContent=m;er.hidden=false;if(n){$(n).setAttribute('aria-invalid','true');$(n).focus()}}
+f.addEventListener('input',function(e){e.target.removeAttribute('aria-invalid')});
+f.addEventListener('submit',async function(ev){ev.preventDefault();er.hidden=true;var v={};
+ ['oficina','nome','telefone','email','morada','localidade','open','close','satOpen','satClose'].forEach(function(n){v[n]=$(n).value.trim();$(n).removeAttribute('aria-invalid')});
+ if(v.oficina.length<2)return erro('oficina',t('Escreva o nome da oficina.','Enter the garage name.'));
+ if(v.nome.length<2)return erro('nome',t('Escreva o seu nome.','Enter your name.'));
+ if(!/^\+?\d{9,15}$/.test(v.telefone.replace(/[^\d+]/g,'')))return erro('telefone',t('Escreva um telefone com 9 algarismos.','Enter a phone number with at least 9 digits.'));
+ if(!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v.email))return erro('email',t('Confirme o email. Exemplo: nome@oficina.pt','Check the email. Example: name@garage.com'));
+ if(v.morada.length<3)return erro('morada',t('Escreva a rua e o número.','Enter the street and number.'));
+ if(v.localidade.length<3)return erro('localidade',t('Escreva o código postal e a localidade.','Enter the postcode and town.'));
+ if(!v.open||!v.close||v.open>=v.close)return erro('close',t('A hora de fecho tem de ser depois da abertura.','Closing time must be after opening time.'));
+ v.sat=$('sat').checked;if(v.sat&&(!v.satOpen||!v.satClose||v.satOpen>=v.satClose))return erro('satClose',t('Ao sábado, a hora de fecho tem de ser depois da abertura.','On Saturday, closing time must be after opening time.'));
+ v.plano={essencial:'Essencial',profissional:'Profissional'}[k]||'';v.lingua=en?'en':'pt';
+ var b=f.querySelector('.btn'),C=window.JPC_CONFIG||{},r='';b.disabled=true;b.textContent=t('A enviar…','Sending…');
+ try{var c=new AbortController(),h=setTimeout(function(){c.abort()},15000),x=await fetch(C.supabaseUrl+'/rest/v1/rpc/enviar_dados_oficina',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',apikey:C.supabaseAnonKey},body:JSON.stringify({p:v})});clearTimeout(h);r=x.ok?await x.json():''}catch(e){r=''}
+ b.disabled=false;b.textContent=t('Enviar os dados da oficina','Send the garage details');
+ if(r==='ok'){f.hidden=true;ok.hidden=false;document.querySelector('h1').textContent=t('Recebemos os dados da oficina.','We have your garage\'s details.');ok.focus();scrollTo(0,0);return}
+ if(r==='invalido')return erro('',t('Há um campo por corrigir. Confirme os dados e envie outra vez.','One of the fields needs correcting. Check the details and send again.'));
+ erro('',t('Não foi possível enviar. Tente outra vez ou ligue +351 927 052 770.','We could not send the details. Try again or call +351 927 052 770.'))});
 })();
 </script>
 </body>
